@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
+### Fixed
+- `EXE001` gives the reason `self_unknown`, not `cetacean`, for a task Cetacean can't tell apart from itself because it can't identify its own container
+
 ### Security
 - Built with Go 1.27.4, fixing an HTTP server crash (CVE-2026-97054), and updated dependencies to clear every outstanding advisory
 
