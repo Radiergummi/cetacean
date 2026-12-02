@@ -572,6 +572,27 @@ func TestCreateExecSessionCapacityIs429(t *testing.T) {
 	}
 }
 
+func TestCreateExecSessionDuringShutdownIs503(t *testing.T) {
+	recorder := &recordingAudit{}
+	deps := newExecDeps(&fakeTransport{node: "n1"})
+	deps.Manager = exec.NewManager(exec.ManagerConfig{Audit: recorder, Limits: exec.Limits{
+		MaxSessions: 4, MaxPerIdentity: 2, IdleTimeout: time.Hour, MaxDuration: time.Hour,
+	}})
+	h := execRouter(t, deps)
+	deps.Manager.Shutdown(t.Context())
+
+	w := do(t, h, http.MethodPost, "/tasks/t1/exec", "application/json")
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d: %s", w.Code, w.Body)
+	}
+	if w.Header().Get("Retry-After") != "" {
+		t.Errorf("Retry-After = %q", w.Header().Get("Retry-After"))
+	}
+	if got := recorder.denials(); len(got) != 0 {
+		t.Errorf("denials = %v, want none", got)
+	}
+}
+
 // A create changes state, so no precondition may turn it into a 304.
 func TestCreateExecSessionNeverAnswers304(t *testing.T) {
 	h := execRouter(t, newExecDeps(&fakeTransport{node: "n1"}))

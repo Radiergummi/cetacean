@@ -351,8 +351,8 @@ func TestManagerCreateAfterShutdownIsRefused(t *testing.T) {
 	defer cancel()
 	m.Shutdown(ctx)
 
-	if _, err := m.Create(alice, "", target, "local"); !errors.Is(err, ErrCapacity) {
-		t.Errorf("create = %v, want ErrCapacity", err)
+	if _, err := m.Create(alice, "", target, "local"); !errors.Is(err, ErrShuttingDown) {
+		t.Errorf("create = %v, want ErrShuttingDown", err)
 	}
 	if got := rec.events(); len(got) != 0 {
 		t.Errorf("audit events = %v", got)
@@ -391,6 +391,58 @@ func TestManagerShutdownWaitsForACreateInProgress(t *testing.T) {
 	if !ok || got.State != StateEnded || got.Reason != "shutdown" {
 		t.Errorf("session = %+v", got)
 	}
+}
+
+func TestManagerShutdownDoesNotWaitPastItsContextForAStuckOpen(t *testing.T) {
+	m, rec, _ := newTestManager(t, Limits{})
+	writing, release := make(chan struct{}), make(chan struct{})
+	defer close(release)
+	rec.refuse = func(r audit.Record) error {
+		if r.Event == "exec.open" {
+			close(writing)
+			<-release
+		}
+		return nil
+	}
+	go func() { _, _ = m.Create(alice, "", target, "local") }()
+	<-writing
+
+	shut := make(chan struct{})
+	go func() {
+		defer close(shut)
+		ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+		defer cancel()
+		m.Shutdown(ctx)
+	}()
+	select {
+	case <-shut:
+	case <-time.After(2 * time.Second):
+		t.Fatal("Shutdown waited past its context for an open record that never landed")
+	}
+}
+
+func TestManagerCountsACreateInProgressAgainstTheLimits(t *testing.T) {
+	m, rec, _ := newTestManager(t, Limits{MaxSessions: 1, MaxPerIdentity: 1})
+	writing, release := make(chan struct{}), make(chan struct{})
+	rec.refuse = func(r audit.Record) error {
+		if r.Event == "exec.open" {
+			close(writing)
+			<-release
+		}
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		_, _ = m.Create(alice, "", target, "local")
+	}()
+	<-writing
+
+	if _, err := m.Create(bob, "", target, "local"); !errors.Is(err, ErrCapacity) {
+		t.Errorf("second create = %v, want ErrCapacity", err)
+	}
+	close(release)
+	<-done
 }
 
 func TestManagerCreateOutlivesAnUnwrittenOpenButNotItsStart(t *testing.T) {

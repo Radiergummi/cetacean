@@ -23,6 +23,7 @@ const (
 var (
 	ErrCapacity         = errors.New("exec session capacity reached")
 	ErrIdentityCapacity = errors.New("exec session capacity for this identity reached")
+	ErrShuttingDown     = errors.New("exec sessions are closing for shutdown")
 	ErrNotFound         = errors.New("exec session not found")
 	ErrNotOwner         = errors.New("exec session belongs to someone else")
 	ErrAlreadyAttached  = errors.New("exec session is already attached or has ended")
@@ -123,14 +124,14 @@ type entry struct {
 type Manager struct {
 	cfg ManagerConfig
 
-	// createMu serialises Create across its open record, which is written
-	// before the session can be seen, and keeps it out once closing is set.
-	createMu sync.Mutex
-	closing  bool
-
 	mu             sync.Mutex
 	sessions       map[string]*entry
 	lastGeneration uint64
+	closing        bool
+
+	// opening holds the sessions whose open record is being written: counted
+	// against the limits, but not visible until the record is.
+	opening map[string]*entry
 
 	// endWrites counts end records being written after their session ended,
 	// which Shutdown waits for as it does for the sessions themselves.
@@ -145,7 +146,11 @@ func NewManager(cfg ManagerConfig) *Manager {
 		cfg.Audit = audit.Nop{}
 	}
 
-	m := &Manager{cfg: cfg, sessions: make(map[string]*entry)}
+	m := &Manager{
+		cfg:      cfg,
+		sessions: make(map[string]*entry),
+		opening:  make(map[string]*entry),
+	}
 	if cfg.PolicyGeneration != nil {
 		m.lastGeneration = cfg.PolicyGeneration()
 	}
@@ -168,12 +173,6 @@ func (m *Manager) Create(
 	target Target,
 	transport string,
 ) (Session, error) {
-	m.createMu.Lock()
-	defer m.createMu.Unlock()
-	if m.closing {
-		return Session{}, ErrCapacity
-	}
-
 	e, err := m.admit(id, client, target, transport)
 	if err != nil {
 		return Session{}, err
@@ -181,15 +180,27 @@ func (m *Manager) Create(
 
 	_ = m.write(m.record("exec.open", e))
 
+	// Shutdown may have swept past while the record was written, so a session
+	// that appears after it ends here. It stays opening until it has, so that
+	// Shutdown also waits for its end record.
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	m.sessions[e.ID] = e
+	closing := m.closing
+	m.mu.Unlock()
 
-	return e.Session, nil
+	if closing {
+		m.End(e.ID, "shutdown", nil)
+	}
+
+	m.mu.Lock()
+	delete(m.opening, e.ID)
+	snapshot := e.Session
+	m.mu.Unlock()
+
+	return snapshot, nil
 }
 
-// admit builds a session within the limits. Only Create adds to m.sessions, and
-// it holds createMu, so the limits still hold when the session is added.
+// admit reserves a session within the limits, in m.opening until Create adds it.
 func (m *Manager) admit(
 	id *auth.Identity,
 	client string,
@@ -199,14 +210,20 @@ func (m *Manager) admit(
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
+	if m.closing {
+		return nil, ErrShuttingDown
+	}
+
 	live, mine := 0, 0
-	for _, e := range m.sessions {
-		if e.State == StateEnded {
-			continue
-		}
-		live++
-		if e.Owner.Is(id) {
-			mine++
+	for _, group := range []map[string]*entry{m.sessions, m.opening} {
+		for _, e := range group {
+			if e.State == StateEnded {
+				continue
+			}
+			live++
+			if e.Owner.Is(id) {
+				mine++
+			}
 		}
 	}
 	if mine >= m.cfg.Limits.MaxPerIdentity {
@@ -216,11 +233,14 @@ func (m *Manager) admit(
 		return nil, ErrCapacity
 	}
 
-	return &entry{
+	e := &entry{
 		ID: newID(), Owner: OwnerOf(id), Target: target, Transport: transport,
 		Client: client, State: StatePending, CreatedAt: m.cfg.Now(),
 		identity: id,
-	}, nil
+	}
+	m.opening[e.ID] = e
+
+	return e, nil
 }
 
 func (m *Manager) Get(sid string) (Session, bool) {
@@ -578,12 +598,12 @@ func (m *Manager) Sweep() {
 }
 
 // Shutdown ends every session with reason "shutdown" and waits, until ctx
-// expires, for the pumps of those already attached to finish them and for
-// their end records to be written.
+// expires, for the pumps of those already attached to finish them, for creates
+// in progress, and for their end records to be written.
 func (m *Manager) Shutdown(ctx context.Context) {
-	m.createMu.Lock()
+	m.mu.Lock()
 	m.closing = true
-	m.createMu.Unlock()
+	m.mu.Unlock()
 
 	for _, s := range m.List() {
 		m.End(s.ID, "shutdown", nil)
@@ -601,13 +621,13 @@ func (m *Manager) Shutdown(ctx context.Context) {
 	}
 }
 
-// settling reports whether an attached session is still live or an end record
-// is still being written.
+// settling reports whether an attached session is still live, a create is in
+// progress, or an end record is still being written.
 func (m *Manager) settling() bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
-	if m.endWrites > 0 {
+	if m.endWrites > 0 || len(m.opening) > 0 {
 		return true
 	}
 

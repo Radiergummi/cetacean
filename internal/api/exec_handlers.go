@@ -208,6 +208,10 @@ func (h *Handlers) HandleCreateExecSession(w http.ResponseWriter, r *http.Reques
 		problem.Write(w, r, "EXE003", err.Error())
 		return
 	}
+	if errors.Is(err, exec.ErrShuttingDown) {
+		problem.WriteStatus(w, r, http.StatusServiceUnavailable, err.Error())
+		return
+	}
 	if err != nil {
 		slog.ErrorContext(r.Context(), "exec session not created", "error", err)
 		problem.WriteStatus(w, r, http.StatusInternalServerError, "exec session not created")
