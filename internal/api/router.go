@@ -1,7 +1,6 @@
 package api
 
 import (
-	"cmp"
 	"context"
 	"net/http"
 	"net/http/pprof"
@@ -172,8 +171,10 @@ func (r *routeRecorder) Handle(pattern string, handler http.Handler) {
 		method, path, _ := strings.Cut(pattern, " ")
 		route := tieredRoute{method, path, gated.level, "", gated.permits}
 		if method == http.MethodPatch {
-			// A route that declares no types decodes the body as plain JSON.
-			route.acceptPatch = cmp.Or(gated.acceptPatch, "application/json")
+			if gated.acceptPatch == "" {
+				panic("PATCH route " + path + " declares no media types")
+			}
+			route.acceptPatch = gated.acceptPatch
 		}
 		r.tiered = append(r.tiered, route)
 	}
@@ -588,7 +589,7 @@ func (rt routes) plugins() {
 	)
 	mux.Handle(
 		"PATCH /plugins/{name}/settings",
-		pluginTier2.Append(pluginExists).ThenFunc(h.HandleConfigurePlugin),
+		pluginTier2.Append(pluginExists).TakesPlainJSON().ThenFunc(h.HandleConfigurePlugin),
 	)
 }
 

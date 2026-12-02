@@ -183,8 +183,7 @@ func refusedPatchType(w http.ResponseWriter, r *http.Request) bool {
 		return false
 	}
 
-	w.Header().Set("Accept-Patch", strings.Join(accepted, ", "))
-	problem.Write(w, r, "API004", "Content-Type must be "+strings.Join(accepted, " or "))
+	refuseMediaType(w, r, accepted...)
 
 	return true
 }

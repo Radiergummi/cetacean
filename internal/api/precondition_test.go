@@ -687,6 +687,16 @@ func TestAnUnsupportedMediaTypeBeatsAFailedPrecondition(t *testing.T) {
 					t.Errorf("Content-Type %q: %d %s, want 415", contentType, rec.Code, rec.Body)
 				}
 			}
+
+			// With no precondition the handler runs, so its own media type
+			// check sees each declared type; the truncated body changes nothing.
+			for contentType := range strings.SplitSeq(route.acceptPatch, ", ") {
+				rec := serve(router, http.MethodPatch, path, `{`,
+					map[string]string{"Content-Type": contentType})
+				if rec.Code == http.StatusUnsupportedMediaType {
+					t.Errorf("declared %q, but the handler refused it: %s", contentType, rec.Body)
+				}
+			}
 		})
 	}
 }

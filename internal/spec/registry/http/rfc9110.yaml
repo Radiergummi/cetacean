@@ -393,7 +393,7 @@ requirements:
         replace: "\t\t\tif refusedPatchType(w, r) {"
         with: "\t\t\tif false {"
       - file: internal/api/router.go
-        replace: "pluginTier2.Append(pluginExists).ThenFunc(h.HandleConfigurePlugin)"
+        replace: "pluginTier2.Append(pluginExists).TakesPlainJSON().ThenFunc(h.HandleConfigurePlugin)"
         with: "pluginTier2.Append(pluginExists).TakesMergePatch().ThenFunc(h.HandleConfigurePlugin)"
 
   - id: preconditions-are-evaluated-in-order

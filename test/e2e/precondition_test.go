@@ -59,6 +59,15 @@ func startPreconditionLane(t *testing.T, env *harness.Env) *sut.Process {
 type precondProbe struct {
 	contentType string
 	body        string
+	problems    []string // the body-parse codes that prove the handler ran
+}
+
+// refusedBody reports whether out is the probe's body refused by the handler.
+func (p *precondProbe) refusedBody(out httpOutcome) bool {
+	return out.status == http.StatusBadRequest &&
+		slices.ContainsFunc(p.problems, func(code string) bool {
+			return strings.Contains(out.body, code)
+		})
 }
 
 // precondTarget is one preconditioned route, addressed at a live resource.
@@ -87,7 +96,11 @@ type precondTarget struct {
 func patchProbe() *precondProbe {
 	contentType, body := failingWrite(http.MethodPatch)
 
-	return &precondProbe{contentType: contentType, body: body}
+	// A merge patch that does not parse is API006, or API008 where the route
+	// reads it as an object first.
+	return &precondProbe{
+		contentType: contentType, body: body, problems: []string{"API006", "API008"},
+	}
 }
 
 // failingWrite is what a request meant to fail its precondition sends. A PATCH
@@ -104,7 +117,7 @@ func failingWrite(method string) (contentType, body string) {
 // putProbe refuses on the body: every PUT route decodes JSON into its request
 // type before doing anything else, so a truncated object answers API006.
 func putProbe() *precondProbe {
-	return &precondProbe{contentType: "application/json", body: "{"}
+	return &precondProbe{contentType: "application/json", body: "{", problems: []string{"API006"}}
 }
 
 // preconditionFixture holds one live resource of each kind the preconditioned
@@ -482,10 +495,10 @@ func TestPreconditionSweep(t *testing.T) {
 						"the current validator was refused: %s",
 						accepted.body,
 					)
-				} else if accepted.status != http.StatusBadRequest {
+				} else if !target.probe.refusedBody(accepted) {
 					t.Errorf(
-						"probe answered %d, want its body refused with 400: %s",
-						accepted.status, accepted.body,
+						"probe answered %d, want its body refused with 400 %v: %s",
+						accepted.status, target.probe.problems, accepted.body,
 					)
 				}
 			} else if target.acceptedExcuse == "" {
@@ -771,8 +784,11 @@ func TestIfMatchAcceptsAValidatorObtainedUnderContentEncoding(t *testing.T) {
 		t.Fatalf("a validator obtained under gzip was refused as If-Match: %s", out.body)
 	}
 
-	if out.status != http.StatusBadRequest {
-		t.Errorf("probe answered %d, want its body refused with 400: %s", out.status, out.body)
+	if !probe.refusedBody(out) {
+		t.Errorf(
+			"probe answered %d, want its body refused with 400 %v: %s",
+			out.status, probe.problems, out.body,
+		)
 	}
 }
 

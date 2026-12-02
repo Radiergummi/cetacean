@@ -32,6 +32,7 @@ type tieredChain struct {
 	noContent  bool
 	bodyAlways bool
 	patchTypes []string // what the handler accepts; nil when it refuses nothing
+	plainJSON  bool     // a PATCH body decoded as plain JSON, whatever its type
 }
 
 func (h *Handlers) tiered(
@@ -69,7 +70,7 @@ func (c tieredChain) AnswersWithABody() tieredChain {
 }
 
 // TakesJSONPatch marks a PATCH route whose handler parses JSON Patch as well
-// as a merge patch; any other PATCH route is advertised as merge-only.
+// as a merge patch.
 func (c tieredChain) TakesJSONPatch() tieredChain {
 	c.patchTypes = []string{"application/json-patch+json", AcceptMergePatch}
 
@@ -80,6 +81,14 @@ func (c tieredChain) TakesJSONPatch() tieredChain {
 // merge patch.
 func (c tieredChain) TakesMergePatch() tieredChain {
 	c.patchTypes = []string{AcceptMergePatch}
+
+	return c
+}
+
+// TakesPlainJSON marks a PATCH route whose handler decodes plain JSON and
+// checks no media type, so conditional refuses none before its preconditions.
+func (c tieredChain) TakesPlainJSON() tieredChain {
+	c.plainJSON = true
 
 	return c
 }
@@ -103,9 +112,13 @@ func (c tieredChain) ThenFunc(fn http.HandlerFunc) http.Handler {
 		chain = chain.Append(declaresPatchTypes(c.patchTypes))
 	}
 
+	acceptPatch := strings.Join(c.patchTypes, ", ")
+	if c.plainJSON {
+		acceptPatch = "application/json"
+	}
+
 	return tieredHandler{
-		chain.Append(c.chain.constructors...).ThenFunc(fn), c.level,
-		strings.Join(c.patchTypes, ", "), c.permits,
+		chain.Append(c.chain.constructors...).ThenFunc(fn), c.level, acceptPatch, c.permits,
 	}
 }
 
