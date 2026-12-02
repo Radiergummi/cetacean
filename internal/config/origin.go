@@ -6,12 +6,13 @@ import (
 )
 
 // SerialiseOrigin is RFC 6454's serialisation of a scheme://host[:port]
-// origin: scheme and host lower-cased, the scheme's default port dropped.
+// origin: scheme and host lower-cased, the scheme's default port and an empty
+// path ("/") dropped.
 // Anything else, "null" and "*" among them, is returned as written.
 func SerialiseOrigin(origin string) string {
 	u, err := url.Parse(origin)
 	if err != nil || u.Scheme == "" || u.Host == "" || u.Opaque != "" ||
-		u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" {
+		u.User != nil || (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" {
 		return origin
 	}
 

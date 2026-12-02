@@ -62,19 +62,29 @@ func crossOriginProtection(protection *http.CrossOriginProtection) Constructor {
 	}
 }
 
-// foldOrigin is r as Check should read it: Check compares bytes, and the scheme
-// and host of an origin are case-insensitive.
+// foldOrigin is r as Check should read it: Check compares bytes, but an
+// origin's scheme and host are case-insensitive and its default port implied,
+// in Origin and in the Host it falls back to without Sec-Fetch-Site.
 func foldOrigin(r *http.Request) *http.Request {
 	origin := r.Header.Get("Origin")
-	lowerOrigin, lowerHost := strings.ToLower(origin), strings.ToLower(r.Host)
-	if origin == "" || (origin == lowerOrigin && r.Host == lowerHost) {
+	if origin == "" {
+		return r
+	}
+	serialised, host := config.SerialiseOrigin(strings.ToLower(origin)), strings.ToLower(r.Host)
+	switch {
+	case strings.HasPrefix(serialised, "https://"):
+		host = strings.TrimSuffix(host, ":443")
+	case strings.HasPrefix(serialised, "http://"):
+		host = strings.TrimSuffix(host, ":80")
+	}
+	if serialised == origin && host == r.Host {
 		return r
 	}
 
 	folded := r.WithContext(r.Context())
-	folded.Host = lowerHost
+	folded.Host = host
 	folded.Header = r.Header.Clone()
-	folded.Header.Set("Origin", lowerOrigin)
+	folded.Header.Set("Origin", serialised)
 
 	return folded
 }

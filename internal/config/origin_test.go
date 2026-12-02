@@ -13,6 +13,8 @@ func TestSerialiseOrigin(t *testing.T) {
 		"*":                      "*",
 		"null":                   "null",
 		"https://a.example/path": "https://a.example/path",
+		"https://A.example/":     "https://a.example",
+		"https://a.example:443/": "https://a.example",
 	} {
 		if got := SerialiseOrigin(in); got != want {
 			t.Errorf("SerialiseOrigin(%q) = %q, want %q", in, got, want)
