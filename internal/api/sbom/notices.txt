@@ -1960,7 +1960,7 @@ License: Apache-2.0
 
 ------------------------------------------------------------------------------
 
-github.com/expr-lang/expr v1.17.8
+github.com/expr-lang/expr v1.18.1
 https://github.com/expr-lang/expr
 License: MIT
 
@@ -2106,7 +2106,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-github.com/go-jose/go-jose/v4 v4.1.6
+github.com/go-jose/go-jose/v4 v4.1.9
 https://github.com/go-jose/go-jose
 License: Apache-2.0
 
@@ -3424,7 +3424,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-github.com/klauspost/compress v1.20.3
+github.com/klauspost/compress v1.20.5
 https://github.com/klauspost/compress
 License: Apache-2.0
 
@@ -3736,7 +3736,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-github.com/mark3labs/mcp-go v1.4.0
+github.com/mark3labs/mcp-go v1.6.0
 https://github.com/mark3labs/mcp-go
 License: MIT
 
@@ -4076,7 +4076,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-github.com/ncruces/go-sqlite3 v0.36.0
+github.com/ncruces/go-sqlite3 v0.38.1
 https://github.com/ncruces/go-sqlite3
 License: MIT
 
@@ -4105,7 +4105,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-github.com/ncruces/go-sqlite3-wasm/v6 v6.4.35401
+github.com/ncruces/go-sqlite3-wasm/v6 v6.7.35401
 https://github.com/ncruces/go-sqlite3-wasm
 License: MIT-0
 
@@ -6646,7 +6646,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-github.com/tailscale/wireguard-go v0.0.0-20260928213032-417aef361226
+github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c
 https://github.com/tailscale/wireguard-go
 License: MIT
 
@@ -9289,7 +9289,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/crypto v0.58.0
+golang.org/x/crypto v0.59.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9357,7 +9357,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/net v0.62.0
+golang.org/x/net v0.63.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9391,7 +9391,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/oauth2 v0.37.0
+golang.org/x/oauth2 v0.38.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9425,7 +9425,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/sync v0.24.0
+golang.org/x/sync v0.25.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9459,7 +9459,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/sys v0.49.0
+golang.org/x/sys v0.50.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9493,7 +9493,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/term v0.47.0
+golang.org/x/term v0.48.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -9527,7 +9527,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-golang.org/x/text v0.43.0
+golang.org/x/text v0.44.0
 License: BSD-3-Clause
 
 Copyright 2009 The Go Authors.
@@ -10348,7 +10348,7 @@ limitations under the License.
 
 ------------------------------------------------------------------------------
 
-gvisor.dev/gvisor v0.0.0-20260915211658-a6f909f08a72
+gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e
 License: Apache-2.0
 
 
@@ -10608,7 +10608,7 @@ Some files carry the "BSD" license, noted at the top of each file:
 
 ------------------------------------------------------------------------------
 
-tailscale.com v1.104.4
+tailscale.com v1.106.1
 License: BSD-3-Clause
 
 BSD 3-Clause License
@@ -10643,7 +10643,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
 
-@ai-sdk/gateway 4.0.115
+@ai-sdk/gateway 4.0.152
 https://ai-sdk.dev/docs
 License: Apache-2.0
 
@@ -10663,7 +10663,7 @@ limitations under the License.
 
 ------------------------------------------------------------------------------
 
-@ai-sdk/provider 4.0.28
+@ai-sdk/provider 4.0.39
 https://ai-sdk.dev/docs
 License: Apache-2.0
 
@@ -10683,7 +10683,7 @@ limitations under the License.
 
 ------------------------------------------------------------------------------
 
-@ai-sdk/provider-utils 5.0.61
+@ai-sdk/provider-utils 5.0.83
 https://ai-sdk.dev/docs
 License: Apache-2.0
 
@@ -10703,7 +10703,7 @@ limitations under the License.
 
 ------------------------------------------------------------------------------
 
-@ai-sdk/vue 4.0.142
+@ai-sdk/vue 4.0.179
 https://ai-sdk.dev/docs
 License: Apache-2.0
 
@@ -10957,6 +10957,35 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+@codemirror/autocomplete 6.20.4
+git+https://code.haverbeke.berlin/codemirror/autocomplete.git
+License: MIT
+
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+------------------------------------------------------------------------------
+
 @codemirror/commands 6.11.1
 git+https://code.haverbeke.berlin/codemirror/commands.git
 License: MIT
@@ -11160,35 +11189,6 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@codemirror/language 6.12.4
-git+https://code.haverbeke.berlin/codemirror/language.git
-License: MIT
-
-MIT License
-
-Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-
-------------------------------------------------------------------------------
-
 @codemirror/language 6.13.1
 git+https://code.haverbeke.berlin/codemirror/language.git
 License: MIT
@@ -11247,8 +11247,8 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@codemirror/state 6.7.5
-git+https://code.haverbeke.berlin/codemirror/state.git
+@codemirror/lint 6.9.8
+git+https://code.haverbeke.berlin/codemirror/lint.git
 License: MIT
 
 MIT License
@@ -11307,35 +11307,6 @@ THE SOFTWARE.
 
 @codemirror/streamparser 6.0.0
 git+https://code.haverbeke.berlin/codemirror/streamparser.git
-License: MIT
-
-MIT License
-
-Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-
-------------------------------------------------------------------------------
-
-@codemirror/view 6.43.12
-git+https://code.haverbeke.berlin/codemirror/view.git
 License: MIT
 
 MIT License
@@ -12271,7 +12242,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@kurkle/color 0.3.4
+@kurkle/color 0.6.6
 https://github.com/kurkle/color#readme
 License: MIT
 
@@ -12317,8 +12288,8 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@lezer/css 1.3.6
-git+https://code.haverbeke.berlin/lezer/css.git
+@lezer/common 1.5.7
+git+https://code.haverbeke.berlin/lezer/common.git
 License: MIT
 
 MIT License
@@ -12346,8 +12317,8 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@lezer/highlight 1.2.3
-https://github.com/lezer-parser/highlight.git
+@lezer/css 1.3.6
+git+https://code.haverbeke.berlin/lezer/css.git
 License: MIT
 
 MIT License
@@ -13306,21 +13277,6 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@replit/codemirror-css-color-picker 6.3.0
-https://github.com/replit/Codemirror-CSS-color-picker
-License: MIT
-
-No license text is published for this package.
-
-Its package.json and the npm registry both declare MIT, and its
-repository, github.com/replit/Codemirror-CSS-color-picker, carries no
-license file on its default branch. The declared license stands; only
-its text is missing, and none is reproduced here because writing one
-would assert a copyright holder and year the authors never stated.
-
-
-------------------------------------------------------------------------------
-
 @rolldown/pluginutils 1.0.1
 https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme
 License: MIT
@@ -13350,7 +13306,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/agent-chat 0.12.49
+@scalar/agent-chat 0.12.60
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13379,7 +13335,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/api-client 3.23.6
+@scalar/api-client 3.29.2
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13408,7 +13364,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/api-reference 1.76.4
+@scalar/api-reference 1.85.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13437,7 +13393,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/asyncapi-to-markdown 0.2.5
+@scalar/asyncapi-to-markdown 0.2.16
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13466,7 +13422,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/asyncapi-upgrader 0.1.18
+@scalar/asyncapi-upgrader 0.1.25
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13495,7 +13451,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/blocks 0.6.3
+@scalar/blocks 0.11.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13524,7 +13480,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/code-highlight 0.4.11
+@scalar/components 0.36.1
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13553,7 +13509,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/components 0.33.1
+@scalar/helpers 0.20.1
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13582,7 +13538,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/helpers 0.16.4
+@scalar/highlight 0.9.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13611,7 +13567,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/highlight 0.6.0
+@scalar/icons 0.7.12
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13640,7 +13596,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/icons 0.7.8
+@scalar/json-magic 0.23.1
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13669,7 +13625,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/json-magic 0.17.0
+@scalar/localization 0.2.17
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13698,7 +13654,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/localization 0.2.9
+@scalar/markdown 0.1.3
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13727,7 +13683,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/oas-utils 0.20.18
+@scalar/oas-utils 0.20.29
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13756,7 +13712,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/openapi-to-markdown 1.7.3
+@scalar/openapi-to-markdown 1.7.14
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13785,7 +13741,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/openapi-types 0.9.8
+@scalar/openapi-types 0.9.10
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13814,7 +13770,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/openapi-upgrader 0.4.6
+@scalar/openapi-upgrader 0.5.3
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13843,7 +13799,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/schemas 0.16.0
+@scalar/schemas 0.21.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13872,7 +13828,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/sidebar 0.12.6
+@scalar/sidebar 0.13.4
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13901,7 +13857,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/snippetz 0.10.14
+@scalar/snippetz 0.10.24
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13930,7 +13886,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/themes 0.20.0
+@scalar/themes 0.22.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -13959,8 +13915,8 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/typebox 0.1.3
-https://github.com/sinclairzx81/typebox
+@scalar/typebox 0.1.4
+https://github.com/scalar/typebox
 License: MIT
 
 TypeBox
@@ -13969,7 +13925,7 @@ Json Schema Type Builder with Static Type Resolution for TypeScript
 
 The MIT License (MIT)
 
-Copyright (c) 2017-2025 Haydn Paterson (sinclair) <haydn.developer@gmail.com>
+Copyright (c) 2017-2026 Haydn Paterson
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -13991,7 +13947,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/types 0.26.0
+@scalar/types 0.33.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14020,7 +13976,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/use-codemirror 0.14.16
+@scalar/use-codemirror 0.14.21
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14049,7 +14005,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/use-hooks 0.4.22
+@scalar/use-hooks 0.5.1
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14078,7 +14034,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/use-toasts 0.10.6
+@scalar/use-toasts 0.10.11
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14107,7 +14063,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/validation 0.6.7
+@scalar/validation 0.6.9
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14136,7 +14092,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@scalar/workspace-store 0.69.3
+@scalar/workspace-store 0.78.0
 https://github.com/scalar/scalar
 License: MIT
 
@@ -14401,7 +14357,7 @@ limitations under the License.
 
 ------------------------------------------------------------------------------
 
-@tanstack/query-core 5.105.0
+@tanstack/query-core 5.108.4
 https://tanstack.com/query
 License: MIT
 
@@ -14430,7 +14386,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@tanstack/react-query 5.105.0
+@tanstack/react-query 5.108.4
 https://tanstack.com/query
 License: MIT
 
@@ -14459,7 +14415,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@tanstack/react-virtual 3.14.24
+@tanstack/react-virtual 3.14.28
 https://tanstack.com/virtual
 License: MIT
 
@@ -14517,7 +14473,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@tanstack/virtual-core 3.19.9
+@tanstack/virtual-core 3.19.13
 https://tanstack.com/virtual
 License: MIT
 
@@ -15330,7 +15286,7 @@ License: Apache-2.0
 
 ------------------------------------------------------------------------------
 
-@vue/compiler-core 3.5.44
+@vue/compiler-core 3.5.46
 https://github.com/vuejs/core/tree/main/packages/compiler-core#readme
 License: MIT
 
@@ -15359,7 +15315,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/compiler-dom 3.5.44
+@vue/compiler-dom 3.5.46
 https://github.com/vuejs/core/tree/main/packages/compiler-dom#readme
 License: MIT
 
@@ -15388,7 +15344,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/compiler-sfc 3.5.44
+@vue/compiler-sfc 3.5.46
 https://github.com/vuejs/core/tree/main/packages/compiler-sfc#readme
 License: MIT
 
@@ -15417,7 +15373,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/compiler-ssr 3.5.44
+@vue/compiler-ssr 3.5.46
 https://github.com/vuejs/core/tree/main/packages/compiler-ssr#readme
 License: MIT
 
@@ -15446,7 +15402,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/reactivity 3.5.44
+@vue/reactivity 3.5.46
 https://github.com/vuejs/core/tree/main/packages/reactivity#readme
 License: MIT
 
@@ -15475,7 +15431,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/runtime-core 3.5.44
+@vue/runtime-core 3.5.46
 https://github.com/vuejs/core/tree/main/packages/runtime-core#readme
 License: MIT
 
@@ -15504,7 +15460,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/runtime-dom 3.5.44
+@vue/runtime-dom 3.5.46
 https://github.com/vuejs/core/tree/main/packages/runtime-dom#readme
 License: MIT
 
@@ -15533,7 +15489,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/server-renderer 3.5.44
+@vue/server-renderer 3.5.46
 https://github.com/vuejs/core/tree/main/packages/server-renderer#readme
 License: MIT
 
@@ -15562,7 +15518,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@vue/shared 3.5.44
+@vue/shared 3.5.46
 https://github.com/vuejs/core/tree/main/packages/shared#readme
 License: MIT
 
@@ -15863,7 +15819,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-ai 7.0.142
+ai 7.0.179
 https://ai-sdk.dev/docs
 License: Apache-2.0
 
@@ -16079,7 +16035,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-chart.js 4.6.1
+chart.js 4.6.2
 https://www.chartjs.org
 License: MIT
 
@@ -16432,7 +16388,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-cron-parser 5.10.2
+cron-parser 5.10.7
 https://github.com/harrisiirak/cron-parser.git
 License: MIT
 
@@ -16461,13 +16417,13 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-cross-spawn 7.0.6
+cross-spawn 8.0.0
 https://github.com/moxystudio/node-cross-spawn
 License: MIT
 
 The MIT License (MIT)
 
-Copyright (c) 2018 Made With MOXY Lda <hello@moxy.studio>
+Copyright (c) 2018-2026 Made With MOXY Lda <hello@moxy.studio>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -16490,7 +16446,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-csstype 3.2.3
+csstype 3.2.4
 https://github.com/frenic/csstype
 License: MIT
 
@@ -17065,7 +17021,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-elkjs 0.12.1
+elkjs 0.12.2
 https://github.com/kieler/elkjs.git
 License: EPL-2.0 OR GPL-3.0-or-later
 
@@ -17547,7 +17503,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-focus-trap 8.2.4
+focus-trap 8.2.6
 https://github.com/focus-trap/focus-trap#readme
 License: MIT
 
@@ -18319,6 +18275,36 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+hast-util-to-text 4.0.5
+syntax-tree/hast-util-to-text
+License: MIT
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+------------------------------------------------------------------------------
+
 hast-util-whitespace 3.0.0
 syntax-tree/hast-util-whitespace
 License: MIT
@@ -18575,29 +18561,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-isexe 2.0.0
-https://github.com/isaacs/isexe#readme
-License: ISC
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-
-------------------------------------------------------------------------------
-
 jose 6.2.12
 https://github.com/panva/jose
 License: MIT
@@ -18627,7 +18590,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-js-base64 3.9.5
+js-base64 3.9.7
 git+https://github.com/dankogai/js-base64.git
 License: BSD-3-Clause
 
@@ -18954,7 +18917,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-lucide-react 1.66.0
+lucide-react 1.82.0
 https://lucide.dev
 License: ISC
 
@@ -19441,7 +19404,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-microdiff 1.5.0
+microdiff 1.6.0
 https://github.com/AsyncBanana/microdiff#readme
 License: MIT
 
@@ -20395,6 +20358,34 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+nanoid 6.0.2
+ai/nanoid
+License: MIT
+
+The MIT License (MIT)
+
+Copyright 2017 Andrey Sitnik <andrey@sitnik.es>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+------------------------------------------------------------------------------
+
 neverpanic 0.0.8
 https://github.com/bgrcs/neverpanic
 License: MIT
@@ -20481,13 +20472,13 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-path-key 3.1.1
+path-key 4.0.0
 sindresorhus/path-key
 License: MIT
 
 MIT License
 
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -20732,6 +20723,21 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+proto-parser 0.0.9
+https://github.com/lancewuz/proto-parser
+License: ISC
+
+No license text is published for this package.
+
+Its package.json and the npm registry both declare ISC, and its
+repository, github.com/lancewuz/proto-parser, carries no license file
+on its default branch. The declared license stands; only its text is
+missing, and none is reproduced here because writing one would assert
+a copyright holder and year the authors never stated.
+
+
+------------------------------------------------------------------------------
+
 radix-vue 1.9.17
 https://github.com/unovue/radix-vue
 License: MIT
@@ -20862,7 +20868,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-react-router 7.18.5
+react-router 7.18.7
 https://github.com/remix-run/react-router
 License: MIT
 
@@ -20893,7 +20899,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-react-router-dom 7.18.5
+react-router-dom 7.18.7
 https://github.com/remix-run/react-router
 License: MIT
 
@@ -21366,7 +21372,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-set-cookie-parser 3.1.3
+set-cookie-parser 4.0.0
 https://github.com/nfriedly/set-cookie-parser
 License: MIT
 
@@ -21458,7 +21464,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-source-map-js 1.2.2
+source-map-js 1.2.4
 https://github.com/7rulnik/source-map-js
 License: BSD-3-Clause
 
@@ -21842,7 +21848,7 @@ License: Apache-2.0
 
 ------------------------------------------------------------------------------
 
-tabbable 6.5.0
+tabbable 6.5.2
 https://github.com/focus-trap/tabbable#readme
 License: MIT
 
@@ -21889,7 +21895,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-tailwind-merge 3.7.0
+tailwind-merge 3.7.1
 https://github.com/dcastil/tailwind-merge
 License: MIT
 
@@ -21918,7 +21924,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-tailwindcss 4.3.3
+tailwindcss 4.3.5
 https://tailwindcss.com
 License: MIT
 
@@ -22521,36 +22527,6 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-unist-util-visit-parents 6.0.2
-syntax-tree/unist-util-visit-parents
-License: MIT
-
-(The MIT License)
-
-Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
-------------------------------------------------------------------------------
-
 unist-util-visit-parents 6.1.0
 syntax-tree/unist-util-visit-parents
 License: MIT
@@ -22728,7 +22704,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-vue 3.5.44
+vue 3.5.46
 https://vuejs.org/
 License: MIT
 
@@ -22926,29 +22902,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
-------------------------------------------------------------------------------
-
-which 2.0.2
-git://github.com/isaacs/node-which.git
-License: ISC
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 ------------------------------------------------------------------------------

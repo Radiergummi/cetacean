@@ -548,7 +548,7 @@ func TestPackedSignatureWithALeadingZeroInRVerifies(t *testing.T) {
 		t.Fatalf("unmarshal key set: %v", err)
 	}
 
-	signature, err := jose.ParseSigned(token, []jose.SignatureAlgorithm{jose.ES256})
+	signature, err := jose.ParseSignedCompact(token, []jose.SignatureAlgorithm{jose.ES256})
 	if err != nil {
 		t.Fatalf("go-jose could not parse the token: %v", err)
 	}

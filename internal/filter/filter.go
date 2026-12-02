@@ -13,6 +13,7 @@ import (
 	"github.com/docker/docker/api/types/volume"
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/ast"
+	"github.com/expr-lang/expr/file"
 	"github.com/expr-lang/expr/vm"
 
 	"github.com/radiergummi/cetacean/internal/cache"
@@ -115,6 +116,10 @@ func (c *programCache) put(key cacheKey, prog Program) {
 // ErrBudget reports that an evaluation outlived its context or that one step
 // exceeded its size bound.
 var ErrBudget = errors.New("filter evaluation budget exhausted")
+
+// exprMemoryBudget is how expr reports its own allocation budget; the sentinel
+// behind it is in an internal package.
+const exprMemoryBudget = "memory budget exceeded"
 
 // None of these names is a token the expression grammar can produce, so an
 // expression can neither call a check itself nor shadow the context it reads.
@@ -224,6 +229,9 @@ func EvaluateContext(ctx context.Context, prog Program, env map[string]any) (boo
 	env[budgetContext] = ctx
 	out, err := expr.Run(prog, env)
 	if err != nil {
+		if fe := (*file.Error)(nil); errors.As(err, &fe) && fe.Message == exprMemoryBudget {
+			return false, ErrBudget
+		}
 		return false, err
 	}
 	b, ok := out.(bool)

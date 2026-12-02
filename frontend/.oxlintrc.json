@@ -46,6 +46,7 @@
     "react/static-components": "warn",
     "react/purity": "warn",
     "react/preserve-manual-memoization": "warn",
+    "react/immutability": "warn",
     "react/incompatible-library": "error",
     "react-perf/jsx-no-new-object-as-prop": "off",
     "react-perf/jsx-no-new-array-as-prop": "off",

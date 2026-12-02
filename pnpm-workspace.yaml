@@ -16,10 +16,12 @@ allowBuilds:
 # would drop the constraint silently. One map covers both packages now, so the
 # entry that is a ceiling rather than a floor has to name whose ceiling it is.
 overrides:
+  cross-spawn: ">=7.1.0"
+  "@emnapi/runtime": "^1.11.3"
   brace-expansion: ">=5.0.9"
   fast-uri: ">=4.2.3"
   hono: ">=4.12.34"
-  minimatch: ">=11.0.1"
+  minimatch: ">=11.0.10"
   ip-address: ">=10.7.4"
   postcss: ">=8.5.23"
   systeminformation: ">=5.33.16"

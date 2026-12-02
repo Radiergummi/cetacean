@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- Built with Go 1.27.4, fixing an HTTP server crash (CVE-2026-97054), and updated dependencies to clear every outstanding advisory
+
 ## [0.19.0] - 2026-11-05
 
 ### Added

@@ -89,6 +89,13 @@ var licenseTextless = map[string]string{
 		"license file on its default branch. The declared license stands; only\n" +
 		"its text is missing, and none is reproduced here because writing one\n" +
 		"would assert a copyright holder and year the authors never stated.\n",
+	"proto-parser": "No license text is published for this package.\n" +
+		"\n" +
+		"Its package.json and the npm registry both declare ISC, and its\n" +
+		"repository, github.com/lancewuz/proto-parser, carries no license file\n" +
+		"on its default branch. The declared license stands; only its text is\n" +
+		"missing, and none is reproduced here because writing one would assert\n" +
+		"a copyright holder and year the authors never stated.\n",
 }
 
 // Harvest resolves every Go and npm component to its source directory and
