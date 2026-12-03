@@ -310,7 +310,7 @@
   "go:github.com/klauspost/compress@v1.20.5": {
    "license": "0d9e582ee4bff57bf1189c9e514e6da7"
   },
-  "go:github.com/mark3labs/mcp-go@v1.6.0": {
+  "go:github.com/mark3labs/mcp-go@v1.7.0": {
    "license": "5e13dbbc1d120fc2a03cecde7c91424a"
   },
   "go:github.com/mdlayher/netlink@v1.11.2": {
@@ -751,13 +751,13 @@
   "npm:@tanstack/react-query@5.108.4": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
-  "npm:@tanstack/react-virtual@3.14.28": {
+  "npm:@tanstack/react-virtual@3.14.29": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
   "npm:@tanstack/virtual-core@3.17.11": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
-  "npm:@tanstack/virtual-core@3.19.13": {
+  "npm:@tanstack/virtual-core@3.19.14": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
   "npm:@tanstack/vue-virtual@3.13.39": {
@@ -1120,7 +1120,7 @@
   "npm:lowlight@3.3.0": {
    "license": "dd1081884a92952802f4803110a6bb54"
   },
-  "npm:lucide-react@1.82.0": {
+  "npm:lucide-react@1.84.0": {
    "license": "b495047bd93a9b06913511076f504dab"
   },
   "npm:luxon@3.7.2": {
