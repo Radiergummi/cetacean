@@ -51,6 +51,22 @@ func TestCORS_AllowedOrigin(t *testing.T) {
 	}
 }
 
+func TestCORSMatchesAnOriginWhateverItsCaseOrDefaultPort(t *testing.T) {
+	cfg := &CORSConfig{AllowedOrigins: []string{"https://example.com"}}
+	handler := cors(cfg)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+
+	for _, origin := range []string{"https://EXAMPLE.com", "https://example.com:443"} {
+		r := httptest.NewRequest("GET", "/nodes", nil)
+		r.Header.Set("Origin", origin)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+
+		if got := w.Header().Get("Access-Control-Allow-Origin"); got != origin {
+			t.Errorf("%s: ACAO = %q, want it reflected", origin, got)
+		}
+	}
+}
+
 func TestCORS_DisallowedOrigin(t *testing.T) {
 	cfg := &CORSConfig{AllowedOrigins: []string{"https://example.com"}}
 	handler := cors(cfg)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

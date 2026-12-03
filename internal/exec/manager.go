@@ -182,22 +182,28 @@ func (m *Manager) Create(
 
 	// Shutdown may have swept past while the record was written, so a session
 	// that appears after it ends here. It stays opening until it has, so that
-	// Shutdown also waits for its end record.
+	// Shutdown also waits for its end record; otherwise it leaves opening at
+	// once, or admit would count it twice.
 	m.mu.Lock()
 	m.sessions[e.ID] = e
 	closing := m.closing
-	m.mu.Unlock()
-
-	if closing {
-		m.End(e.ID, "shutdown", nil)
+	if !closing {
+		delete(m.opening, e.ID)
 	}
-
-	m.mu.Lock()
-	delete(m.opening, e.ID)
 	snapshot := e.Session
 	m.mu.Unlock()
 
-	return snapshot, nil
+	if !closing {
+		return snapshot, nil
+	}
+
+	m.End(e.ID, "shutdown", nil)
+
+	m.mu.Lock()
+	delete(m.opening, e.ID)
+	m.mu.Unlock()
+
+	return Session{}, ErrShuttingDown
 }
 
 // admit reserves a session within the limits, in m.opening until Create adds it.
@@ -335,8 +341,13 @@ func (m *Manager) Connected(sid string) error {
 		m.Finish(sid, Exit{Code: -1, Outcome: OutcomeDetached})
 	default:
 		end := m.record("exec.end", e)
+		m.endWrites++
 		m.mu.Unlock()
 		_ = m.write(end)
+
+		m.mu.Lock()
+		m.endWrites--
+		m.mu.Unlock()
 	}
 
 	return ErrNotPending
@@ -605,8 +616,18 @@ func (m *Manager) Shutdown(ctx context.Context) {
 	m.closing = true
 	m.mu.Unlock()
 
-	for _, s := range m.List() {
-		m.End(s.ID, "shutdown", nil)
+	// Ending an unattached session writes its end record, which may block.
+	ended := make(chan struct{})
+	go func() {
+		defer close(ended)
+		for _, s := range m.List() {
+			m.End(s.ID, "shutdown", nil)
+		}
+	}()
+	select {
+	case <-ctx.Done():
+		return
+	case <-ended:
 	}
 
 	ticker := time.NewTicker(10 * time.Millisecond)
@@ -621,8 +642,9 @@ func (m *Manager) Shutdown(ctx context.Context) {
 	}
 }
 
-// settling reports whether an attached session is still live, a create is in
-// progress, or an end record is still being written.
+// settling reports whether an attached session is still live or its start
+// record is being written, a create is in progress, or an end record is still
+// being written.
 func (m *Manager) settling() bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -632,7 +654,7 @@ func (m *Manager) settling() bool {
 	}
 
 	for _, e := range m.sessions {
-		if e.attached && e.State != StateEnded {
+		if e.starting || e.attached && e.State != StateEnded {
 			return true
 		}
 	}

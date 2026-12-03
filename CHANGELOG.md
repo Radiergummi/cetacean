@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed
+- `POST /tasks/{id}/exec` answers `503` while Cetacean shuts down
 - The exec terminal refuses a WebSocket upgrade sending `Sec-Fetch-Site: none`, or any cross-site `Sec-Fetch-Site` with no `Origin`
 
 ### Fixed

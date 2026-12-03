@@ -122,7 +122,7 @@ func cors(cfg *CORSConfig) func(http.Handler) http.Handler {
 			}
 
 			if !wildcard {
-				if _, ok := allowed[origin]; !ok {
+				if _, ok := allowed[config.SerialiseOrigin(origin)]; !ok {
 					next.ServeHTTP(w, r)
 					return
 				}

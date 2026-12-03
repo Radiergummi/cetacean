@@ -369,10 +369,10 @@ func TestManagerShutdownWaitsForACreateInProgress(t *testing.T) {
 		}
 		return nil
 	}
-	created := make(chan Session, 1)
+	created := make(chan error, 1)
 	go func() {
-		s, _ := m.Create(alice, "", target, "local")
-		created <- s
+		_, err := m.Create(alice, "", target, "local")
+		created <- err
 	}()
 	<-writing
 
@@ -383,14 +383,91 @@ func TestManagerShutdownWaitsForACreateInProgress(t *testing.T) {
 		defer cancel()
 		m.Shutdown(ctx)
 	}()
+	for closing := false; !closing; {
+		m.mu.Lock()
+		closing = m.closing
+		m.mu.Unlock()
+	}
 	close(release)
-	s := <-created
+	err := <-created
 	<-shut
 
-	got, ok := m.Get(s.ID)
-	if !ok || got.State != StateEnded || got.Reason != "shutdown" {
-		t.Errorf("session = %+v", got)
+	if !errors.Is(err, ErrShuttingDown) {
+		t.Errorf("create = %v, want ErrShuttingDown", err)
 	}
+	got := m.List()
+	if len(got) != 1 || got[0].State != StateEnded || got[0].Reason != "shutdown" {
+		t.Errorf("sessions = %+v", got)
+	}
+	assertEvents(t, rec, "exec.open", "exec.end")
+}
+
+func TestManagerShutdownDoesNotWaitPastItsContextForAStuckEnd(t *testing.T) {
+	m, rec, _ := newTestManager(t, Limits{})
+	_, _ = m.Create(alice, "", target, "local")
+	release := make(chan struct{})
+	defer close(release)
+	rec.refuse = func(r audit.Record) error {
+		if r.Event == "exec.end" {
+			<-release
+		}
+		return nil
+	}
+
+	shut := make(chan struct{})
+	go func() {
+		defer close(shut)
+		ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+		defer cancel()
+		m.Shutdown(ctx)
+	}()
+	select {
+	case <-shut:
+	case <-time.After(2 * time.Second):
+		t.Fatal("Shutdown waited past its context for an end record that never landed")
+	}
+}
+
+func TestManagerShutdownWaitsForAStartInProgressAndItsEnd(t *testing.T) {
+	m, rec, _ := newTestManager(t, Limits{})
+	s, _ := m.Create(alice, "", target, "local")
+	ctx, _ := m.Attach(s.ID, alice)
+	writing, release := make(chan struct{}), make(chan struct{})
+	rec.refuse = func(r audit.Record) error {
+		if r.Event == "exec.start" {
+			close(writing)
+			<-release
+		}
+		return nil
+	}
+	connected := make(chan error, 1)
+	go func() { connected <- m.Connected(s.ID) }()
+	<-writing
+
+	go func() {
+		<-ctx.Done()
+		m.Finish(s.ID, Exit{Code: -1, Outcome: OutcomeDetached})
+	}()
+	shut := make(chan struct{})
+	go func() {
+		defer close(shut)
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		m.Shutdown(ctx)
+	}()
+
+	select {
+	case <-shut:
+		t.Fatal("Shutdown returned while the start record was being written")
+	case <-time.After(50 * time.Millisecond):
+	}
+	close(release)
+	<-shut
+
+	if err := <-connected; !errors.Is(err, ErrNotPending) {
+		t.Errorf("connected = %v, want ErrNotPending", err)
+	}
+	assertEvents(t, rec, "exec.open", "exec.start", "exec.end")
 }
 
 func TestManagerShutdownDoesNotWaitPastItsContextForAStuckOpen(t *testing.T) {

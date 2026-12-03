@@ -588,8 +588,8 @@ func TestCreateExecSessionDuringShutdownIs503(t *testing.T) {
 	if w.Header().Get("Retry-After") != "" {
 		t.Errorf("Retry-After = %q", w.Header().Get("Retry-After"))
 	}
-	if got := recorder.denials(); len(got) != 0 {
-		t.Errorf("denials = %v, want none", got)
+	if got := recorder.denials(); !slices.Equal(got, []string{"shutdown"}) {
+		t.Errorf("denials = %v, want [shutdown]", got)
 	}
 }
 

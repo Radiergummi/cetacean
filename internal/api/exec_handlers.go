@@ -209,6 +209,7 @@ func (h *Handlers) HandleCreateExecSession(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if errors.Is(err, exec.ErrShuttingDown) {
+		h.exec.Manager.Denied(id, clientIP(r), target, "shutdown")
 		problem.WriteStatus(w, r, http.StatusServiceUnavailable, err.Error())
 		return
 	}
