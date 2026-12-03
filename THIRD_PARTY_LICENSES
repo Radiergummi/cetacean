@@ -3736,7 +3736,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-github.com/mark3labs/mcp-go v1.6.0
+github.com/mark3labs/mcp-go v1.7.0
 https://github.com/mark3labs/mcp-go
 License: MIT
 
@@ -14415,7 +14415,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@tanstack/react-virtual 3.14.28
+@tanstack/react-virtual 3.14.29
 https://tanstack.com/virtual
 License: MIT
 
@@ -14473,7 +14473,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-@tanstack/virtual-core 3.19.13
+@tanstack/virtual-core 3.19.14
 https://tanstack.com/virtual
 License: MIT
 
@@ -18917,7 +18917,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-lucide-react 1.82.0
+lucide-react 1.84.0
 https://lucide.dev
 License: ISC
 
