@@ -696,6 +696,7 @@ open of a task you can read, and a refused attach to or `DELETE` of a session th
 `exec.denied`. An attach refused because no transport reaches the node (`EXE002`) also ends the session, so it writes
 `exec.end` as well. A shell never starts unless `exec.start` is written, but a session whose `exec.open` couldn't be
 written still opens, so the log can show a start with no open. A `DELETE` the cross-origin check refuses isn't recorded.
+If records are lost, an `audit.dropped` record with no identity or session gives their number as `dropped`.
 
 ## Response format
 

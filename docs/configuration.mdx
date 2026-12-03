@@ -440,7 +440,8 @@ group, or revoking the grants their provider sends, leaves their shell running u
   `stdout`, or an absolute file path. On `stdout` records are tagged `"log":"audit"` and are part
   of Cetacean's own service logs, readable by anyone allowed to read that service; delivery is best
   effort. A file is reopened on `SIGHUP` for rotation, and a shell is refused when its record can't
-  be written.
+  be written. Records of what already happened wait behind a stuck write and land late, in order;
+  an `audit.dropped` record counts any that were lost.
 </ConfigParam>
 
 ## Recommendation sizing

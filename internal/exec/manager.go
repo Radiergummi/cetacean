@@ -541,6 +541,10 @@ func (m *Manager) record(event string, e *entry) audit.Record {
 		},
 		Reason: e.Reason,
 	}
+	switch event {
+	case "exec.open", "exec.end", "exec.denied":
+		rec.Settled = true
+	}
 	if e.EndedBy != nil {
 		rec.EndedBy = new(e.EndedBy.auditIdentity())
 	}

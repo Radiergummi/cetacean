@@ -1,10 +1,12 @@
 package audit
 
 import (
+	"encoding/json"
 	"errors"
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -280,5 +282,216 @@ func TestFileAbandonedWriteReportsWhetherItLanded(t *testing.T) {
 		}
 	case <-time.After(time.Second):
 		t.Fatal("Landed never reported the late write")
+	}
+}
+
+// stuckFile is a File whose first write holds a settled record until release,
+// and whose writer records what lands.
+func stuckFile(t *testing.T, deadline time.Duration) (*File, *lines, chan struct{}) {
+	t.Helper()
+	f, w := linesFile(t, deadline)
+	_ = f.Write(Record{Event: "stuck", Settled: true})
+	<-w.entered
+
+	return f, w, w.release
+}
+
+func linesFile(t *testing.T, deadline time.Duration) (*File, *lines) {
+	t.Helper()
+	w := &lines{release: make(chan struct{}), entered: make(chan struct{}, 64)}
+	f := newFile(func() (io.WriteCloser, error) { return w, nil }, deadline)
+	if err := f.reopen(); err != nil {
+		t.Fatal(err)
+	}
+
+	return f, w
+}
+
+type lines struct {
+	release  chan struct{}
+	entered  chan struct{}
+	failures atomic.Int32
+
+	mu     sync.Mutex
+	got    []Record
+	closed bool
+}
+
+func (l *lines) Write(p []byte) (int, error) {
+	l.entered <- struct{}{}
+	<-l.release
+	if l.failures.Add(-1) >= 0 {
+		return 0, errors.New("disk full")
+	}
+
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.closed {
+		return 0, os.ErrClosed
+	}
+	for line := range strings.Lines(string(p)) {
+		var r Record
+		_ = json.Unmarshal([]byte(line), &r)
+		l.got = append(l.got, r)
+	}
+
+	return len(p), nil
+}
+
+func (l *lines) Close() error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.closed = true
+
+	return nil
+}
+
+func (l *lines) events() []string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	var events []string
+	for _, r := range l.got {
+		events = append(events, r.Event)
+	}
+
+	return events
+}
+
+func (l *lines) await(t *testing.T, n int) {
+	t.Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		if len(l.events()) >= n {
+			return
+		}
+		time.Sleep(time.Millisecond)
+	}
+	t.Fatalf("lines = %v, want %d", l.events(), n)
+}
+
+func TestSettledRecordsLandInOrderBehindAStuckWrite(t *testing.T) {
+	f, w, release := stuckFile(t, 20*time.Millisecond)
+
+	for _, event := range []string{"second", "third"} {
+		err := f.Write(Record{Event: event, Settled: true})
+		if !errors.Is(err, ErrUnavailable) {
+			t.Fatalf("settled write = %v, want it reported as failed", err)
+		}
+	}
+
+	close(release)
+	w.await(t, 3)
+	if got := w.events(); !slices.Equal(got, []string{"stuck", "second", "third"}) {
+		t.Errorf("lines = %v", got)
+	}
+}
+
+func TestAnUnsettledRecordBehindAStuckWriteNeverLands(t *testing.T) {
+	f, w, release := stuckFile(t, 20*time.Millisecond)
+
+	err := f.Write(Record{Event: "start"})
+	if _, ok := errors.AsType[*AbandonedError](err); ok || !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("queued start = %v, want a plain ErrUnavailable", err)
+	}
+	_ = f.Write(Record{Event: "end", Settled: true})
+
+	close(release)
+	w.await(t, 2)
+	if got := w.events(); !slices.Equal(got, []string{"stuck", "end"}) {
+		t.Errorf("lines = %v", got)
+	}
+}
+
+func TestOverflowIsReportedWithTheNextRecord(t *testing.T) {
+	f, w, release := stuckFile(t, 5*time.Millisecond)
+	f.limit = 1
+
+	_ = f.Write(Record{Event: "kept", Settled: true})
+	for range 3 {
+		if err := f.Write(Record{Event: "lost", Settled: true}); !errors.Is(err, ErrUnavailable) {
+			t.Fatalf("overflowing write = %v", err)
+		}
+	}
+	if err := f.Write(Record{Event: "refused"}); !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("overflowing start = %v", err)
+	}
+
+	close(release)
+	w.await(t, 3)
+	if got := w.events(); !slices.Equal(got, []string{"stuck", "audit.dropped", "kept"}) {
+		t.Fatalf("lines = %v", got)
+	}
+	if got := w.got[1].Dropped; got != 3 {
+		t.Errorf("dropped = %d, want the 3 settled records, not the refused start", got)
+	}
+}
+
+func TestLossIsReportedThoughNothingElseIsWaiting(t *testing.T) {
+	f, w := linesFile(t, time.Second)
+	close(w.release)
+	w.failures.Store(1)
+
+	if err := f.Write(Record{Event: "end", Settled: true}); !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("failed write = %v", err)
+	}
+
+	w.await(t, 1)
+	if w.got[0].Event != "audit.dropped" || w.got[0].Dropped != 1 {
+		t.Errorf("record = %+v", w.got[0])
+	}
+}
+
+func TestLossSurvivesAFailedReport(t *testing.T) {
+	f, w, release := stuckFile(t, 5*time.Millisecond)
+	w.failures.Store(2)
+
+	_ = f.Write(Record{Event: "second", Settled: true})
+	close(release)
+
+	w.await(t, 1)
+	if w.got[0].Event != "audit.dropped" || w.got[0].Dropped != 2 {
+		t.Errorf("record = %+v, want both failed records counted", w.got[0])
+	}
+}
+
+func TestCloseDrainsTheQueue(t *testing.T) {
+	f, w, release := stuckFile(t, 5*time.Millisecond)
+	_ = f.Write(Record{Event: "second", Settled: true})
+	f.deadline = 5 * time.Second
+
+	go func() {
+		time.Sleep(10 * time.Millisecond)
+		close(release)
+	}()
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	if got := w.events(); !slices.Equal(got, []string{"stuck", "second"}) {
+		t.Errorf("lines at close = %v, want both before the file closed", got)
+	}
+}
+
+func TestCloseGivesUpOnAQueueThatCannotDrain(t *testing.T) {
+	f, _, release := stuckFile(t, 20*time.Millisecond)
+	defer close(release)
+	_ = f.Write(Record{Event: "waiting", Settled: true})
+
+	done := make(chan error, 1)
+	go func() { done <- f.Close() }()
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("Close did not give up")
+	}
+}
+
+func TestADroppedRecordCarriesNoIdentity(t *testing.T) {
+	b, err := line(Record{Event: "audit.dropped", Dropped: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(b), "identity") {
+		t.Errorf("line = %s", b)
 	}
 }
