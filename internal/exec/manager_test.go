@@ -329,6 +329,20 @@ func TestManagerRecordsTheOpen(t *testing.T) {
 	}
 }
 
+func TestManagerOnlyTheStartRecordGatesAnAction(t *testing.T) {
+	m, rec, _ := newTestManager(t, Limits{})
+	s := connect(t, m, alice)
+	m.DeniedSession(s.ID, bob, "", "EXE004")
+	m.Finish(s.ID, Exit{Code: 0, Outcome: OutcomeExited})
+
+	for _, r := range rec.records {
+		if r.Settled == (r.Event == "exec.start") {
+			t.Errorf("%s: Settled = %v", r.Event, r.Settled)
+		}
+	}
+	assertEvents(t, rec, "exec.open", "exec.start", "exec.denied", "exec.end")
+}
+
 func TestManagerShowsNoSessionBeforeItsOpenIsWritten(t *testing.T) {
 	m, rec, _ := newTestManager(t, Limits{})
 	var seen []Session
