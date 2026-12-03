@@ -1,4 +1,4 @@
-import { api } from "../api/client";
+import { api, setTagParams } from "../api/client";
 import ActivityFeed from "../components/ActivityFeed";
 import AddAnnotationButton from "../components/annotations/AddAnnotationButton";
 import TagSearch from "../components/annotations/TagSearch";
@@ -11,8 +11,9 @@ import { useDebouncedInvalidation } from "../hooks/useDebouncedInvalidation";
 import { useUrlParam } from "../hooks/useUrlParam";
 import { apiPath } from "../lib/basePath";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
-import { Download } from "lucide-react";
+import { Download, MessageSquare } from "lucide-react";
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 
 /** The most entries `GET /history` returns in one page. */
 const historyLimit = 200;
@@ -81,6 +82,11 @@ export default function History() {
   const create = data?.pages[0]?.annotatable ?? false;
 
   const csvHref = apiPath(api.historyPath(filters).replace("/history", "/history.csv"));
+  const annotationsParams = new URLSearchParams();
+
+  setTagParams(annotationsParams, tags, matchAny);
+
+  const annotationsQuery = annotationsParams.toString();
 
   return (
     <div>
@@ -89,6 +95,13 @@ export default function History() {
         actions={
           <div className="flex items-center gap-2">
             {create && <AddAnnotationButton />}
+            <Link
+              to={annotationsQuery ? `/annotations?${annotationsQuery}` : "/annotations"}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              <MessageSquare className="size-3.5" />
+              Annotations
+            </Link>
             <a
               href={csvHref}
               download

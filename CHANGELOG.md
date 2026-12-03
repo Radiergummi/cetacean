@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The History page links to the annotations list, carrying its tag filter
+
 ### Changed
 - A `PATCH` with an unsupported `Content-Type` answers `415` even when its precondition fails, and `404` first when the resource it names is gone
 - `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes

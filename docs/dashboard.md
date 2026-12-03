@@ -317,8 +317,10 @@ The history page at `/history`, linked from the recent activity on the cluster o
 has seen and the [annotations](#annotations), newest first, with older entries a button away. Filter it by resource
 type, by kind (changes or annotations), or with the search box, which keeps the rows showing each of its words: in a
 name, an action, who made the change, an annotation's text, or the start of an ID. A word starting with `#` filters
-by tag, completed from the tags in use. Tab or Enter takes the highlighted tag, and Space keeps the tag as typed. The
-filters are held in the URL. **Download CSV** saves what the filters match as CSV. Recent activity elsewhere folds
+by tag, completed from the tags in use. Tab or Enter takes the highlighted tag, and Space keeps the tag as typed.
+With two or more tags, **Every tag** or **Any tag** sets whether a row needs all of them or one. The filters are held
+in the URL. **Annotations** opens the [annotations list](#annotations) with the same tags, and **Download CSV** saves
+what the filters match as CSV. Recent activity elsewhere folds
 consecutive changes to one resource into a single row with a count, but the history page lists every entry.
 
 A change made through Cetacean names who made it and whether they used the dashboard, the API, or MCP. A change
