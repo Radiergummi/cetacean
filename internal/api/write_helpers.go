@@ -9,6 +9,7 @@ import (
 	"mime"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/docker/docker/api/types/swarm"
@@ -510,13 +511,18 @@ func writeServiceSectionError(
 // Returns false and writes a 415 error response if not satisfied.
 func requireMergePatch(w http.ResponseWriter, r *http.Request) bool {
 	if requestMediaType(r) != "application/merge-patch+json" {
-		if r.Method == http.MethodPatch {
-			w.Header().Set("Accept-Patch", AcceptMergePatch)
-		}
-		problem.Write(w, r, "API004", "expected Content-Type: application/merge-patch+json")
+		refuseMediaType(w, r, AcceptMergePatch)
 		return false
 	}
 	return true
+}
+
+// refuseMediaType answers 415 for a body whose type is none of accepted.
+func refuseMediaType(w http.ResponseWriter, r *http.Request, accepted ...string) {
+	if r.Method == http.MethodPatch {
+		w.Header().Set("Accept-Patch", strings.Join(accepted, ", "))
+	}
+	problem.Write(w, r, "API004", "Content-Type must be "+strings.Join(accepted, " or "))
 }
 
 // requestMediaType is the request's Content-Type without parameters, lowered
@@ -545,13 +551,7 @@ func parsePatchMutator(
 	isMergePatch := ct == "application/merge-patch+json"
 
 	if !isJSONPatch && !isMergePatch {
-		w.Header().Set("Accept-Patch", AcceptPatch)
-		problem.Write(
-			w,
-			r,
-			"API004",
-			"Content-Type must be application/json-patch+json or application/merge-patch+json",
-		)
+		refuseMediaType(w, r, "application/json-patch+json", AcceptMergePatch)
 		return nil, false
 	}
 

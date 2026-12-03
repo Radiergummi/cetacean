@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - `POST /tasks/{id}/exec` answers `503` while Cetacean shuts down
 - The exec terminal refuses a WebSocket upgrade sending `Sec-Fetch-Site: none`, or any cross-site `Sec-Fetch-Site` with no `Origin`
+- A `PATCH` with an unsupported `Content-Type` answers `415` even when its precondition fails, and `404` first when the resource it names is gone
+- `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes
 
 ### Fixed
 - `server.cors.origins` entries match whatever their case or default port, and origins compare case-insensitively on writes

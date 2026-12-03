@@ -650,3 +650,14 @@ func TestEditLinksKeepAnEscapedName(t *testing.T) {
 		t.Errorf("edit links = %v, want the name kept escaped", got)
 	}
 }
+
+func TestAPatchRouteThatDeclaresNoMediaTypeIsRefused(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Error("registered a PATCH route that declares no media types")
+		}
+	}()
+
+	mux := &routeRecorder{mux: http.NewServeMux()}
+	mux.Handle("PATCH /things/{id}", tieredHandler{Handler: http.NotFoundHandler()})
+}

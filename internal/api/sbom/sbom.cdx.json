@@ -1010,18 +1010,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.6.0?type=module",
+      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.7.0?type=module",
       "type": "library",
       "name": "github.com/mark3labs/mcp-go",
-      "version": "v1.6.0",
+      "version": "v1.7.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3738f975b295d9cfbea116f23f28470b588dc24dfabaf4de14ee875e73dfb7aa"
+          "content": "0a21718db5f878facd94a96f635690318645ee187732df4b5a43ab9bf9239ea0"
         }
       ],
-      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.6.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.7.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/mark3labs/mcp-go",
@@ -5815,12 +5815,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/react-virtual@3.14.28",
+      "bom-ref": "frontend@0.0.0|@tanstack/react-virtual@3.14.29",
       "type": "library",
       "author": "Tanner Linsley",
       "group": "@tanstack",
       "name": "react-virtual",
-      "version": "3.14.28",
+      "version": "3.14.29",
       "description": "Headless UI for virtualizing scrollable elements in React",
       "licenses": [
         {
@@ -5829,7 +5829,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/react-virtual@3.14.28",
+      "purl": "pkg:npm/%40tanstack/react-virtual@3.14.29",
       "externalReferences": [
         {
           "url": "https://tanstack.com/virtual",
@@ -5840,11 +5840,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.28.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.29.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ce833879d748554b0eb2e9ce7b6eaeafe87a60941bbddcd4d746b6b4acc8a2f4e1bb93f84af13243e711c7499b78a7e09d1d0ccfb291fcdc2b6771b3567505fe"
+              "content": "371b8059a82fc5da44621ffbf9558420a0e8ace311603d927e40fbcb7240226e344e5df260facbd5d1e91ce7526f6678aa508a44a5910dccbfeacfea0dbaa95a"
             }
           ],
           "type": "distribution"
@@ -5889,12 +5889,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/virtual-core@3.19.13",
+      "bom-ref": "frontend@0.0.0|@tanstack/virtual-core@3.19.14",
       "type": "library",
       "author": "Tanner Linsley",
       "group": "@tanstack",
       "name": "virtual-core",
-      "version": "3.19.13",
+      "version": "3.19.14",
       "description": "Headless UI for virtualizing scrollable elements in TS/JS + Frameworks",
       "licenses": [
         {
@@ -5903,7 +5903,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/virtual-core@3.19.13",
+      "purl": "pkg:npm/%40tanstack/virtual-core@3.19.14",
       "externalReferences": [
         {
           "url": "https://tanstack.com/virtual",
@@ -5914,11 +5914,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.19.13.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.19.14.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "0b20af326ee6e49baf3d6e9e30f664641664e9d8b24ab95440d351a503e2127876bda932821c7cd87c37c16d931c552c97ac49eae33895251a880d93d28616f3"
+              "content": "df3eaad48544c0faa45c908e1a47e918aac60855038101471652823b11c9679f7e7ee1ce05f12063a4430fed51aea591ae12a729369f6f2eabf50a07f0059a34"
             }
           ],
           "type": "distribution"
@@ -10306,11 +10306,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|lucide-react@1.82.0",
+      "bom-ref": "frontend@0.0.0|lucide-react@1.84.0",
       "type": "library",
       "author": "Eric Fennis",
       "name": "lucide-react",
-      "version": "1.82.0",
+      "version": "1.84.0",
       "description": "A Lucide icon library package for React applications.",
       "licenses": [
         {
@@ -10319,7 +10319,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/lucide-react@1.82.0",
+      "purl": "pkg:npm/lucide-react@1.84.0",
       "externalReferences": [
         {
           "url": "https://lucide.dev",
@@ -10334,11 +10334,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.82.0.tgz",
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.84.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ea3480a49c55667c8e18ee6aef283189a566cedf3b3ad91fce9539683d78a61df65bbf2106d9b0124563d9e846ca17c4ca748ce931049c584fab6e108523b3ea"
+              "content": "91320afd25713075bf77b8698e095eb9f44e377b3a8963afbfbc3d0bc01e1900d8338b43c96a79f3196d0c7ce587bfb1daec9d35ebebafb160880bf4fddca72c"
             }
           ],
           "type": "distribution"

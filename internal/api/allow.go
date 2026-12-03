@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"slices"
@@ -24,13 +25,14 @@ const AcceptMergePatch = "application/merge-patch+json"
 // handlers carry that level, so the router records what each write route needs
 // and Allow is read off the routes instead of a list kept beside them.
 type tieredChain struct {
-	gates       Chain // the authorization gates, which run first
-	chain       Chain
-	level       config.OperationsLevel
-	permits     func(*http.Request) bool // whether the caller holds the write grant
-	acceptPatch string
-	noContent   bool
-	bodyAlways  bool
+	gates      Chain // the authorization gates, which run first
+	chain      Chain
+	level      config.OperationsLevel
+	permits    func(*http.Request) bool // whether the caller holds the write grant
+	noContent  bool
+	bodyAlways bool
+	patchTypes []string // what the handler accepts; nil when it refuses nothing
+	plainJSON  bool     // a PATCH body decoded as plain JSON, whatever its type
 }
 
 func (h *Handlers) tiered(
@@ -68,9 +70,25 @@ func (c tieredChain) AnswersWithABody() tieredChain {
 }
 
 // TakesJSONPatch marks a PATCH route whose handler parses JSON Patch as well
-// as a merge patch; any other PATCH route is advertised as merge-only.
+// as a merge patch.
 func (c tieredChain) TakesJSONPatch() tieredChain {
-	c.acceptPatch = AcceptPatch
+	c.patchTypes = []string{"application/json-patch+json", AcceptMergePatch}
+
+	return c
+}
+
+// TakesMergePatch marks a PATCH route whose handler refuses anything but a
+// merge patch.
+func (c tieredChain) TakesMergePatch() tieredChain {
+	c.patchTypes = []string{AcceptMergePatch}
+
+	return c
+}
+
+// TakesPlainJSON marks a PATCH route whose handler decodes plain JSON and
+// checks no media type, so conditional refuses none before its preconditions.
+func (c tieredChain) TakesPlainJSON() tieredChain {
+	c.plainJSON = true
 
 	return c
 }
@@ -90,9 +108,29 @@ func (c tieredChain) ThenFunc(fn http.HandlerFunc) http.Handler {
 	if !c.noContent {
 		chain = chain.Append(acceptsJSONAnswer(c.bodyAlways))
 	}
+	if c.patchTypes != nil {
+		chain = chain.Append(declaresPatchTypes(c.patchTypes))
+	}
+
+	acceptPatch := strings.Join(c.patchTypes, ", ")
+	if c.plainJSON {
+		acceptPatch = "application/json"
+	}
 
 	return tieredHandler{
-		chain.Append(c.chain.constructors...).ThenFunc(fn), c.level, c.acceptPatch, c.permits,
+		chain.Append(c.chain.constructors...).ThenFunc(fn), c.level, acceptPatch, c.permits,
+	}
+}
+
+// patchTypesKey carries the media types a PATCH route takes, for conditional.
+type patchTypesKey struct{}
+
+func declaresPatchTypes(accepted []string) Constructor {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			ctx := context.WithValue(r.Context(), patchTypesKey{}, accepted)
+			next.ServeHTTP(w, r.WithContext(ctx))
+		})
 	}
 }
 
