@@ -56,6 +56,7 @@ tool get_logs -> ui://cetacean/logs
   get_logs.stack: string
   get_logs.tail: number
   get_logs.task: string
+  get_logs.wait: number
 tool get_metrics -> ui://cetacean/metrics
   get_metrics.by: string enum(node,service)
   get_metrics.id: string
