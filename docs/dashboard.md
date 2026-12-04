@@ -365,7 +365,7 @@ or copy the URL into a feed reader. The history, annotations, search and recomme
 
 ## Licenses
 
-The licenses page, linked from the footer, lists every open-source dependency bundled into Cetacean, both Go
+The licenses page, linked from the footer, lists every open-source dependency bundled into Cetacean: both Go
 modules and frontend packages. Search by name, or filter by ecosystem and license. Clicking a license badge opens
 the full text for that dependency, with its NOTICE file if it ships one. The header links to the complete
 attribution document.
