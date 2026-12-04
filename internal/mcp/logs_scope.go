@@ -1,6 +1,7 @@
 package mcp
 
 import (
+	"cmp"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -161,7 +162,12 @@ func (s *Server) readScopedLogs(
 	// the same tail bounds, because it is the same function.
 	resp := finishLogRead(merged, wanted, opts.since)
 	resp.Errors = failures
-	resp.Cursor = nextScopedCursor(services, resumed, resp.Lines)
+	floor := ""
+	if cursor, ok := logs.ParseCursor(opts.since); ok && !perServiceResume {
+		floor = cursor
+	}
+
+	resp.Cursor = nextScopedCursor(services, resumed, floor, resp.Lines)
 
 	// The cap is disclosed in the tool description, but the description is not
 	// the half a model reasons over: a cluster-wide grep that read 25 of 60
@@ -262,19 +268,20 @@ func (s *Server) servicesInScope(
 // plain timestamp as `since`, and the two have to be told apart.
 const scopedCursorPrefix = "cs1:"
 
-// nextScopedCursor records where each service in scope was left. The positions
-// come from the lines actually returned, never from what was fetched: the
-// merged cut can drop a service's lines, and a position past an unseen line
-// loses it for good. A service that returned nothing keeps its position.
+// nextScopedCursor records where each service in scope was left, from the lines
+// actually returned, never from what was fetched: a position past a line the
+// merged cut dropped loses it for good. A service that returned nothing keeps
+// its position, or takes floor, the plain `since` that bounded the read.
 func nextScopedCursor(
 	services []swarm.Service,
 	resumed map[string]string,
+	floor string,
 	delivered []logs.LogLine,
 ) string {
 	positions := make(map[string]string, len(services))
 
 	for _, svc := range services {
-		if previous := resumed[svc.ID]; previous != "" {
+		if previous := cmp.Or(resumed[svc.ID], floor); previous != "" {
 			positions[svc.ID] = previous
 		}
 	}

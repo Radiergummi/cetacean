@@ -498,3 +498,29 @@ func TestScopedReadStaysQuietWhenTheMergeFits(t *testing.T) {
 		t.Errorf("reported truncation on a merge that fitted (note %q)", got.Note)
 	}
 }
+
+// A plain `since` bounds every service. Recording positions only for the
+// services that logged would leave the quiet ones unbounded on the next call.
+func TestScopedCursorKeepsAPositionForAQuietService(t *testing.T) {
+	c := cache.New(nil)
+	c.SetService(stackService("svca", "demo_a", "demo"))
+	c.SetService(stackService("svcb", "demo_b", "demo"))
+
+	since := "2026-09-05T14:00:00.000000000Z"
+	streamer := &perServiceStreamer{frames: map[string][]byte{
+		"svcb": buildLogFrame(1, "2026-09-05T14:00:05.000000000Z hello\n"),
+	}}
+	srv := newLogTestServer(t, c, streamer)
+
+	got, err := srv.readScopedLogs(
+		context.Background(), "stack", "demo", logOptions{tail: 10, since: since},
+	)
+	if err != nil {
+		t.Fatalf("readScopedLogs: %v", err)
+	}
+
+	positions, ok := decodeScopedCursor(got.Cursor)
+	if !ok || positions["svca"] != since {
+		t.Errorf("positions = %v, want svca kept at %s", positions, since)
+	}
+}

@@ -39,12 +39,12 @@ it blocks until a matching line arrives or `wait` runs out.
 must not return last hour's error. A caller can still pass an earlier `since` or a cursor. The
 default doesn't apply without `wait`, so plain reads are unchanged.
 
-**The follow.** The read opens Docker's follow stream with the same widened `tail` the one-shot
-read uses. It drops lines at or before `since` with the existing `logs.FilterSince`, which also
-covers lines written between the first read and the stream opening. The read collects lines that
-pass `level` and `contains`. After the first match it keeps collecting for a short grace period,
-about a second, so a burst comes back as one batch, then returns. `tail` caps the batch as it does
-now.
+**The follow.** The wait opens Docker's follow stream for live lines only (`tail=0`) before it
+runs the one-shot read, so a line written between the two lands in one of them. Live lines aren't
+filtered by time: each task's timestamps come from its node's clock, and a node running behind
+Cetacean would otherwise have its new output dropped. The wait collects lines that pass `level`
+and `contains`. After the first match it keeps collecting for a short grace period, about a
+second, so a burst comes back as one batch, then returns. `tail` caps the batch as it does now.
 
 **How it ends.** The result is the existing `LogResourceResponse`, with a cursor that feeds the
 next call. A new field, `timedOut`, is set when `wait` ran out with no match. The lines are then

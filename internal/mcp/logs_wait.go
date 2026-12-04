@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"maps"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -67,7 +66,6 @@ func (s *Server) claimLogWait() (release func(), ok bool) {
 type followTarget struct {
 	kind    docker.LogKind
 	id      string
-	since   string
 	service *swarm.Service
 }
 
@@ -88,23 +86,25 @@ func (s *Server) waitLogs(
 	opts logOptions,
 	wait time.Duration,
 ) (LogResourceResponse, error) {
+	if s.logs == nil {
+		return s.readLogsImpl(ctx, kind, target, opts)
+	}
+
+	follow := s.openFollow(ctx, []followTarget{{kind: kind, id: target}}, opts)
+	defer follow.stop()
+
 	resp, err := s.readLogsImpl(ctx, kind, target, opts)
-	if err != nil || len(resp.Lines) > 0 || s.logs == nil {
+	if err != nil || len(resp.Lines) > 0 {
 		return resp, err
 	}
 
-	// The follow's backlog covers whatever was written between the read above
-	// and the stream opening; `since` drops the rest of it.
-	tail := strconv.Itoa(min(boundLogTail(opts.tail)*10, maxLogTail))
-	targets := []followTarget{{kind: kind, id: target, since: opts.since}}
-
-	matched, failures, ended, err := s.followLogs(ctx, targets, tail, opts, wait)
-	if err != nil {
-		return LogResourceResponse{}, err
+	if len(follow.failures) > 0 {
+		return LogResourceResponse{}, fmt.Errorf("follow logs: %s", follow.failures[0])
 	}
 
-	if len(failures) > 0 {
-		return LogResourceResponse{}, fmt.Errorf("follow logs: %s", failures[0])
+	matched, ended, err := follow.collect(ctx, wait)
+	if err != nil {
+		return LogResourceResponse{}, err
 	}
 
 	resp = finishLogRead(matched, boundLogTail(opts.tail), opts.since)
@@ -129,40 +129,38 @@ func markWaitOutcome(resp *LogResourceResponse, ended bool) {
 	resp.TimedOut = true
 }
 
-// followLogs follows every target at once and returns the lines that pass the
-// filters, logWaitGrace after the first of them. It returns early when every
-// stream has ended, and with the context's error when the caller goes away.
-func (s *Server) followLogs(
+// liveFollow is the follow streams of one wait. They are opened before the
+// wait's first read and carry live lines only, so a line written between the
+// two is in one of them, and no live line is judged by its node's clock.
+type liveFollow struct {
+	arrivals chan logs.LogLine
+	finished chan struct{}
+	open     int
+	failures []string
+	stop     context.CancelFunc
+}
+
+func (s *Server) openFollow(
 	ctx context.Context,
 	targets []followTarget,
-	tail string,
 	opts logOptions,
-	wait time.Duration,
-) (matched []logs.LogLine, failures []string, ended bool, err error) {
+) *liveFollow {
 	followCtx, cancel := context.WithCancel(ctx)
-	defer cancel()
-
-	arrivals := make(chan logs.LogLine)
-	finished := make(chan struct{}, len(targets))
-	open := 0
+	follow := &liveFollow{
+		arrivals: make(chan logs.LogLine),
+		finished: make(chan struct{}, len(targets)),
+		stop:     cancel,
+	}
 
 	for _, target := range targets {
-		reader, openErr := s.logs.Logs(
-			followCtx,
-			target.kind,
-			target.id,
-			tail,
-			true,
-			target.since,
-			"",
-		)
-		if openErr != nil {
-			failures = append(failures, fmt.Sprintf("%s: %v", target.name(), openErr))
+		reader, err := s.logs.Logs(followCtx, target.kind, target.id, "0", true, "", "")
+		if err != nil {
+			follow.failures = append(follow.failures, fmt.Sprintf("%s: %v", target.name(), err))
 
 			continue
 		}
 
-		open++
+		follow.open++
 
 		go func() {
 			<-followCtx.Done()
@@ -176,11 +174,21 @@ func (s *Server) followLogs(
 			close(parsed)
 		}()
 
-		go forwardFollowed(followCtx, target, opts, parsed, arrivals, finished)
+		go forwardFollowed(followCtx, target, opts, parsed, follow.arrivals, follow.finished)
 	}
 
-	if open == 0 {
-		return nil, failures, true, nil
+	return follow
+}
+
+// collect returns the lines that pass the filters, logWaitGrace after the
+// first of them. It returns early when every stream has ended, and with the
+// context's error when the caller goes away.
+func (f *liveFollow) collect(
+	ctx context.Context,
+	wait time.Duration,
+) (matched []logs.LogLine, ended bool, err error) {
+	if f.open == 0 {
+		return nil, true, nil
 	}
 
 	deadline := time.NewTimer(wait)
@@ -191,23 +199,23 @@ func (s *Server) followLogs(
 	for {
 		select {
 		case <-ctx.Done():
-			return nil, failures, false, ctx.Err()
+			return nil, false, ctx.Err()
 
 		case <-deadline.C:
-			return matched, failures, false, nil
+			return matched, false, nil
 
 		case <-grace:
-			return matched, failures, false, nil
+			return matched, false, nil
 
-		case line := <-arrivals:
+		case line := <-f.arrivals:
 			matched = append(matched, line)
 			if grace == nil {
 				grace = time.After(logWaitGrace)
 			}
 
-		case <-finished:
-			if open--; open == 0 {
-				return matched, failures, true, nil
+		case <-f.finished:
+			if f.open--; f.open == 0 {
+				return matched, true, nil
 			}
 		}
 	}
@@ -224,13 +232,7 @@ func forwardFollowed(
 	arrivals chan<- logs.LogLine,
 	finished chan<- struct{},
 ) {
-	cursor, bounded := logs.ParseCursor(target.since)
-
 	for line := range parsed {
-		if bounded && !logs.Newer(line.Timestamp, cursor) {
-			continue
-		}
-
 		one := []logs.LogLine{line}
 		if len(filterLogContains(filterLogLines(one, opts.level), opts.contains)) == 0 {
 			continue
@@ -265,9 +267,8 @@ func (s *Server) waitScopedLogs(
 	opts logOptions,
 	wait time.Duration,
 ) (LogResourceResponse, error) {
-	resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
-	if err != nil || len(resp.Lines) > 0 || s.logs == nil {
-		return resp, err
+	if s.logs == nil {
+		return s.readScopedLogs(ctx, "stack", stack, opts)
 	}
 
 	services, _, err := s.servicesInScope(ctx, "stack", stack)
@@ -275,38 +276,38 @@ func (s *Server) waitScopedLogs(
 		return LogResourceResponse{}, err
 	}
 
-	resumed, perService := decodeScopedCursor(opts.since)
 	targets := make([]followTarget, 0, len(services))
-
 	for i := range services {
-		since := opts.since
-		if perService {
-			since = resumed[services[i].ID]
-		}
-
 		targets = append(targets, followTarget{
 			kind:    docker.ServiceLog,
 			id:      services[i].ID,
-			since:   since,
 			service: &services[i],
 		})
 	}
 
-	tail := strconv.Itoa(scopedTailPerService)
+	follow := s.openFollow(ctx, targets, opts)
+	defer follow.stop()
 
-	matched, failures, ended, err := s.followLogs(ctx, targets, tail, opts, wait)
+	resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
+	if err != nil || len(resp.Lines) > 0 {
+		return resp, err
+	}
+
+	matched, ended, err := follow.collect(ctx, wait)
 	if err != nil {
 		return LogResourceResponse{}, err
 	}
 
+	// The read's cursor holds a position for every service, the quiet ones at
+	// a plain `since`; the follow's lines move only the services they came from.
+	resumed, _ := decodeScopedCursor(resp.Cursor)
+
 	resp = finishLogRead(matched, boundLogTail(opts.tail), opts.since)
-	resp.Errors = append([]string{}, failures...)
+	resp.Errors = append([]string{}, follow.failures...)
 	slices.Sort(resp.Errors)
 
-	// A plain `since` leaves no position to keep when nothing arrived, and an
-	// empty cursor would send the next call back to "now", past what it missed.
-	if cursor := nextScopedCursor(services, resumed, resp.Lines); cursor != "" {
-		resp.Cursor = cursor
+	if len(resp.Lines) > 0 {
+		resp.Cursor = nextScopedCursor(services, resumed, "", resp.Lines)
 	}
 
 	markWaitOutcome(&resp, ended)

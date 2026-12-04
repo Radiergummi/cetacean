@@ -18,14 +18,15 @@ import (
 // liveLogStreamer serves a fixed backlog to a one-shot read and a pipe to a
 // follow, which the test writes frames into while the call is waiting.
 type liveLogStreamer struct {
-	backlog       []byte
-	followBacklog []byte
+	backlog []byte
 
-	mu      sync.Mutex
-	follows int
-	writer  *io.PipeWriter
-	opened  chan struct{}
-	closed  chan struct{}
+	mu         sync.Mutex
+	calls      []string
+	writer     *io.PipeWriter
+	opened     chan struct{}
+	closed     chan struct{}
+	openOnce   sync.Once
+	closedOnce sync.Once
 }
 
 func newLiveLogStreamer() *liveLogStreamer {
@@ -35,33 +36,31 @@ func newLiveLogStreamer() *liveLogStreamer {
 func (f *liveLogStreamer) Logs(
 	ctx context.Context,
 	_ docker.LogKind,
-	_, _ string,
+	_, tail string,
 	follow bool,
 	_, _ string,
 ) (io.ReadCloser, error) {
 	if !follow {
+		f.mu.Lock()
+		f.calls = append(f.calls, "read")
+		f.mu.Unlock()
+
 		return io.NopCloser(bytes.NewReader(f.backlog)), nil
 	}
 
 	reader, writer := io.Pipe()
 
 	f.mu.Lock()
-	f.follows++
+	f.calls = append(f.calls, "follow tail="+tail)
 	f.writer = writer
 	f.mu.Unlock()
 
-	go func() {
-		if len(f.followBacklog) > 0 {
-			_, _ = writer.Write(f.followBacklog)
-		}
-
-		close(f.opened)
-	}()
+	f.openOnce.Do(func() { close(f.opened) })
 
 	go func() {
 		<-ctx.Done()
 		_ = reader.Close()
-		close(f.closed)
+		f.closedOnce.Do(func() { close(f.closed) })
 	}()
 
 	return reader, nil
@@ -145,10 +144,6 @@ func TestGetLogsWaitReturnsExistingMatchAtOnce(t *testing.T) {
 
 	if len(resp.Lines) != 1 || resp.TimedOut {
 		t.Fatalf("lines = %d, timedOut = %v; want 1, false", len(resp.Lines), resp.TimedOut)
-	}
-
-	if streamer.follows != 0 {
-		t.Errorf("follows = %d, want 0", streamer.follows)
 	}
 }
 
@@ -268,7 +263,7 @@ func TestGetLogsWaitResolvesARelativeSince(t *testing.T) {
 
 func TestGetLogsWaitDefaultsSinceToNow(t *testing.T) {
 	streamer := newLiveLogStreamer()
-	streamer.followBacklog = buildLogFrame(1, stampAt(time.Now().Add(-time.Minute))+" old error\n")
+	streamer.backlog = buildLogFrame(1, stampAt(time.Now().Add(-time.Minute))+" old error\n")
 	srv := newLogTestServer(t, cache.New(nil), streamer)
 
 	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
@@ -284,23 +279,42 @@ func TestGetLogsWaitDefaultsSinceToNow(t *testing.T) {
 	}
 }
 
-func TestGetLogsWaitKeepsALineFromTheGap(t *testing.T) {
-	since := time.Now().Add(-10 * time.Second)
+// A line written between the read and the follow opening would be in neither,
+// so the follow opens first, for live lines only.
+func TestGetLogsWaitOpensTheFollowBeforeReading(t *testing.T) {
 	streamer := newLiveLogStreamer()
-	streamer.followBacklog = buildLogFrame(1, stampAt(since.Add(5*time.Second))+" in the gap\n")
 	srv := newLogTestServer(t, cache.New(nil), streamer)
+
+	if _, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"service": "svc1",
+		"wait":    float64(1),
+	}); err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if got := strings.Join(streamer.calls, ", "); got != "follow tail=0, read" {
+		t.Errorf("calls = %s, want the follow (tail=0) before the read", got)
+	}
+}
+
+// A live line is new whatever its timestamp says: a task's clock is its
+// node's, and one running behind Cetacean's must not have its output dropped.
+func TestGetLogsWaitKeepsALiveLineFromALaggingClock(t *testing.T) {
+	streamer := newLiveLogStreamer()
+	srv := newLogTestServer(t, cache.New(nil), streamer)
+
+	go streamer.write(t, stampAt(time.Now().Add(-5*time.Second))+" lagging\n")
 
 	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
 		"service": "svc1",
-		"since":   stampAt(since),
 		"wait":    float64(5),
 	})
 	if err != nil {
 		t.Fatalf("get_logs: %v", err)
 	}
 
-	if len(resp.Lines) != 1 || resp.Lines[0].Message != "in the gap" {
-		t.Fatalf("lines = %+v, want the line from the gap", resp.Lines)
+	if len(resp.Lines) != 1 || resp.Lines[0].Message != "lagging" {
+		t.Fatalf("lines = %+v, want the lagging node's live line", resp.Lines)
 	}
 }
 
@@ -573,5 +587,35 @@ func TestGetLogsStackWaitReportsAFailedService(t *testing.T) {
 
 	if len(resp.Errors) != 1 || !strings.Contains(resp.Errors[0], "demo_svca") {
 		t.Errorf("errors = %v, want demo_svca named", resp.Errors)
+	}
+}
+
+// Following a stack is a loop of waits. A service that was quiet on the first
+// call has to resume from where that call started, not from nowhere.
+func TestGetLogsStackWaitSecondCallSkipsAQuietServicesOldLines(t *testing.T) {
+	srv, streams := newStackWaitServer(t)
+	streams["svca"].backlog = buildLogFrame(1, stampAt(time.Now().Add(-time.Minute))+" old\n")
+
+	go streams["svcb"].write(t, stampAt(time.Now().Add(time.Second))+" ready\n")
+
+	first, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"wait":  float64(5),
+	})
+	if err != nil || len(first.Lines) != 1 {
+		t.Fatalf("first call: lines = %+v, err = %v; want svcb's line", first.Lines, err)
+	}
+
+	second, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"since": first.Cursor,
+		"wait":  float64(1),
+	})
+	if err != nil {
+		t.Fatalf("second call: %v", err)
+	}
+
+	if len(second.Lines) != 0 {
+		t.Errorf("second call returned %+v, want nothing older than the first call", second.Lines)
 	}
 }
