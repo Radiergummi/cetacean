@@ -56,6 +56,10 @@ type LogResourceResponse struct {
 	// fan-out covers. The cap is otherwise invisible in the payload, and the
 	// model reasons over the result rather than the tool description.
 	Note string `json:"note,omitempty"`
+
+	// TimedOut reports that a get_logs `wait` ran out with nothing matching.
+	// Cursor is then where the wait started, so the next call resumes there.
+	TimedOut bool `json:"timedOut,omitempty"`
 }
 
 const (

@@ -105,7 +105,7 @@ What the cluster is doing now, and what it did recently.
 
 <McpTool name="get_logs" level={0}>
     <Fragment slot="arguments">exactly one of `service`, `task`, `stack`, `cluster`; plus `contains`, `tail` (100 lines
-        in all, across replicas and services), `since`, `level` (`debug`, `info`, `warn`, `error`, `fatal`)</Fragment>
+        in all, across replicas and services), `since`, `level` (`debug`, `info`, `warn`, `error`, `fatal`), `wait` (seconds, at most 300)</Fragment>
 
     Fetches recent log lines from one scope.
 
@@ -115,6 +115,12 @@ What the cluster is doing now, and what it did recently.
     `cluster` merge server-side and attribute each line to its service, so grepping the cluster with `contains`
     costs one call; a wide read covers at most 25 services and reports what it couldn't reach in `errors` rather
     than failing.
+
+    `wait` makes the call block when nothing after `since` matches, until a matching line arrives or the time runs
+    out, so an agent can wait for a job to finish or a deploy to log its first error in one call. `since` defaults to
+    the moment of the call, and a wait that runs out says so with `timedOut`. To follow a log, call again with the
+    returned `cursor` as `since`. A service, task, or stack can be waited on, but not the whole cluster, and at most
+    16 waits run at once.
 </McpTool>
 
 <McpTool name="get_events" level={0}>

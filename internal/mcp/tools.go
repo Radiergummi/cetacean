@@ -283,14 +283,41 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 		)
 	}
 
-	release, err := s.claimLogRead(ctx)
-	if err != nil {
-		return "", err
+	opts := optsFromToolRequest(req)
+	wait := logWait(req)
+
+	if wait > 0 {
+		if clusterWide {
+			return "", errors.New(
+				"`wait` is not accepted with `cluster`: name a `service`, `task` or `stack`",
+			)
+		}
+
+		release, ok := s.claimLogWait()
+		if !ok {
+			return "", fmt.Errorf(
+				"too many log waits in flight (limit %d); retry once one has returned",
+				maxConcurrentLogWaits,
+			)
+		}
+		defer release()
+
+		since, err := resolveWaitSince(opts.since, time.Now())
+		if err != nil {
+			return "", err
+		}
+
+		opts.since = since
+	} else {
+		release, err := s.claimLogRead(ctx)
+		if err != nil {
+			return "", err
+		}
+		defer release()
 	}
-	defer release()
 
 	if stack != "" {
-		resp, err := s.readScopedLogs(ctx, "stack", stack, optsFromToolRequest(req))
+		resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
 		if err != nil {
 			return "", err
 		}
@@ -299,7 +326,7 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 	}
 
 	if clusterWide {
-		resp, err := s.readScopedLogs(ctx, "cluster", "", optsFromToolRequest(req))
+		resp, err := s.readScopedLogs(ctx, "cluster", "", opts)
 		if err != nil {
 			return "", err
 		}
@@ -320,7 +347,16 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 		return "", err
 	}
 
-	resp, err := s.readLogsImpl(ctx, kind, target, optsFromToolRequest(req))
+	if wait > 0 {
+		resp, err := s.waitLogs(ctx, kind, target, opts, wait)
+		if err != nil {
+			return "", err
+		}
+
+		return marshalResult(resp)
+	}
+
+	resp, err := s.readLogsImpl(ctx, kind, target, opts)
 	if err != nil {
 		return "", err
 	}

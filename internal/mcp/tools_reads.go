@@ -19,7 +19,7 @@ func (s *Server) readTools() []toolDef {
 				"get_logs",
 				mcplib.WithToolTitle("Read service or task logs"),
 				mcplib.WithDescription(
-					"Fetch recent log lines from one service, one task, a whole stack, or the whole cluster. Name exactly one scope: `service` merges the output of every live replica; `task` reads a single replica and is the only way to reach one that has already exited; `stack` and `cluster` merge across services server-side, so grepping the cluster is one call rather than one per service, and every line says which service it came from. Swarm discards a task's output once its record falls out of the history window (five per replica slot by default), so on a service restarting in a loop that history is only seconds deep and should be read first. Narrow with `contains` for a substring, `level` for a minimum severity and `since` for a start time — on a wide read `contains` is what keeps the answer small. A wide read covers at most 25 services and reports any it could not reach in `errors` rather than failing. This is a one-shot read; to follow a log, call again passing the returned `cursor` as `since`.",
+					"Fetch recent log lines from one service, one task, a whole stack, or the whole cluster. Name exactly one scope: `service` merges the output of every live replica; `task` reads a single replica and is the only way to reach one that has already exited; `stack` and `cluster` merge across services server-side, so grepping the cluster is one call rather than one per service, and every line says which service it came from. Swarm discards a task's output once its record falls out of the history window (five per replica slot by default), so on a service restarting in a loop that history is only seconds deep and should be read first. Narrow with `contains` for a substring, `level` for a minimum severity and `since` for a start time — on a wide read `contains` is what keeps the answer small. A wide read covers at most 25 services and reports any it could not reach in `errors` rather than failing. To wait for something to be logged — a job finishing, a deploy's first error — pass `wait`: when nothing after `since` matches, the call blocks until a matching line arrives and returns it at once. To follow a log, call again with `wait`, passing the returned `cursor` as `since`; `timedOut` says the wait ran out with nothing matching.",
 				),
 				mcplib.WithOutputSchema[LogResourceResponse](),
 				mcplib.WithReadOnlyHintAnnotation(true),
@@ -61,6 +61,12 @@ func (s *Server) readTools() []toolDef {
 					"since",
 					mcplib.Description(
 						"RFC 3339 timestamp; only return lines emitted strictly after this time.",
+					),
+				),
+				mcplib.WithNumber(
+					"wait",
+					mcplib.Description(
+						"Seconds to block when no line after `since` matches, at most 300; returns as soon as one does. With `wait`, `since` defaults to now. Not accepted with `cluster`.",
 					),
 				),
 				mcplib.WithString(

@@ -114,13 +114,18 @@ func watchTimeout(req mcplib.CallToolRequest) time.Duration {
 // in a test rather than by New — is unbounded, since the bound protects a
 // process serving untrusted callers.
 func (s *Server) claimWatch() (release func(), ok bool) {
-	if s.watches == nil {
+	return claimSlot(s.watches)
+}
+
+// claimSlot takes one slot of a bounding channel; a nil channel is unbounded.
+func claimSlot(slots chan struct{}) (release func(), ok bool) {
+	if slots == nil {
 		return func() {}, true
 	}
 
 	select {
-	case s.watches <- struct{}{}:
-		return func() { <-s.watches }, true
+	case slots <- struct{}{}:
+		return func() { <-slots }, true
 
 	default:
 		return nil, false
