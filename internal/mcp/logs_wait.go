@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"maps"
+	"math"
 	"slices"
 	"strings"
 	"time"
@@ -23,18 +24,20 @@ const (
 	logWaitGrace = time.Second
 
 	// maxConcurrentLogWaits bounds the waits holding Docker follow streams
-	// open. They take no log-read slot, so waiting agents cannot starve reads.
+	// open. Only a wait's first read takes a log-read slot, so waiting agents
+	// cannot starve reads.
 	maxConcurrentLogWaits = 16
 )
 
-// logWait resolves how long a get_logs call may block; zero means not at all.
+// logWait resolves how long a get_logs call may block, rounded up to whole
+// seconds; zero means not at all.
 func logWait(req mcplib.CallToolRequest) time.Duration {
-	wait := time.Duration(req.GetInt("wait", 0)) * time.Second
-	if wait <= 0 {
+	seconds := math.Ceil(req.GetFloat("wait", 0))
+	if !(seconds > 0) {
 		return 0
 	}
 
-	return min(wait, maxLogWait)
+	return time.Duration(min(seconds, maxLogWait.Seconds())) * time.Second
 }
 
 // resolveWaitSince pins a wait's start to a canonical timestamp. A relative or
@@ -84,49 +87,64 @@ func (s *Server) waitLogs(
 	kind docker.LogKind,
 	target string,
 	opts logOptions,
-	wait time.Duration,
+	deadline time.Time,
 ) (LogResourceResponse, error) {
+	release, err := s.claimLogRead(ctx)
+	if err != nil {
+		return LogResourceResponse{}, err
+	}
+
 	if s.logs == nil {
+		defer release()
+
 		return s.readLogsImpl(ctx, kind, target, opts)
 	}
 
 	follow := s.openFollow(ctx, []followTarget{{kind: kind, id: target}}, opts)
 	defer follow.stop()
 
-	resp, err := s.readLogsImpl(ctx, kind, target, opts)
-	if err != nil || len(resp.Lines) > 0 {
-		return resp, err
+	first, err := s.readLogsImpl(ctx, kind, target, opts)
+	release()
+
+	if err != nil || len(first.Lines) > 0 {
+		return first, err
 	}
 
 	if len(follow.failures) > 0 {
 		return LogResourceResponse{}, fmt.Errorf("follow logs: %s", follow.failures[0])
 	}
 
-	matched, ended, err := follow.collect(ctx, wait)
+	matched, ended, err := follow.collect(ctx, deadline)
 	if err != nil {
 		return LogResourceResponse{}, err
 	}
 
-	resp = finishLogRead(matched, boundLogTail(opts.tail), opts.since)
-	markWaitOutcome(&resp, ended)
+	resp := finishLogRead(matched, boundLogTail(opts.tail), opts.since)
+	markWaitOutcome(&resp, first, ended)
 
 	return resp, nil
 }
 
-// markWaitOutcome says why a wait that matched nothing returned.
-func markWaitOutcome(resp *LogResourceResponse, ended bool) {
-	if len(resp.Lines) > 0 {
-		return
+// markWaitOutcome keeps the first read's caveats, which bound what the wait
+// followed too, and says why a wait that matched nothing returned.
+func markWaitOutcome(resp *LogResourceResponse, first LogResourceResponse, ended bool) {
+	resp.Truncated = resp.Truncated || first.Truncated
+	notes := []string{}
+
+	if first.Note != "" {
+		notes = append(notes, first.Note)
 	}
 
-	if ended {
-		resp.Note = "the log stream ended before a matching line arrived: " +
-			"a task's stream ends when the task exits"
-
-		return
+	switch {
+	case len(resp.Lines) > 0:
+	case ended:
+		notes = append(notes, "the log stream ended before a matching line arrived: "+
+			"a task's stream ends when the task exits")
+	default:
+		resp.TimedOut = true
 	}
 
-	resp.TimedOut = true
+	resp.Note = strings.Join(notes, "; ")
 }
 
 // liveFollow is the follow streams of one wait. They are opened before the
@@ -185,13 +203,13 @@ func (s *Server) openFollow(
 // context's error when the caller goes away.
 func (f *liveFollow) collect(
 	ctx context.Context,
-	wait time.Duration,
+	until time.Time,
 ) (matched []logs.LogLine, ended bool, err error) {
 	if f.open == 0 {
 		return nil, true, nil
 	}
 
-	deadline := time.NewTimer(wait)
+	deadline := time.NewTimer(time.Until(until))
 	defer deadline.Stop()
 
 	var grace <-chan time.Time
@@ -265,14 +283,23 @@ func (s *Server) waitScopedLogs(
 	ctx context.Context,
 	stack string,
 	opts logOptions,
-	wait time.Duration,
+	deadline time.Time,
 ) (LogResourceResponse, error) {
+	release, err := s.claimLogRead(ctx)
+	if err != nil {
+		return LogResourceResponse{}, err
+	}
+
 	if s.logs == nil {
+		defer release()
+
 		return s.readScopedLogs(ctx, "stack", stack, opts)
 	}
 
 	services, _, err := s.servicesInScope(ctx, "stack", stack)
 	if err != nil {
+		release()
+
 		return LogResourceResponse{}, err
 	}
 
@@ -288,21 +315,23 @@ func (s *Server) waitScopedLogs(
 	follow := s.openFollow(ctx, targets, opts)
 	defer follow.stop()
 
-	resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
-	if err != nil || len(resp.Lines) > 0 {
-		return resp, err
+	first, err := s.readScopedLogs(ctx, "stack", stack, opts)
+	release()
+
+	if err != nil || len(first.Lines) > 0 {
+		return first, err
 	}
 
-	matched, ended, err := follow.collect(ctx, wait)
+	matched, ended, err := follow.collect(ctx, deadline)
 	if err != nil {
 		return LogResourceResponse{}, err
 	}
 
 	// The read's cursor holds a position for every service, the quiet ones at
 	// a plain `since`; the follow's lines move only the services they came from.
-	resumed, _ := decodeScopedCursor(resp.Cursor)
+	resumed, _ := decodeScopedCursor(first.Cursor)
 
-	resp = finishLogRead(matched, boundLogTail(opts.tail), opts.since)
+	resp := finishLogRead(matched, boundLogTail(opts.tail), opts.since)
 	resp.Errors = append([]string{}, follow.failures...)
 	slices.Sort(resp.Errors)
 
@@ -310,7 +339,7 @@ func (s *Server) waitScopedLogs(
 		resp.Cursor = nextScopedCursor(services, resumed, "", resp.Lines)
 	}
 
-	markWaitOutcome(&resp, ended)
+	markWaitOutcome(&resp, first, ended)
 
 	return resp, nil
 }

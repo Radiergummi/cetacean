@@ -285,6 +285,7 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 
 	opts := optsFromToolRequest(req)
 	wait := logWait(req)
+	deadline := time.Now().Add(wait)
 
 	if wait > 0 {
 		if clusterWide {
@@ -317,7 +318,7 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 	}
 
 	if stack != "" && wait > 0 {
-		resp, err := s.waitScopedLogs(ctx, stack, opts, wait)
+		resp, err := s.waitScopedLogs(ctx, stack, opts, deadline)
 		if err != nil {
 			return "", err
 		}
@@ -357,7 +358,7 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 	}
 
 	if wait > 0 {
-		resp, err := s.waitLogs(ctx, kind, target, opts, wait)
+		resp, err := s.waitLogs(ctx, kind, target, opts, deadline)
 		if err != nil {
 			return "", err
 		}

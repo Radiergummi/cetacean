@@ -5,7 +5,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
+	"net/http"
 	"strings"
 	"sync"
 	"testing"
@@ -13,12 +15,14 @@ import (
 
 	"github.com/radiergummi/cetacean/internal/cache"
 	"github.com/radiergummi/cetacean/internal/docker"
+	"github.com/radiergummi/cetacean/internal/logs"
 )
 
 // liveLogStreamer serves a fixed backlog to a one-shot read and a pipe to a
 // follow, which the test writes frames into while the call is waiting.
 type liveLogStreamer struct {
-	backlog []byte
+	backlog   []byte
+	readDelay time.Duration
 
 	mu         sync.Mutex
 	calls      []string
@@ -44,6 +48,8 @@ func (f *liveLogStreamer) Logs(
 		f.mu.Lock()
 		f.calls = append(f.calls, "read")
 		f.mu.Unlock()
+
+		time.Sleep(f.readDelay)
 
 		return io.NopCloser(bytes.NewReader(f.backlog)), nil
 	}
@@ -417,6 +423,47 @@ func TestGetLogsWaitIsCapped(t *testing.T) {
 	}
 }
 
+func TestGetLogsWaitCountsItsFirstReadAgainstTheReadCap(t *testing.T) {
+	srv := newLogTestServer(t, cache.New(nil), newLiveLogStreamer())
+
+	holdLogReads(t, srv, logs.MaxConcurrentReads, func(i int) *http.Request {
+		return &http.Request{RemoteAddr: fmt.Sprintf("10.0.0.%d:1234", i)}
+	})
+
+	_, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"service": "svc1",
+		"wait":    float64(1),
+	})
+	if err == nil || !strings.Contains(err.Error(), "too many log reads") {
+		t.Fatalf("error = %v, want the log-read cap", err)
+	}
+}
+
+// A client whose timeout equals `wait` must get its answer, so the first read
+// comes out of the wait rather than before it.
+func TestGetLogsWaitCountsTheFirstReadAgainstTheWait(t *testing.T) {
+	streamer := newLiveLogStreamer()
+	streamer.readDelay = 2 * time.Second
+	srv := newLogTestServer(t, cache.New(nil), streamer)
+	started := time.Now()
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"service": "svc1",
+		"wait":    float64(1),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if !resp.TimedOut {
+		t.Error("timedOut = false, want true")
+	}
+
+	if elapsed := time.Since(started); elapsed > 2500*time.Millisecond {
+		t.Errorf("call took %s, want the wait to end with the slow read", elapsed)
+	}
+}
+
 func TestLogWaitClamps(t *testing.T) {
 	for _, tc := range []struct {
 		wait any
@@ -425,6 +472,8 @@ func TestLogWaitClamps(t *testing.T) {
 		{float64(0), 0},
 		{float64(-1), 0},
 		{float64(30), 30 * time.Second},
+		{float64(0.5), time.Second},
+		{float64(1.2), 2 * time.Second},
 		{float64(900), 300 * time.Second},
 	} {
 		got := logWait(newCallToolRequest("get_logs", map[string]any{"wait": tc.wait}))
@@ -587,6 +636,34 @@ func TestGetLogsStackWaitReportsAFailedService(t *testing.T) {
 
 	if len(resp.Errors) != 1 || !strings.Contains(resp.Errors[0], "demo_svca") {
 		t.Errorf("errors = %v, want demo_svca named", resp.Errors)
+	}
+}
+
+// A stack wait follows only the services its first read covered, and has to
+// say so: otherwise a timeout reads as silence from all of them.
+func TestGetLogsStackWaitKeepsTheServiceCapNote(t *testing.T) {
+	c := cache.New(nil)
+	streams := map[string]*liveLogStreamer{}
+
+	for i := range maxScopedServices + 1 {
+		id := fmt.Sprintf("svc%02d", i)
+		c.SetService(stackService(id, "demo_"+id, "demo"))
+		streams[id] = newLiveLogStreamer()
+	}
+
+	srv := newLogTestServer(t, c, &stackLogStreamer{streams: streams})
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"wait":  float64(1),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if !resp.TimedOut || !strings.Contains(resp.Note, "were not read") {
+		t.Errorf("timedOut = %v, note = %q; want a timeout naming the unread service",
+			resp.TimedOut, resp.Note)
 	}
 }
 

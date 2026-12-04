@@ -50,6 +50,8 @@ second, so a burst comes back as one batch, then returns. `tail` caps the batch 
 next call. A new field, `timedOut`, is set when `wait` ran out with no match. The lines are then
 empty and the cursor is the `since` that was used, so the next call picks up where this one
 stopped. A task read whose task exits during the wait ends early with a `note` saying so.
+The first read's `note` and `truncated` carry over, so a stack wait over more than 25 services
+says which ones it never followed.
 
 **Scopes.** `wait` is accepted for `service`, `task` and `stack`. It is refused with `cluster`,
 because that would hold up to 25 Docker follow streams open for minutes. A stack wait holds one
@@ -57,8 +59,11 @@ stream per service, up to the existing 25-service cap, and advances the per-serv
 
 **Bounds.**
 - A wait holds its streams for minutes, so waits get their own cap: 16 at a time, the same as
-  `watch`. They don't take ordinary log-read slots, so a few waiting agents can't block plain
+  `watch`. A wait's first read takes an ordinary log-read slot, as any read of the Docker daemon
+  does, and gives it back before following. A few waiting agents therefore can't block plain
   `get_logs` calls.
+- The clock starts when the call does, so the first read comes out of `wait`. A client whose
+  timeout equals `wait` still gets its answer. A fractional `wait` rounds up to whole seconds.
 - Unlike `watch`, a wait follows the request context. Closing the response stream counts as
   cancellation (Streamable HTTP, 2026-07-28), and a cancelled wait closes its Docker streams.
 
