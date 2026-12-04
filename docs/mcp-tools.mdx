@@ -116,11 +116,12 @@ What the cluster is doing now, and what it did recently.
     costs one call; a wide read covers at most 25 services and reports what it couldn't reach in `errors` rather
     than failing.
 
-    `wait` makes the call block when nothing after `since` matches, until a matching line arrives or the time runs
-    out, so an agent can wait for a job to finish or a deploy to log its first error in one call. `since` defaults to
+    When nothing after `since` matches, `wait` makes the call block until a matching line arrives or the time runs
+    out. An agent can wait for a job to finish or a deploy to log its first error in one call. `since` defaults to
     the moment of the call, and a wait that runs out says so with `timedOut`. To follow a log, call again with the
     returned `cursor` as `since`. A service, task, or stack can be waited on, but not the whole cluster, and at most
-    16 waits run at once.
+    16 waits run at once. Before starting a job you want to watch, mark it with
+    [`add_annotation`](#add_annotation) so the wait's answer can be read against the moment it began.
 </McpTool>
 
 <McpTool name="get_events" level={0}>
