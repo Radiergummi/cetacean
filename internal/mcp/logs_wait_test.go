@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"strings"
 	"sync"
@@ -72,7 +73,9 @@ func (f *liveLogStreamer) write(t *testing.T, payload string) {
 	select {
 	case <-f.opened:
 	case <-time.After(5 * time.Second):
-		t.Fatal("follow never opened")
+		t.Error("follow never opened")
+
+		return
 	}
 
 	f.mu.Lock()
@@ -414,5 +417,161 @@ func TestLogWaitClamps(t *testing.T) {
 		if got != tc.want {
 			t.Errorf("logWait(%v) = %s, want %s", tc.wait, got, tc.want)
 		}
+	}
+}
+
+// stackLogStreamer routes each service's reads to its own live streamer, and
+// fails every read of a service named in fail.
+type stackLogStreamer struct {
+	streams map[string]*liveLogStreamer
+	fail    map[string]bool
+}
+
+func (f *stackLogStreamer) Logs(
+	ctx context.Context,
+	kind docker.LogKind,
+	id, tail string,
+	follow bool,
+	since, until string,
+) (io.ReadCloser, error) {
+	if f.fail[id] {
+		return nil, errors.New("no such service")
+	}
+
+	return f.streams[id].Logs(ctx, kind, id, tail, follow, since, until)
+}
+
+func newStackWaitServer(t *testing.T, fail ...string) (*Server, map[string]*liveLogStreamer) {
+	t.Helper()
+
+	c := cache.New(nil)
+	streams := map[string]*liveLogStreamer{}
+	failing := map[string]bool{}
+
+	for _, id := range []string{"svca", "svcb"} {
+		c.SetService(stackService(id, "demo_"+id, "demo"))
+		streams[id] = newLiveLogStreamer()
+	}
+
+	for _, id := range fail {
+		failing[id] = true
+	}
+
+	srv := newLogTestServer(t, c, &stackLogStreamer{streams: streams, fail: failing})
+
+	return srv, streams
+}
+
+func TestGetLogsStackWaitReturnsTheFirstServiceToMatch(t *testing.T) {
+	srv, streams := newStackWaitServer(t)
+	stamp := stampAt(time.Now().Add(time.Second))
+
+	go streams["svcb"].write(t, stamp+" ready\n")
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"wait":  float64(30),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if len(resp.Lines) != 1 || resp.Lines[0].Attrs["serviceName"] != "demo_svcb" {
+		t.Fatalf("lines = %+v, want the one line from demo_svcb", resp.Lines)
+	}
+
+	positions, ok := decodeScopedCursor(resp.Cursor)
+	if !ok || positions["svcb"] != stamp {
+		t.Errorf("cursor positions = %v, want svcb at %s", positions, stamp)
+	}
+}
+
+func TestGetLogsStackWaitResumesPerService(t *testing.T) {
+	srv, streams := newStackWaitServer(t)
+	now := time.Now()
+	cursor := encodeScopedCursor(map[string]string{
+		"svca": stampAt(now.Add(-10 * time.Second)),
+		"svcb": stampAt(now.Add(-2 * time.Second)),
+	})
+
+	go streams["svca"].write(t, stampAt(now.Add(-5*time.Second))+" late\n")
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"since": cursor,
+		"wait":  float64(30),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if len(resp.Lines) != 1 || resp.Lines[0].Message != "late" {
+		t.Fatalf("lines = %+v, want svca's line past its own position", resp.Lines)
+	}
+}
+
+func TestGetLogsStackWaitTimesOutKeepingTheCursor(t *testing.T) {
+	t.Run("plain", func(t *testing.T) {
+		srv, _ := newStackWaitServer(t)
+		started := time.Now()
+
+		resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+			"stack": "demo",
+			"wait":  float64(1),
+		})
+		if err != nil {
+			t.Fatalf("get_logs: %v", err)
+		}
+
+		if !resp.TimedOut {
+			t.Fatal("timedOut = false, want true")
+		}
+
+		cursor, err := time.Parse(time.RFC3339Nano, resp.Cursor)
+		if err != nil || cursor.Sub(started).Abs() > time.Second {
+			t.Errorf("cursor = %q, want the moment of the call", resp.Cursor)
+		}
+	})
+
+	t.Run("scoped", func(t *testing.T) {
+		srv, _ := newStackWaitServer(t)
+		since := encodeScopedCursor(map[string]string{
+			"svca": stampAt(time.Now().Add(-time.Minute)),
+		})
+
+		resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+			"stack": "demo",
+			"since": since,
+			"wait":  float64(1),
+		})
+		if err != nil {
+			t.Fatalf("get_logs: %v", err)
+		}
+
+		if !resp.TimedOut || resp.Cursor != since {
+			t.Errorf("timedOut = %v, cursor = %q; want true, %q", resp.TimedOut, resp.Cursor, since)
+		}
+	})
+}
+
+func TestGetLogsStackWaitReportsAFailedService(t *testing.T) {
+	srv, streams := newStackWaitServer(t, "svca")
+
+	go streams["svcb"].write(t, stampAt(time.Now().Add(time.Second))+" ready\n")
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"stack": "demo",
+		"wait":  float64(30),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if len(resp.Lines) != 1 {
+		t.Fatalf("lines = %d, want 1", len(resp.Lines))
+	}
+
+	if len(resp.Errors) != 1 || !strings.Contains(resp.Errors[0], "demo_svca") {
+		t.Errorf("errors = %v, want demo_svca named", resp.Errors)
 	}
 }

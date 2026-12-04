@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"maps"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -254,4 +255,61 @@ func forwardFollowed(
 	if ctx.Err() == nil {
 		finished <- struct{}{}
 	}
+}
+
+// waitScopedLogs is waitLogs over every service in a stack, each resuming from
+// its own position in a scoped cursor, under one deadline.
+func (s *Server) waitScopedLogs(
+	ctx context.Context,
+	stack string,
+	opts logOptions,
+	wait time.Duration,
+) (LogResourceResponse, error) {
+	resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
+	if err != nil || len(resp.Lines) > 0 || s.logs == nil {
+		return resp, err
+	}
+
+	services, _, err := s.servicesInScope(ctx, "stack", stack)
+	if err != nil {
+		return LogResourceResponse{}, err
+	}
+
+	resumed, perService := decodeScopedCursor(opts.since)
+	targets := make([]followTarget, 0, len(services))
+
+	for i := range services {
+		since := opts.since
+		if perService {
+			since = resumed[services[i].ID]
+		}
+
+		targets = append(targets, followTarget{
+			kind:    docker.ServiceLog,
+			id:      services[i].ID,
+			since:   since,
+			service: &services[i],
+		})
+	}
+
+	tail := strconv.Itoa(scopedTailPerService)
+
+	matched, failures, ended, err := s.followLogs(ctx, targets, tail, opts, wait)
+	if err != nil {
+		return LogResourceResponse{}, err
+	}
+
+	resp = finishLogRead(matched, boundLogTail(opts.tail), opts.since)
+	resp.Errors = append([]string{}, failures...)
+	slices.Sort(resp.Errors)
+
+	// A plain `since` leaves no position to keep when nothing arrived, and an
+	// empty cursor would send the next call back to "now", past what it missed.
+	if cursor := nextScopedCursor(services, resumed, resp.Lines); cursor != "" {
+		resp.Cursor = cursor
+	}
+
+	markWaitOutcome(&resp, ended)
+
+	return resp, nil
 }

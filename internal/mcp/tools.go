@@ -316,6 +316,15 @@ func (s *Server) toolGetLogs(ctx context.Context, req mcplib.CallToolRequest) (s
 		defer release()
 	}
 
+	if stack != "" && wait > 0 {
+		resp, err := s.waitScopedLogs(ctx, stack, opts, wait)
+		if err != nil {
+			return "", err
+		}
+
+		return marshalResult(resp)
+	}
+
 	if stack != "" {
 		resp, err := s.readScopedLogs(ctx, "stack", stack, opts)
 		if err != nil {
