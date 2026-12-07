@@ -28,7 +28,7 @@
     "@scalar/api-reference": "^1.85.0",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-virtual": "^3.14.29",
-    "@xyflow/react": "^12.12.0",
+    "@xyflow/react": "^13.0.3",
     "chart.js": "^4.6.2",
     "chartjs-plugin-zoom": "^2.2.0",
     "class-variance-authority": "^0.7.1",
