@@ -209,8 +209,8 @@ importers:
         specifier: ^4.6.2
         version: 4.6.2
       chartjs-plugin-zoom:
-        specifier: ^2.2.0
-        version: 2.2.0(chart.js@4.6.2)
+        specifier: ^3.0.2
+        version: 3.0.2(chart.js@4.6.2)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -2947,9 +2947,6 @@ packages:
   '@types/fontkit@2.0.9':
     resolution: {integrity: sha512-qNYerFky3muCmZPq+R+B3cUDRA5OONw/oh6aGGFxx2LOBz6yu8eamKusrhkHnC6rc2fm76+G9z9QoWSB2SaQaw==}
 
-  '@types/hammerjs@2.0.46':
-    resolution: {integrity: sha512-ynRvcq6wvqexJ9brDMS4BnBLzmr0e14d6ZJTEShTBWKymQiHwlAyGu0ZPEFI2Fh1U53F7tN9ufClWM5KvqkKOw==}
-
   '@types/har-format@1.2.16':
     resolution: {integrity: sha512-fluxdy7ryD3MV6h8pTfTYpy/xQzCFC7m89nOH9y94cNqJ1mDIDPut7MnRHI3F6qRmh/cT2fUjG1MLdCNb4hE9A==}
 
@@ -3550,8 +3547,8 @@ packages:
     resolution: {integrity: sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==}
     engines: {pnpm: '>=12'}
 
-  chartjs-plugin-zoom@2.2.0:
-    resolution: {integrity: sha512-in6kcdiTlP6npIVLMd4zXZ08PDUXC52gZ4FAy5oyjk1zX3gKarXMAof7B9eFiisf9WOC3bh2saHg+J5WtLXZeA==}
+  chartjs-plugin-zoom@3.0.2:
+    resolution: {integrity: sha512-8/XCJR8zqQYm+Mqszebf0f+/iO2Y9ueuG1WysAVax7zJrkyz9cyRxnm2U0UwQF7mwqGw/+T7DdHCQYdTuXoy4Q==}
     peerDependencies:
       chart.js: '>=3.2.0'
 
@@ -4115,10 +4112,6 @@ packages:
 
   h3@1.15.11:
     resolution: {integrity: sha512-L3THSe2MPeBwgIZVSH5zLdBBU90TOxarvhK9d04IDY2AmVS8j2Jz2LIWtwsGOU3lu2I5jCN7FNvVfY2+XyF+mg==}
-
-  hammerjs@2.0.8:
-    resolution: {integrity: sha512-tSQXBXS/MWQOn/RKckawJ61vvsDpCom87JgxiYdGwHdOa0ht0vzUWDlfioofFCRU0L+6NGDt6XzbgoJvZkMeRQ==}
-    engines: {node: '>=0.8.0'}
 
   hast-util-embedded@3.0.0:
     resolution: {integrity: sha512-naH8sld4Pe2ep03qqULEtvYr7EjrLK2QHY8KJR6RJkTUjPGObe1vnx585uzem2hGra+s1q08DZZpfgDVYRbaXA==}
@@ -9111,8 +9104,6 @@ snapshots:
     dependencies:
       '@types/node': 26.6.11
 
-  '@types/hammerjs@2.0.46': {}
-
   '@types/har-format@1.2.16': {}
 
   '@types/hast@3.0.5':
@@ -9782,11 +9773,9 @@ snapshots:
     dependencies:
       '@kurkle/color': 0.6.6
 
-  chartjs-plugin-zoom@2.2.0(chart.js@4.6.2):
+  chartjs-plugin-zoom@3.0.2(chart.js@4.6.2):
     dependencies:
-      '@types/hammerjs': 2.0.46
       chart.js: 4.6.2
-      hammerjs: 2.0.8
 
   chokidar@5.0.0:
     dependencies:
@@ -10343,8 +10332,6 @@ snapshots:
       radix3: 1.1.2
       ufo: 1.6.4
       uncrypto: 0.1.3
-
-  hammerjs@2.0.8: {}
 
   hast-util-embedded@3.0.0:
     dependencies:
