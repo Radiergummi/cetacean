@@ -876,10 +876,10 @@
   "npm:@workflow/serde@4.1.0": {
    "license": "39248a57eaac37e120c65bae851c6382"
   },
-  "npm:@xyflow/react@12.12.0": {
+  "npm:@xyflow/react@13.1.0": {
    "license": "023119ac20fb1c8c9930abe0bcd19698"
   },
-  "npm:@xyflow/system@0.0.83": {
+  "npm:@xyflow/system@1.0.2": {
    "license": "023119ac20fb1c8c9930abe0bcd19698"
   },
   "npm:ai@7.1.1": {
@@ -1305,6 +1305,9 @@
   "npm:react-chartjs-2@6.0.0": {
    "license": "8b9beea70bdbdd0e02b7a749c2f00b3f"
   },
+  "npm:react-compiler-runtime@1.0.0": {
+   "license": "da6d3703ed11cbe42bd212c725957c98"
+  },
   "npm:react-dom@19.3.1": {
    "license": "da6d3703ed11cbe42bd212c725957c98"
   },
@@ -1500,7 +1503,7 @@
   "npm:zod@4.6.7": {
    "license": "3f1189b28e3866e0d979968d466b78f8"
   },
-  "npm:zustand@4.5.7": {
+  "npm:zustand@5.1.0": {
    "license": "c1e6e266563517467b1bf874817d23e4"
   },
   "npm:zwitch@2.0.4": {

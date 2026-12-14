@@ -7546,11 +7546,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@xyflow/react@12.12.0",
+      "bom-ref": "frontend@0.0.0|@xyflow/react@13.1.0",
       "type": "library",
       "group": "@xyflow",
       "name": "react",
-      "version": "12.12.0",
+      "version": "13.1.0",
       "description": "React Flow - A highly customizable React library for building node-based editors and interactive flow charts.",
       "licenses": [
         {
@@ -7559,14 +7559,14 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40xyflow/react@12.12.0",
+      "purl": "pkg:npm/%40xyflow/react@13.1.0",
       "externalReferences": [
         {
           "url": "https://reactflow.dev",
           "type": "website"
         },
         {
-          "url": "https://github.com/xyflow/xyflow.git",
+          "url": "git+https://github.com/xyflow/xyflow.git",
           "type": "vcs"
         },
         {
@@ -7574,11 +7574,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@xyflow/react/-/react-12.12.0.tgz",
+          "url": "https://registry.npmjs.org/@xyflow/react/-/react-13.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ef8a172344609b512edf770740077be09ea8560087f666c5c935506ec1a0a769265b08741ddb41af654fd38cfc99b3c3f8cff13baf67a86e5d0c4b7bfc4376ad"
+              "content": "a2084a61db6bb7c4a4b0e20b801bb2c542531bfd0644c9c3bcbeb0ff681193e57632d3dde7df18a81de6fad3f606d2cfed6a6c8529df4aeb5bb80a5f2a28232d"
             }
           ],
           "type": "distribution"
@@ -7586,11 +7586,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@xyflow/system@0.0.83",
+      "bom-ref": "frontend@0.0.0|@xyflow/system@1.0.2",
       "type": "library",
       "group": "@xyflow",
       "name": "system",
-      "version": "0.0.83",
+      "version": "1.0.2",
       "description": "xyflow core system that powers React Flow and Svelte Flow.",
       "licenses": [
         {
@@ -7599,18 +7599,18 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40xyflow/system@0.0.83",
+      "purl": "pkg:npm/%40xyflow/system@1.0.2",
       "externalReferences": [
         {
-          "url": "https://github.com/xyflow/xyflow.git",
+          "url": "git+https://github.com/xyflow/xyflow.git",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@xyflow/system/-/system-0.0.83.tgz",
+          "url": "https://registry.npmjs.org/@xyflow/system/-/system-1.0.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "6bffde0e37b3dd6645e3b69a3d37d55030f438834eabe595c01642453a86fa6d1ae5eb97f04c252788cc6355b1cf439c8f8c4e79e909ef4576d8fab4965f1127"
+              "content": "872fce77ac1d84717b939cd0d5e9939a0cd3c59b53e2e6f5ba6d925e639ad7e236f359761e0b757dcc18211f07e7ef3fe5ba5ea76144d4fdfd316944520ed75c"
             }
           ],
           "type": "distribution"
@@ -12623,6 +12623,37 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|react-compiler-runtime@1.0.0",
+      "type": "library",
+      "name": "react-compiler-runtime",
+      "version": "1.0.0",
+      "description": "Runtime for React Compiler",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-compiler-runtime@1.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/facebook/react.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://registry.npmjs.org/react-compiler-runtime/-/react-compiler-runtime-1.0.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ad17e362feba1e51bcf3deb23d40ce3602b31b9071643d6757d53aae49beed50aebd073dd370b8323728651e333f0e7720a48e5fdc0c415a40d4801b46dcd0ef"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|react-dom@19.3.1",
       "type": "library",
       "name": "react-dom",
@@ -15003,11 +15034,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|zustand@4.5.7",
+      "bom-ref": "frontend@0.0.0|zustand@5.1.0",
       "type": "library",
       "author": "Paul Henschel",
       "name": "zustand",
-      "version": "4.5.7",
+      "version": "5.1.0",
       "description": "🐻 Bear necessities for state management in React",
       "licenses": [
         {
@@ -15016,7 +15047,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/zustand@4.5.7",
+      "purl": "pkg:npm/zustand@5.1.0",
       "externalReferences": [
         {
           "url": "https://github.com/pmndrs/zustand",
@@ -15031,11 +15062,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/zustand/-/zustand-4.5.7.tgz",
+          "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "087394cbb9aede56c3ea8e8b24b7e59698e4ce11d7481957f01f7ea8f75d52c21f785e52fd4679ab49260ac9d1a93d541c54197213450c3ccc6d0b2e7ac1d697"
+              "content": "72225994fe3c3353d341b550abcd421951711d32e964dac58caab08ed094df8016b974d94ff8eb177a7df9f23ce027f579208c2daa71a81cbf48d4dfc0e06ea8"
             }
           ],
           "type": "distribution"
