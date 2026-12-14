@@ -240,3 +240,9 @@
       )
       bottom / 100% 0.5rem scroll no-repeat;
 }
+
+/* React Flow colours itself by color-scheme, which the page's meta tag leaves
+   to the OS. Light unless the theme toggle or a widget's host chose dark. */
+:root:not(.dark):not([data-theme="dark"]) .react-flow {
+  color-scheme: light;
+}

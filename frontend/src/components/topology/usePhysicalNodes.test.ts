@@ -1,6 +1,6 @@
 import { usePhysicalNodes } from "./usePhysicalNodes";
 import { act, renderHook } from "@testing-library/react";
-import type { Node } from "@xyflow/react";
+import { NodeChangeset, type Node } from "@xyflow/react";
 import { describe, expect, it } from "vitest";
 
 function card(id: string, label: string): Node {
@@ -9,7 +9,7 @@ function card(id: string, label: string): Node {
 
 function dragTo(onNodesChange: ReturnType<typeof usePhysicalNodes>["onNodesChange"]) {
   act(() => {
-    onNodesChange([{ type: "position", id: "a", position: { x: 300, y: 120 } }]);
+    onNodesChange(new NodeChangeset([{ type: "position", id: "a", position: { x: 300, y: 120 } }]));
   });
 }
 

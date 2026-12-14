@@ -244,7 +244,7 @@ function PhysicalView({
           onNodesChange={onNodesChange}
           nodeTypes={physicalNodeTypes}
           fitView
-          fitViewOptions={{ padding: 0.2 }}
+          fitViewOptions={{ padding: "8.3%" }}
           proOptions={{ hideAttribution: true }}
           nodesDraggable
           {...readOnlyKeyboard}

@@ -75,6 +75,10 @@ var licenseSurrogates = map[string]string{
 	// And vercel/ai, whose provider package ships the Apache-2.0 text that
 	// provider-utils stopped publishing.
 	"@ai-sdk/provider-utils": "@ai-sdk/provider",
+
+	// And facebook/react, whose react package ships the MIT text the compiler
+	// runtime, which @xyflow/react is built against, leaves out.
+	"react-compiler-runtime": "react",
 }
 
 // licenseTextless supplies the attribution for a package that publishes no

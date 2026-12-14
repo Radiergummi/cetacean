@@ -1,9 +1,16 @@
 import type { Bounds } from "@/lib/layoutElk";
-import { Controls, ControlButton, useReactFlow, useStore, type Viewport } from "@xyflow/react";
+import {
+  Controls,
+  ControlButton,
+  useOptionsStore,
+  useReactFlow,
+  useViewportStore,
+  type Viewport,
+} from "@xyflow/react";
 import { Fullscreen, Minimize, Undo2, ZoomIn, ZoomOut } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
-const fitViewOptions = { padding: 0.15 };
+const fitViewOptions = { padding: "6.5%" } as const;
 
 // No overshoot: the viewport is clamped, so a bounce would be cut short. Asked
 // for reduced motion, the viewport still lands where it should, at once.
@@ -71,8 +78,8 @@ export const readOnlyKeyboard = {
  */
 export function FitOnResize() {
   const { fitView } = useReactFlow();
-  const width = useStore((state) => state.width);
-  const height = useStore((state) => state.height);
+  const width = useViewportStore((state) => state.width);
+  const height = useViewportStore((state) => state.height);
 
   useEffect(() => {
     if (width && height) {
@@ -102,7 +109,7 @@ const controlIcon = { fill: "none", width: 16, height: 16, maxWidth: "none", max
 /** Zoom, reset and full screen, over whichever graph encloses it. */
 export function GraphControls() {
   const { fitView, zoomIn, zoomOut } = useReactFlow();
-  const canvas = useStore((state) => state.domNode);
+  const canvas = useOptionsStore((state) => state.domNode);
   const [fullscreen, setFullscreen] = useState(false);
 
   useEffect(() => {
