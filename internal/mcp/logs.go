@@ -131,7 +131,7 @@ func (s *Server) readLogsImpl(
 	// Whether the fetch itself was bounded has to be decided before the
 	// narrowings below discard the evidence: once `since` has filtered the
 	// lines away, a ceiling-bound read and a quiet service look identical.
-	ceilingHit := widened && hitFetchCeiling(lines, tail)
+	ceilingHit := widened && hitFetchCeiling(lines, tail, opts.since)
 
 	// How far back the fetch reached, which bounds what the answer is evidence
 	// about. Not resp.Oldest, which is the oldest line to *survive* the
@@ -153,20 +153,33 @@ func (s *Server) readLogsImpl(
 
 // hitFetchCeiling reports whether the fetch ran out of budget rather than out
 // of log. It counts per task, because Docker applies `tail` to each of a
-// service's streams and interleaves them. A stream ending exactly on the bound
-// is reported as cut: the cheaper error is one unnecessary wider read.
-func hitFetchCeiling(lines []logs.LogLine, tail int) bool {
+// service's streams and interleaves them. A full stream that already reaches
+// back past `since` covered the window; one ending exactly on the bound is cut.
+func hitFetchCeiling(lines []logs.LogLine, tail int, since string) bool {
 	if tail <= 0 {
 		return false
 	}
 
-	perTask := make(map[string]int, 4)
-	for _, line := range lines {
-		perTask[line.Attrs["taskId"]]++
+	floor, bounded := time.Time{}, false
+	if parsed, err := time.Parse(time.RFC3339Nano, since); err == nil {
+		floor, bounded = parsed, true
 	}
 
-	for _, count := range perTask {
-		if count >= tail {
+	perTask := make(map[string]int, 4)
+	reached := make(map[string]bool, 4)
+
+	for _, line := range lines {
+		task := line.Attrs["taskId"]
+		perTask[task]++
+
+		if at, err := time.Parse(time.RFC3339Nano, line.Timestamp); err == nil &&
+			bounded && !at.After(floor) {
+			reached[task] = true
+		}
+	}
+
+	for task, count := range perTask {
+		if count >= tail && !reached[task] {
 			return true
 		}
 	}
