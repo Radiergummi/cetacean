@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 - The MCP `get_logs` tool takes `wait`, blocking until a matching line is logged, so an agent can wait for a job or deploy in one call
+- The History page links to the annotations list, carrying its tag filter
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes
 
 ### Fixed
+- A stuck write to `audit.output` no longer loses the records behind it: they land late and in order, and an `audit.dropped` record counts any that were lost
 - `server.cors.origins` entries match whatever their case or default port, and origins compare case-insensitively on writes
 - `EXE001` gives the reason `self_unknown`, not `cetacean`, for a task Cetacean can't tell apart from itself because it can't identify its own container
 

@@ -32,7 +32,7 @@ type Record struct {
 	Time      time.Time `json:"time"`
 	Event     string    `json:"event"`
 	Session   string    `json:"session,omitempty"`
-	Identity  Identity  `json:"identity"`
+	Identity  Identity  `json:"identity,omitzero"`
 	Client    string    `json:"client,omitempty"`
 	Transport string    `json:"transport,omitempty"`
 	Target    *Target   `json:"target,omitempty"`
@@ -43,6 +43,11 @@ type Record struct {
 	Duration  string    `json:"duration,omitempty"`
 	BytesIn   int64     `json:"bytesIn,omitempty"`
 	BytesOut  int64     `json:"bytesOut,omitempty"`
+	Dropped   int       `json:"dropped,omitempty"`
+
+	// Settled is a record of something already done, which must land late
+	// rather than not at all. A record that gates an action leaves it false.
+	Settled bool `json:"-"`
 }
 
 // line is the record with the routing tag every output carries.

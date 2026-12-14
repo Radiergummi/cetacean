@@ -331,8 +331,9 @@ and retention are out of scope.
 
 **Delivery:**
 - **File output fails closed.** A write that errors or misses its deadline refuses a session that
-  has not started and ends a running one with `audit_unavailable`. The file is reopened on
-  `SIGHUP` for rotation.
+  has not started and ends a running one with `audit_unavailable`. A record of something already
+  done stays queued behind a stuck write and lands late, and `audit.dropped` reports any lost. The
+  file is reopened on `SIGHUP` for rotation.
 - **`stdout` is best effort, and the docs say so.** A blocking log driver stalls the write rather
   than failing it, and a non-blocking one drops it silently. Neither returns an error to act on.
 - **Records on `stdout` are part of Cetacean's own service logs**, readable by anyone with `read`
