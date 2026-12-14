@@ -120,18 +120,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3?type=module",
+      "bom-ref": "pkg:golang/github.com/cenkalti/backoff/v7@v7.0.3?type=module",
       "type": "library",
-      "name": "github.com/cenkalti/backoff/v5",
-      "version": "v5.0.3",
+      "name": "github.com/cenkalti/backoff/v7",
+      "version": "v7.0.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "64df8831aef9dca7d7e6177cbd568c8b18e7a91677cbc0ae24a44a8f5c5cb123"
+          "content": "a099570a60e07cd7066158b08a8cf5719d641de6de8cfe0e2df27f82a3105560"
         }
       ],
-      "purl": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v7@v7.0.3?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/cenkalti/backoff",
@@ -169,18 +169,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/coder/websocket@v1.8.15?type=module",
+      "bom-ref": "pkg:golang/github.com/coder/websocket@v1.8.16?type=module",
       "type": "library",
       "name": "github.com/coder/websocket",
-      "version": "v1.8.15",
+      "version": "v1.8.16",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e81d893de3869697dfd94cfabce107d55ce98b4894cf6d00fa53d584f1ed3540"
+          "content": "deeec6dbf0b8205e6770dd82816173243c62eabd9870092b1f88ae856f547f0a"
         }
       ],
-      "purl": "pkg:golang/github.com/coder/websocket@v1.8.15?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/coder/websocket@v1.8.16?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/coder/websocket",
@@ -256,18 +256,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0?type=module",
+      "bom-ref": "pkg:golang/github.com/coreos/go-oidc/v3@v3.22.0?type=module",
       "type": "library",
       "name": "github.com/coreos/go-oidc/v3",
-      "version": "v3.21.0",
+      "version": "v3.22.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c19a3843d3ee9bc758123d1e3143eba91fa4bee1a4794a656cba4d0a406aa163"
+          "content": "cbc33beea2f1ca781aaf0805d86c8cf01364b3195cbe87e1e68ff8edc64d03eb"
         }
       ],
-      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.22.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/coreos/go-oidc",
@@ -430,18 +430,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/expr-lang/expr@v1.18.1?type=module",
+      "bom-ref": "pkg:golang/github.com/expr-lang/expr@v1.18.2?type=module",
       "type": "library",
       "name": "github.com/expr-lang/expr",
-      "version": "v1.18.1",
+      "version": "v1.18.2",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9aee88d9e4e4c1480c3fe4382a04bd2297350abba452946b1bd3ec4183eff63b"
+          "content": "18ac4a76b9a4eb33dd6143d1e23810824292ba829c651bf445677d9e33456eb7"
         }
       ],
-      "purl": "pkg:golang/github.com/expr-lang/expr@v1.18.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/expr-lang/expr@v1.18.2?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/expr-lang/expr",
@@ -865,18 +865,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0?type=module",
+      "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.34.0?type=module",
       "type": "library",
       "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
-      "version": "v2.30.0",
+      "version": "v2.34.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fd39e971bd84d0fcffb4df6cddb7c463643c78f0845fd8ae4be727794c27727c"
+          "content": "bf3953cf38b8b472dafc941d204e4b797c3a4845f9115561abf54fa8a1e728e9"
         }
       ],
-      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.34.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/grpc-ecosystem/grpc-gateway",
@@ -1010,18 +1010,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.7.0?type=module",
+      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.8.0?type=module",
       "type": "library",
       "name": "github.com/mark3labs/mcp-go",
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0a21718db5f878facd94a96f635690318645ee187732df4b5a43ab9bf9239ea0"
+          "content": "b2934888c84b72289c6df287a9d70db34465fb8bdbe54c6152d91d5e65f2bc22"
         }
       ],
-      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.7.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.8.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/mark3labs/mcp-go",
@@ -1184,18 +1184,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/ncruces/go-sqlite3@v0.38.1?type=module",
+      "bom-ref": "pkg:golang/github.com/ncruces/go-sqlite3@v0.39.0?type=module",
       "type": "library",
       "name": "github.com/ncruces/go-sqlite3",
-      "version": "v0.38.1",
+      "version": "v0.39.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e2a81f1557b441e2677c88da3cf9f007a6cf37b68ffba35bce1e3ad2becd8584"
+          "content": "e5cc1fab776c08f028d036412802c0debe0a11ac63c531f075d8bf2eaab706ba"
         }
       ],
-      "purl": "pkg:golang/github.com/ncruces/go-sqlite3@v0.38.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3@v0.39.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/ncruces/go-sqlite3",
@@ -1213,18 +1213,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.7.35401?type=module",
+      "bom-ref": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.8.35500?type=module",
       "type": "library",
       "name": "github.com/ncruces/go-sqlite3-wasm/v6",
-      "version": "v6.7.35401",
+      "version": "v6.8.35500",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "065ad8320eb08be4b4a3167c21e18c1d78b69df8cafb4e8a2d0df0f396eac4e3"
+          "content": "dcea54eae99284b32f75c525939b0234382bfcb6f4a78f641de5d713d651bbf4"
         }
       ],
-      "purl": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.7.35401?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.8.35500?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/ncruces/go-sqlite3-wasm",
@@ -1677,18 +1677,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261121000637-a8c4fbf26d6c?type=module",
+      "bom-ref": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261204003109-5d2f71d36889?type=module",
       "type": "library",
       "name": "github.com/tailscale/wireguard-go",
-      "version": "v0.0.0-20261121000637-a8c4fbf26d6c",
+      "version": "v0.0.0-20261204003109-5d2f71d36889",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "84b4db72689fbb7d3d0281d47632bec79985bffae9da40b4d491e4761092e3c0"
+          "content": "fb4f4fc17e618b0ed24aa8997d0d7ce88e1efd418b7a6974a1cbb277517ce314"
         }
       ],
-      "purl": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261121000637-a8c4fbf26d6c?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261204003109-5d2f71d36889?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/tailscale/wireguard-go",
@@ -1764,18 +1764,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/auto/sdk",
-      "version": "v1.2.1",
+      "version": "v1.2.2",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8d7b272782e69ea775d64c24055d8b80ba053192a2cdb0a2e5f359fe2a5a67ae"
+          "content": "12b367ecd5b6b7517d08504b6fd8b23ccc8b45b704774ee5e66fd2b427bd0041"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1810,18 +1810,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8fb00b27fce0912ed9e9a7895b4f69f150bdf34e1b0be3e97937c20f85cf9ce3"
+          "content": "f81fa9f49d8cb7c8cd1736d075d43306de5d7302338d8655791135a4f69323a6"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1833,18 +1833,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8ee9618cf7941ffabfee18a76d274376ab7987b670f585a6465591848d23779e"
+          "content": "0ae5cb5f427c4eba2467a0b55e6058949810cd5976193b4c718e63136dedfe18"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1856,18 +1856,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "697657b19d35db03a0564a9a890bfe67f77c574c4a8e683bd05ea6e0213de257"
+          "content": "554f8b810e59092e0952bf311639120d11d51a0b5b3fcb8a0c6d57890bf01458"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1879,18 +1879,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/log",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "70e4d2d4270b6d241e64a6a7189fb426917ffade0f10b8b73b76db97696a09c2"
+          "content": "12777b91f1e34ce4fb9b6690c5ab08797ca4d375641a36bc38bcbfcf5d43ccec"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1902,18 +1902,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e0fa6d6a5757c7711ab755e3319ebca4f244b39c2b8657a672d644f5add47566"
+          "content": "727136c47dfdfc0cd92f0b82b3967c7f4cbdda476c92e033db971253eb425e20"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1925,18 +1925,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/sdk",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cd65c4af88f694579f1bced353a620f1aee781fa2120a1591caa741dfe610ba2"
+          "content": "aa5b03081d311c6d85a7431194f008a0afc8eda30a28924909b2df63b53bb902"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -1948,18 +1948,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0?type=module",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0?type=module",
       "type": "library",
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "v1.47.0",
+      "version": "v1.48.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "24e8d7fce722f0af7840775da3e6db7f26bf022fe77fafddb7d65fac53564ab3"
+          "content": "8877cd68711b184b91f8a6c423d039dcf3b3eb9a2a64de04b7e41c4666b68869"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2040,18 +2040,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.59.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.61.0?type=module",
       "type": "library",
       "name": "golang.org/x/crypto",
-      "version": "v0.59.0",
+      "version": "v0.61.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c52da386a61bccdae9be458fd984c37f84c9c01cb7ca4474de2f2f143c4473b7"
+          "content": "f8d3340be57a8a4d56ea0f887e738296e4bfa0c7bdc5172c50f58be504662ea5"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/crypto@v0.59.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.61.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2063,18 +2063,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20261113113407-e3970619a1a4?type=module",
       "type": "library",
       "name": "golang.org/x/exp",
-      "version": "v0.0.0-20260908205506-85c1c2202aba",
+      "version": "v0.0.0-20261113113407-e3970619a1a4",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0a4f107ad4a093dd76ab158b3022b17748a7f9a8b2050c8348c69ee9eff19a95"
+          "content": "95fbe3316cafe6ae6826022119f0437fb4b3beef0f3ad812a4ccb65db5e5105b"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261113113407-e3970619a1a4?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2086,18 +2086,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/net@v0.63.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/net@v0.65.0?type=module",
       "type": "library",
       "name": "golang.org/x/net",
-      "version": "v0.63.0",
+      "version": "v0.65.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1c2a1398d87d1290f53e92bc80134563881c4d8e0df8a4043bcca57c82aa149d"
+          "content": "36264af795325a93d221e655b25e47db3f9af2a2246dd82a5b4164940d81a66c"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/net@v0.63.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/net@v0.65.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2155,18 +2155,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/sys@v0.50.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.51.0?type=module",
       "type": "library",
       "name": "golang.org/x/sys",
-      "version": "v0.50.0",
+      "version": "v0.51.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7642991054c429a2ebd6c8e1b345a22aaa22f098f99c76d2dcd8e6c75528309b"
+          "content": "1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sys@v0.50.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/sys@v0.51.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2178,18 +2178,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/term@v0.48.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/term@v0.49.0?type=module",
       "type": "library",
       "name": "golang.org/x/term",
-      "version": "v0.48.0",
+      "version": "v0.49.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1ba514d5e89207c9e5dc3cde506b7b320fb649cb48f2d3d2e99e7f981b7a70e9"
+          "content": "a16dca56500d8a3757102e796e0a1a35d51e3f94703e3dd695f73e238d6adfe5"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/term@v0.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/term@v0.49.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2201,18 +2201,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/text@v0.44.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.45.0?type=module",
       "type": "library",
       "name": "golang.org/x/text",
-      "version": "v0.44.0",
+      "version": "v0.45.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a"
+          "content": "72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/text@v0.44.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/text@v0.45.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2247,18 +2247,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260928230214-8a89bd6388cc?type=module",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261202194610-22e8acf14972?type=module",
       "type": "library",
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "v0.0.0-20260928230214-8a89bd6388cc",
+      "version": "v0.0.0-20261202194610-22e8acf14972",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ad91d1cf4a20ab83e277520ab40fe2bc78bc5ce355179b6a5105c0d93b60a641"
+          "content": "8027101f8356c0dcca35264408a03b1c52e63ea3f32e3a62d70767ffd8c7c9b1"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260928230214-8a89bd6388cc?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261202194610-22e8acf14972?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2270,18 +2270,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260928230214-8a89bd6388cc?type=module",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261202194610-22e8acf14972?type=module",
       "type": "library",
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "v0.0.0-20260928230214-8a89bd6388cc",
+      "version": "v0.0.0-20261202194610-22e8acf14972",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e1b3536e76f8e04a86572f47690c526368e769f494760577a87b5e76f3690ca8"
+          "content": "f87bc6eadfb53b0afed182ee1e8eaf9e980fd4cbc0aa5a68bcc43640830a36c8"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260928230214-8a89bd6388cc?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261202194610-22e8acf14972?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2293,18 +2293,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/google.golang.org/grpc@v1.83.2?type=module",
+      "bom-ref": "pkg:golang/google.golang.org/grpc@v1.85.0?type=module",
       "type": "library",
       "name": "google.golang.org/grpc",
-      "version": "v1.83.2",
+      "version": "v1.85.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "10c6a7791a264ce6c0d0153b23cbd7820ffbf2e139309f4cf01dfd117d96b1c5"
+          "content": "04f0427ee551435aaf0612833aaf6ebd096532f3b9f6b2ac6215e9a7b0ddf2fc"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/grpc@v1.83.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/grpc@v1.85.0?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2391,18 +2391,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/tailscale.com@v1.106.1?type=module",
+      "bom-ref": "pkg:golang/tailscale.com@v1.106.4?type=module",
       "type": "library",
       "name": "tailscale.com",
-      "version": "v1.106.1",
+      "version": "v1.106.4",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "304398c9d2d3368c51b2b2375fbbfa7ddb4564ef9966306465cdb77183e3be17"
+          "content": "a2f545457fb47ed835984b5f880e993be3375395066d099913b33d9a00382fb3"
         }
       ],
-      "purl": "pkg:golang/tailscale.com@v1.106.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/tailscale.com@v1.106.4?type=module&goos=linux&goarch=amd64",
       "evidence": {
         "licenses": [
           {
@@ -2414,11 +2414,11 @@
       }
     },
     {
-      "bom-ref": "frontend@0.0.0|@ai-sdk/gateway@4.0.152",
+      "bom-ref": "frontend@0.0.0|@ai-sdk/gateway@4.0.163",
       "type": "library",
       "group": "@ai-sdk",
       "name": "gateway",
-      "version": "4.0.152",
+      "version": "4.0.163",
       "licenses": [
         {
           "license": {
@@ -2426,7 +2426,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.152",
+      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.163",
       "externalReferences": [
         {
           "url": "https://ai-sdk.dev/docs",
@@ -2441,11 +2441,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@ai-sdk/gateway/-/gateway-4.0.152.tgz",
+          "url": "https://registry.npmjs.org/@ai-sdk/gateway/-/gateway-4.0.163.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "f0b60c7b4b8c3db4f75d6fd4ae171ae764d28075c0950a24ef81149162f7a9758923b9da4f1246485e81ee1bc81eeafe57ab6d4b22cb64dd2b264f90bbda6ca8"
+              "content": "b9e005d0c5f552a6078a50c85d68e7364c0906b32ef311d4eeb0851a09bbcedd6bd6ca316044d0f074326e5fbda154125cd4af58a6774601ca24578b38f13a42"
             }
           ],
           "type": "distribution"
@@ -2453,11 +2453,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@ai-sdk/provider-utils@5.0.83",
+      "bom-ref": "frontend@0.0.0|@ai-sdk/provider-utils@5.0.88",
       "type": "library",
       "group": "@ai-sdk",
       "name": "provider-utils",
-      "version": "5.0.83",
+      "version": "5.0.88",
       "licenses": [
         {
           "license": {
@@ -2465,7 +2465,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.88",
       "externalReferences": [
         {
           "url": "https://ai-sdk.dev/docs",
@@ -2480,11 +2480,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@ai-sdk/provider-utils/-/provider-utils-5.0.83.tgz",
+          "url": "https://registry.npmjs.org/@ai-sdk/provider-utils/-/provider-utils-5.0.88.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e65227b2636787ae1e2a2d8bddf4233f2e559d5db2ebd970c869d9def7f3f364e5920cbca56b2f62e794ad2246c62f205ce33aee307db4decbb438e3105b0d2d"
+              "content": "ba8fbc7415dd00c152b331c42b3dbd377898f16b4ae5f410cad730e030d73c07f1abcbc27e655fabb6ce262009a5109f0538a140a59541dd8f73fd944ee72d12"
             }
           ],
           "type": "distribution"
@@ -2492,11 +2492,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@ai-sdk/provider@4.0.39",
+      "bom-ref": "frontend@0.0.0|@ai-sdk/provider@4.0.40",
       "type": "library",
       "group": "@ai-sdk",
       "name": "provider",
-      "version": "4.0.39",
+      "version": "4.0.40",
       "licenses": [
         {
           "license": {
@@ -2504,7 +2504,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40ai-sdk/provider@4.0.39",
+      "purl": "pkg:npm/%40ai-sdk/provider@4.0.40",
       "externalReferences": [
         {
           "url": "https://ai-sdk.dev/docs",
@@ -2519,11 +2519,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@ai-sdk/provider/-/provider-4.0.39.tgz",
+          "url": "https://registry.npmjs.org/@ai-sdk/provider/-/provider-4.0.40.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8d1bc086f5b6dfe4de306542304d9619e8cffd38f3c8383b4e99547a9dedf077046270b6ffccea842cbd451ae38d5b35963732800059f29436d4c6c245d174d7"
+              "content": "36d385f99146e8bd4b2000e83c05b2df228c26050e3259c1dba785fd0a3d1b9acc4fa424a2baa3274de35fe8b4b74426f1fa42e9990bedc2279fddabe9c9a780"
             }
           ],
           "type": "distribution"
@@ -2531,11 +2531,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@ai-sdk/vue@4.0.179",
+      "bom-ref": "frontend@0.0.0|@ai-sdk/vue@4.0.191",
       "type": "library",
       "group": "@ai-sdk",
       "name": "vue",
-      "version": "4.0.179",
+      "version": "4.0.191",
       "licenses": [
         {
           "license": {
@@ -2543,7 +2543,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40ai-sdk/vue@4.0.179",
+      "purl": "pkg:npm/%40ai-sdk/vue@4.0.191",
       "externalReferences": [
         {
           "url": "https://ai-sdk.dev/docs",
@@ -2558,11 +2558,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@ai-sdk/vue/-/vue-4.0.179.tgz",
+          "url": "https://registry.npmjs.org/@ai-sdk/vue/-/vue-4.0.191.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "1c42e9df6d2606d9b6aaa2cb8807878057a49d44dcefe173f78f13458911c898e718250efb444f10b9181646af81bb0b4c87a2dda643ad6deb052fa5660e4d77"
+              "content": "26659a0a6a9bed15d435aa1a9288902de3435844529730edad6f1e7008f9a7b2f7806061a5934a37b28e27c9080bd1461dc3d4729734dc748acf042f4ead7cfb"
             }
           ],
           "type": "distribution"
@@ -2833,39 +2833,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@codemirror/autocomplete@6.20.3",
-      "type": "library",
-      "author": "Marijn Haverbeke",
-      "group": "@codemirror",
-      "name": "autocomplete",
-      "version": "6.20.3",
-      "description": "Autocompletion for the CodeMirror code editor",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40codemirror/autocomplete@6.20.3",
-      "externalReferences": [
-        {
-          "url": "git+https://code.haverbeke.berlin/codemirror/autocomplete.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@codemirror/autocomplete/-/autocomplete-6.20.3.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b65a2c52a6fedc16f10b165dbb8b4a7918213c50be40ceeae17e5884a57678298f1bed6bd85ddfe00692cf9b02ac5a94b57e09876d1515329e725d7a320895f6"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@codemirror/autocomplete@6.20.4",
       "type": "library",
       "author": "Marijn Haverbeke",
@@ -2899,12 +2866,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@codemirror/commands@6.11.1",
+      "bom-ref": "frontend@0.0.0|@codemirror/commands@6.11.2",
       "type": "library",
       "author": "Marijn Haverbeke",
       "group": "@codemirror",
       "name": "commands",
-      "version": "6.11.1",
+      "version": "6.11.2",
       "description": "Collection of editing commands for the CodeMirror code editor",
       "licenses": [
         {
@@ -2913,18 +2880,18 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40codemirror/commands@6.11.1",
+      "purl": "pkg:npm/%40codemirror/commands@6.11.2",
       "externalReferences": [
         {
           "url": "git+https://code.haverbeke.berlin/codemirror/commands.git",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.11.1.tgz",
+          "url": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.11.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3bfe211b7482d58c1c990d1dd9454d0ecf80b1a3567758875716d378406ea87fba6c4c4088f2b7892fc1be963aad91944402efe190f7b0881c0a646fc377a106"
+              "content": "35b1fa43d966717bdff6ce7f98c248c0bd878e5d8d11db0dfdd0e57b31a768539080d679f5d4fb9dd2947f6d7f3c88c969c0ff4e2d887e2e13b0190ee961efb2"
             }
           ],
           "type": "distribution"
@@ -3163,39 +3130,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@codemirror/lint@6.9.7",
-      "type": "library",
-      "author": "Marijn Haverbeke",
-      "group": "@codemirror",
-      "name": "lint",
-      "version": "6.9.7",
-      "description": "Linting support for the CodeMirror code editor",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40codemirror/lint@6.9.7",
-      "externalReferences": [
-        {
-          "url": "git+https://code.haverbeke.berlin/codemirror/lint.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@codemirror/lint/-/lint-6.9.7.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "dbcffe8962d8c4ac6cbc66214982fbcda099a8bcf9f851450eaf6d56cbc6bfd92ff116387c501c849e565fd33762bad195322c1028ec5cfa9e3609d298d3f676"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@codemirror/lint@6.9.8",
       "type": "library",
       "author": "Marijn Haverbeke",
@@ -3321,6 +3255,39 @@
             {
               "alg": "SHA-512",
               "content": "1c7b1fa6a15e1f25cbb3df37a5245edfc5da8ecd2f156650d81b97d26eca8bcc378d9e620fc72e477941cf6ff9fd7e770e17f7d920472a1eabb524c1ead29e1b"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|@codemirror/view@6.44.3",
+      "type": "library",
+      "author": "Marijn Haverbeke",
+      "group": "@codemirror",
+      "name": "view",
+      "version": "6.44.3",
+      "description": "DOM view component for the CodeMirror code editor",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40codemirror/view@6.44.3",
+      "externalReferences": [
+        {
+          "url": "git+https://code.haverbeke.berlin/codemirror/view.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://registry.npmjs.org/@codemirror/view/-/view-6.44.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "98f85b22370a3bb64cf3b7b04969e94336ad260b5e0cff4c43c48552d9f4ae5b978823cfa2dd7c0aed4f36572b83e0a4b74fb5b8ed8bd3fd87a930b479ba22fa"
             }
           ],
           "type": "distribution"
@@ -3574,12 +3541,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@fontsource-variable/geist@5.3.0",
+      "bom-ref": "frontend@0.0.0|@fontsource-variable/geist@5.3.1",
       "type": "library",
       "author": "Google Inc.",
       "group": "@fontsource-variable",
       "name": "geist",
-      "version": "5.3.0",
+      "version": "5.3.1",
       "description": "Self-host the Geist font in a neatly bundled NPM package.",
       "licenses": [
         {
@@ -3588,7 +3555,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40fontsource-variable/geist@5.3.0",
+      "purl": "pkg:npm/%40fontsource-variable/geist@5.3.1",
       "externalReferences": [
         {
           "url": "https://fontsource.org/fonts/geist",
@@ -3599,11 +3566,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@fontsource-variable/geist/-/geist-5.3.0.tgz",
+          "url": "https://registry.npmjs.org/@fontsource-variable/geist/-/geist-5.3.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8f49bebcb42e1b95c06281ed18256ed2ca6f946ade477133a44094573905988d664d59c03b7f25fcd10f0c2160675efb271cd82422d29934226c88983e2946ac"
+              "content": "b3cec73902795b40a36dc5257a8ad23c50991ecfcff22fdadcf97f39653a5342c0289018d351eec157b6251b21bb46a0642427b9ff12603643a7446e056377f3"
             }
           ],
           "type": "distribution"
@@ -3961,39 +3928,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@lezer/common@1.5.2",
-      "type": "library",
-      "author": "Marijn Haverbeke",
-      "group": "@lezer",
-      "name": "common",
-      "version": "1.5.2",
-      "description": "Syntax tree data structure and parser interfaces for the lezer parser",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40lezer/common@1.5.2",
-      "externalReferences": [
-        {
-          "url": "https://github.com/lezer-parser/common.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@lezer/common/-/common-1.5.2.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b31404e3ad1f3d9c94dec75cf2569fc623f0247073651cbfb9d345ca7190932d5278f60176190197590e6a003db93de9c51f0ad3d6ceae64d4a80f706ff3e349"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@lezer/common@1.5.7",
       "type": "library",
       "author": "Marijn Haverbeke",
@@ -4332,12 +4266,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@modelcontextprotocol/client@2.4.0",
+      "bom-ref": "frontend@0.0.0|@modelcontextprotocol/client@2.5.0",
       "type": "library",
       "author": "Anthropic, PBC",
       "group": "@modelcontextprotocol",
       "name": "client",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "description": "Model Context Protocol implementation for TypeScript - Client package",
       "licenses": [
         {
@@ -4346,7 +4280,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40modelcontextprotocol/client@2.4.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/client@2.5.0",
       "externalReferences": [
         {
           "url": "https://modelcontextprotocol.io",
@@ -4361,11 +4295,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.4.0.tgz",
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.5.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "2e0ac3d8ea611ee1b5daf7ca14acfa48e9eaedb287426846248018743f8c6419f69e91c4cabcbab83f33be4b6876d97909033ce4c3b46a75320fd2709949b1c3"
+              "content": "b62991043fe47c2718b0ba28f085689da34998cc791c705eef8829742a92859c329245bd5f28545dbbcee8ce85ab5298aecddb3a727c54ac37ea18e2f254ac71"
             }
           ],
           "type": "distribution"
@@ -4373,12 +4307,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@modelcontextprotocol/core@2.4.0",
+      "bom-ref": "frontend@0.0.0|@modelcontextprotocol/core@2.5.0",
       "type": "library",
       "author": "Anthropic, PBC",
       "group": "@modelcontextprotocol",
       "name": "core",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "description": "Model Context Protocol for TypeScript — public Zod schemas (spec + OAuth/OpenID)",
       "licenses": [
         {
@@ -4387,7 +4321,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40modelcontextprotocol/core@2.4.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/core@2.5.0",
       "externalReferences": [
         {
           "url": "https://modelcontextprotocol.io",
@@ -4402,11 +4336,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz",
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.5.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "cfc4012aa75f5cb3f390b42e1b8c69f21ad510c9b53d9d4883130ddac31b26216200a3965e7033a205e7d96e1aa880653f579ae94e728aa56abaf50d3350a3e9"
+              "content": "ae711c66dc999bf4cb6f48e679e1e9ab8bd1185a945a3c31ffa26b969dc1778d710080c3e95dbb87c13ee79d5b23a3634480726cdef8754039ad674a94a783e0"
             }
           ],
           "type": "distribution"
@@ -4451,32 +4385,36 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@phosphor-icons/core@2.1.1",
+      "bom-ref": "frontend@0.0.0|@opentelemetry/api@1.9.0",
       "type": "library",
-      "author": "Tobias Fried",
-      "group": "@phosphor-icons",
-      "name": "core",
-      "version": "2.1.1",
-      "description": "Icon catalog and assets for Phosphor",
+      "author": "OpenTelemetry Authors",
+      "group": "@opentelemetry",
+      "name": "api",
+      "version": "1.9.0",
+      "description": "Public API for OpenTelemetry",
       "licenses": [
         {
           "license": {
-            "id": "MIT"
+            "id": "Apache-2.0"
           }
         }
       ],
-      "purl": "pkg:npm/%40phosphor-icons/core@2.1.1",
+      "purl": "pkg:npm/%40opentelemetry/api@1.9.0",
       "externalReferences": [
         {
-          "url": "https://github.com/phosphor-icons/phosphor-core.git",
+          "url": "https://github.com/open-telemetry/opentelemetry-js/tree/main/api",
+          "type": "website"
+        },
+        {
+          "url": "open-telemetry/opentelemetry-js",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@phosphor-icons/core/-/core-2.1.1.tgz",
+          "url": "https://registry.npmjs.org/@opentelemetry/api/-/api-1.9.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "bf8011beb8a9e2a042226384e6b98f53294e10ae228840fd6722a372fcee7b3a8c6a24404821ca71122ebefc4bfedc2f2e991f9c438308e269e5d3387998a5c5"
+              "content": "de0880390bd9887e45f5b325322bfcf8648f31eaa0d1d6da7a8e7cff44a503db314aa6619d4b71cd7f7fd85cf2852f6c5907f94b418913400a06b16a8e979872"
             }
           ],
           "type": "distribution"
@@ -4524,12 +4462,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/agent-chat@0.12.60",
+      "bom-ref": "frontend@0.0.0|@scalar/agent-chat@0.12.66",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "agent-chat",
-      "version": "0.12.60",
+      "version": "0.12.66",
       "description": "Agent chat components",
       "licenses": [
         {
@@ -4538,7 +4476,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/agent-chat@0.12.60",
+      "purl": "pkg:npm/%40scalar/agent-chat@0.12.66",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4553,11 +4491,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/agent-chat/-/agent-chat-0.12.60.tgz",
+          "url": "https://registry.npmjs.org/@scalar/agent-chat/-/agent-chat-0.12.66.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "bed55d0628d4c07ef4cb9398e0f3f2978ead50d3503d71a52321ca71910a8e668ed44645e51183761b94b4871bac1766a40086e048df1ac01868ea5802a273b1"
+              "content": "34f2ade6ff67c39058811a7b02175dc73a3520545137d3f1d21ab315c126f39ac525ea36347e0061b553f94cd23821c11b0305cdeda546ff536f05ed3528e5a3"
             }
           ],
           "type": "distribution"
@@ -4565,12 +4503,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/api-client@3.29.2",
+      "bom-ref": "frontend@0.0.0|@scalar/api-client@3.32.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "api-client",
-      "version": "3.29.2",
+      "version": "3.32.0",
       "description": "the open source API testing client",
       "licenses": [
         {
@@ -4579,7 +4517,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/api-client@3.29.2",
+      "purl": "pkg:npm/%40scalar/api-client@3.32.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4594,11 +4532,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/api-client/-/api-client-3.29.2.tgz",
+          "url": "https://registry.npmjs.org/@scalar/api-client/-/api-client-3.32.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ad333c5ebfb397b4fbad749ee0efddaace4a4da50e2b6204e9c0e880cf3a5cf8dfecda7c3cc32fd004d8c2e22f0ac4c8200a6cf88a27a132e6587e4af29022c8"
+              "content": "7e97331745a643d27906d8310e788f8bd913e3cb0fac519656182427a3004b363d8e087930502c6f5228c90f1c40ba8303b4bd781dc38e8f59cbfb83a12e82a5"
             }
           ],
           "type": "distribution"
@@ -4606,12 +4544,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/api-reference@1.85.0",
+      "bom-ref": "frontend@0.0.0|@scalar/api-reference@1.88.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "api-reference",
-      "version": "1.85.0",
+      "version": "1.88.0",
       "description": "Generate beautiful API references from OpenAPI documents",
       "licenses": [
         {
@@ -4620,7 +4558,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/api-reference@1.85.0",
+      "purl": "pkg:npm/%40scalar/api-reference@1.88.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4635,11 +4573,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/api-reference/-/api-reference-1.85.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/api-reference/-/api-reference-1.88.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "14c19db7adcb628719467f732e894bac91030f9de7eade2b64d9533a6c658c93f4e22db5bac9b87db8d5ef98a099956f5bf698ba7824b56847542fce19111e15"
+              "content": "602b2e1bfb751f6a076db9e08c26be72fd5b5c231ce041dec1038486b4d22e7bbb1b86d9dd909a482c1b6f087495ea8ad9a13a35b3721757d4f07defc28b8f0a"
             }
           ],
           "type": "distribution"
@@ -4647,12 +4585,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/asyncapi-to-markdown@0.2.16",
+      "bom-ref": "frontend@0.0.0|@scalar/asyncapi-to-markdown@0.2.22",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "asyncapi-to-markdown",
-      "version": "0.2.16",
+      "version": "0.2.22",
       "description": "Create plain Markdown from AsyncAPI documents (for LLMs)",
       "licenses": [
         {
@@ -4661,7 +4599,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/asyncapi-to-markdown@0.2.16",
+      "purl": "pkg:npm/%40scalar/asyncapi-to-markdown@0.2.22",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4676,11 +4614,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/asyncapi-to-markdown/-/asyncapi-to-markdown-0.2.16.tgz",
+          "url": "https://registry.npmjs.org/@scalar/asyncapi-to-markdown/-/asyncapi-to-markdown-0.2.22.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b50354ed0c82f09d3ba4b2fc4c8e101e5af4265825df8bb5703145a04a6d27bcd7f3b3665c2d949bd15ffa3127b21c7479a66355a94cb6b2ca1d0f7e164e626c"
+              "content": "db46a612a8534b0f20ba3218b5e6d041dbd8f2577a62ff63405bc27e18676d81c063b00a15ba71240faae2a5828b0b234a3294e6ac6af2204924e66f9b50debc"
             }
           ],
           "type": "distribution"
@@ -4688,12 +4626,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/asyncapi-upgrader@0.1.25",
+      "bom-ref": "frontend@0.0.0|@scalar/asyncapi-upgrader@0.1.28",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "asyncapi-upgrader",
-      "version": "0.1.25",
+      "version": "0.1.28",
       "description": "Upgrade AsyncAPI documents to the latest and greatest version",
       "licenses": [
         {
@@ -4702,7 +4640,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/asyncapi-upgrader@0.1.25",
+      "purl": "pkg:npm/%40scalar/asyncapi-upgrader@0.1.28",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4717,11 +4655,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/asyncapi-upgrader/-/asyncapi-upgrader-0.1.25.tgz",
+          "url": "https://registry.npmjs.org/@scalar/asyncapi-upgrader/-/asyncapi-upgrader-0.1.28.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3c55941a2acae89af325dbdb746870837f45905a6b84e5bec7cdfdaebc6879490110688421b7bea6ca55e729190430e1a46bd2c0537a9942d9f2000eb2b39ec2"
+              "content": "0c86ccb912b36a6deb8397ea63d6484dd575f384be86d7e8e3048162b1e34e838affba40e32595086ce47b395a7e1373ff4a33963103da4c1cafb6311266ac09"
             }
           ],
           "type": "distribution"
@@ -4729,12 +4667,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/blocks@0.11.0",
+      "bom-ref": "frontend@0.0.0|@scalar/blocks@0.13.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "blocks",
-      "version": "0.11.0",
+      "version": "0.13.0",
       "description": "Render blocks for your OpenAPI documentation",
       "licenses": [
         {
@@ -4743,7 +4681,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/blocks@0.11.0",
+      "purl": "pkg:npm/%40scalar/blocks@0.13.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4758,11 +4696,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/blocks/-/blocks-0.11.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/blocks/-/blocks-0.13.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "c12f6fc86a4fc3c46a86090584cc00eb3e0b8f30b0098ae31f45ca26efe838fd20e594c387b4abaa79f787475c8ec7feedbf1a3c2d866c200a721c88ae81dc5c"
+              "content": "d5b4846e12a00106c91e87eaa26d308ee6cad94389767898af55bceda58268c1c249468893bce95c06ebf7d75c2d3b8f2bf9177f1516a9e9c9141642bf431588"
             }
           ],
           "type": "distribution"
@@ -4770,12 +4708,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/components@0.36.1",
+      "bom-ref": "frontend@0.0.0|@scalar/components@0.38.2",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "components",
-      "version": "0.36.1",
+      "version": "0.38.2",
       "description": "Scalars component library",
       "licenses": [
         {
@@ -4784,7 +4722,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/components@0.36.1",
+      "purl": "pkg:npm/%40scalar/components@0.38.2",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4799,11 +4737,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/components/-/components-0.36.1.tgz",
+          "url": "https://registry.npmjs.org/@scalar/components/-/components-0.38.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "2f4cee6d5705206f4868ea5aec3b06c11653109b3b539c42afa8e52467731d12404df1be3f2d3f5cbc28b06111da6aa42293770099655c5fc91d733a3cdce162"
+              "content": "db14ae2265980ffaf76a9cdf1c9c22c9bb2aeb2cc67ffc02770f491a3dadbd88191f2b93d544dc58ea171bf818cd9b58213beb8682309b50d0866c0d8848e08f"
             }
           ],
           "type": "distribution"
@@ -4811,12 +4749,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/helpers@0.20.1",
+      "bom-ref": "frontend@0.0.0|@scalar/helpers@0.21.2",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "helpers",
-      "version": "0.20.1",
+      "version": "0.21.2",
       "description": "A collection of dependency free helpers",
       "licenses": [
         {
@@ -4825,7 +4763,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/helpers@0.20.1",
+      "purl": "pkg:npm/%40scalar/helpers@0.21.2",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4840,11 +4778,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/helpers/-/helpers-0.20.1.tgz",
+          "url": "https://registry.npmjs.org/@scalar/helpers/-/helpers-0.21.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e5381fae7e7ecea69afc0432f6a8b2b36b35c2fbe71a2b00bc5d1e2a9b338cb9e6f6daedc94bb83d7c6515fa5d9e2f0008b20ff91b12d86bbcf7c0cd6bddc574"
+              "content": "72107593844c50d7d9668cdf9fcb50a605fffecd7229de6b4ea040c1d7a202f6ea53bd6685fea60061b8a3b10531dcbf16cd7f5f6ca8345ffb65b736d35e141f"
             }
           ],
           "type": "distribution"
@@ -4852,12 +4790,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/highlight@0.9.0",
+      "bom-ref": "frontend@0.0.0|@scalar/highlight@0.9.1",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "highlight",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "Scalar's code highlighter",
       "licenses": [
         {
@@ -4866,7 +4804,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/highlight@0.9.0",
+      "purl": "pkg:npm/%40scalar/highlight@0.9.1",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4881,11 +4819,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/highlight/-/highlight-0.9.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/highlight/-/highlight-0.9.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "4547bcef06ed2d3a46a54821b70eb6de38ddb64b4827e87f5349d70c03fe5474e8b6200f8f80a9b89eb92960d2d99c75e1390d3f98f5b24a0f8376feb9b494dc"
+              "content": "740850aa45662346ea705ceef87a4556ed4864b26288006e26d9477b43c645211339eee2c6a516a11509d95b605577ba59c4c7099ff923157dbdb18360ea7e75"
             }
           ],
           "type": "distribution"
@@ -4893,12 +4831,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/icons@0.7.12",
+      "bom-ref": "frontend@0.0.0|@scalar/icons@0.7.13",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "icons",
-      "version": "0.7.12",
+      "version": "0.7.13",
       "description": "Scalar Icons",
       "licenses": [
         {
@@ -4907,7 +4845,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/icons@0.7.12",
+      "purl": "pkg:npm/%40scalar/icons@0.7.13",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4922,11 +4860,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/icons/-/icons-0.7.12.tgz",
+          "url": "https://registry.npmjs.org/@scalar/icons/-/icons-0.7.13.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "9a06a9dc495df04fdddb803a21137cd7ad32905300494f553d00c637350e76548f9dc1d68eb4eac5f7ca1145c52d62ea231c08972cdbdd2a77c4251153d877ce"
+              "content": "115177a505deaaae016fe2c9417a2b4b7e8e8655d736c8c6504b6422d6ed1e7dd343e70cb3f727b76fc6658017133bb4e27e0e8ba05d15082ad2db87a17a39ea"
             }
           ],
           "type": "distribution"
@@ -4934,12 +4872,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/json-magic@0.23.1",
+      "bom-ref": "frontend@0.0.0|@scalar/json-magic@0.24.4",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "json-magic",
-      "version": "0.23.1",
+      "version": "0.24.4",
       "description": "A collection of utilities for working with JSON objects, including diffing, conflict resolution, bundling and more.",
       "licenses": [
         {
@@ -4948,7 +4886,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/json-magic@0.23.1",
+      "purl": "pkg:npm/%40scalar/json-magic@0.24.4",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -4963,11 +4901,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/json-magic/-/json-magic-0.23.1.tgz",
+          "url": "https://registry.npmjs.org/@scalar/json-magic/-/json-magic-0.24.4.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "d9c3ebf122640b0abac0340d6021d10db59b877ab9699e33b60f1eccb1529006d8e42b84964bb7fe883c8bdcdddb2a51588dd044372622e5ff44c3e41d625ac9"
+              "content": "79c2a18785fa4ef3cf5655a799b67996bb67105787e8720f2d6302cb25f201d62343d00285727ce277906f46458431c81f19464fd88ca991bca04a8738b4d400"
             }
           ],
           "type": "distribution"
@@ -4975,12 +4913,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/localization@0.2.17",
+      "bom-ref": "frontend@0.0.0|@scalar/localization@0.2.20",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "localization",
-      "version": "0.2.17",
+      "version": "0.2.20",
       "description": "Framework-agnostic localization engine for Scalar packages",
       "licenses": [
         {
@@ -4989,7 +4927,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/localization@0.2.17",
+      "purl": "pkg:npm/%40scalar/localization@0.2.20",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5004,11 +4942,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/localization/-/localization-0.2.17.tgz",
+          "url": "https://registry.npmjs.org/@scalar/localization/-/localization-0.2.20.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "6602f1640a60a3f92542e2b6594ba275cdbcb62ce5840a509b3cdb52420033d21a4d5e1e4dce65b81502e83983d72c9bd220909b4bcacb1b0656d88f468e0967"
+              "content": "c4c095e029fac4f7d075f9c4b7b3733a8ecfd4151ddfc1979591c99452f73e15f12e226abca5dbda793e6db3758695e5e42a5eefdf734c889fc6b52a0563ac50"
             }
           ],
           "type": "distribution"
@@ -5016,12 +4954,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/markdown@0.1.3",
+      "bom-ref": "frontend@0.0.0|@scalar/markdown@0.2.1",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "markdown",
-      "version": "0.1.3",
+      "version": "0.2.1",
       "description": "Markdown to HTML for Scalar projects, with GitHub alerts, sanitizing and syntax highlighting",
       "licenses": [
         {
@@ -5030,7 +4968,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/markdown@0.1.3",
+      "purl": "pkg:npm/%40scalar/markdown@0.2.1",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5045,11 +4983,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/markdown/-/markdown-0.1.3.tgz",
+          "url": "https://registry.npmjs.org/@scalar/markdown/-/markdown-0.2.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "666886f5874ee5ffd44162fe22d268125c3f0086127cbf9fe53c360d02a804c23ad381ba70d625ece4efbeb1314329d457918b1cc0dd6cbfa5e03430a9864b00"
+              "content": "fe3197680664d2c0810639187d8b83bf392085b79c8d38068ce692877026c7553f6ab3079558775244ee72d16d7f7af5fd44dbe26c49b1daf0064e4657eb8eae"
             }
           ],
           "type": "distribution"
@@ -5057,12 +4995,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/oas-utils@0.20.29",
+      "bom-ref": "frontend@0.0.0|@scalar/oas-utils@0.20.35",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "oas-utils",
-      "version": "0.20.29",
+      "version": "0.20.35",
       "description": "Open API spec and Yaml handling utilities",
       "licenses": [
         {
@@ -5071,7 +5009,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/oas-utils@0.20.29",
+      "purl": "pkg:npm/%40scalar/oas-utils@0.20.35",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5086,11 +5024,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/oas-utils/-/oas-utils-0.20.29.tgz",
+          "url": "https://registry.npmjs.org/@scalar/oas-utils/-/oas-utils-0.20.35.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5cf88ceb7ea94d321419ebc25a61a18118d4ab9464ff5627603806669e12400f46dc27940e2c732be8b01b0501b0aad6d8a04f5c02399eec344f243046d72f50"
+              "content": "3f65ec56799f10f6b8561a3c1238e7a91a443d38052071cdafc756eeff34af52569785735b2940ccd3d41b9e6b73dc4ca744a9d97f935c52f5b162f1055837bb"
             }
           ],
           "type": "distribution"
@@ -5098,12 +5036,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/openapi-to-markdown@1.7.14",
+      "bom-ref": "frontend@0.0.0|@scalar/openapi-to-markdown@1.8.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "openapi-to-markdown",
-      "version": "1.7.14",
+      "version": "1.8.0",
       "description": "Create plain Markdown from OpenAPI documents (for LLMs)",
       "licenses": [
         {
@@ -5112,7 +5050,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/openapi-to-markdown@1.7.14",
+      "purl": "pkg:npm/%40scalar/openapi-to-markdown@1.8.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5127,11 +5065,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/openapi-to-markdown/-/openapi-to-markdown-1.7.14.tgz",
+          "url": "https://registry.npmjs.org/@scalar/openapi-to-markdown/-/openapi-to-markdown-1.8.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e91a4cce285f51668fb3217a1d45569ae5c52b852bfb67e6a9a9f0cbec7f0b8349426a7e63647bd223e27d4e5b24c296aba26d91a93a86a8756930509920a641"
+              "content": "0c8041146dc4ee6c0601fd844f5c847f133801490f4a2a51b449df1d7bdbd7f96631cbbd81c7f55a349f6e01c1950c318db7221e09cdd788dae1009018948d3e"
             }
           ],
           "type": "distribution"
@@ -5180,12 +5118,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/openapi-upgrader@0.5.3",
+      "bom-ref": "frontend@0.0.0|@scalar/openapi-upgrader@0.5.7",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "openapi-upgrader",
-      "version": "0.5.3",
+      "version": "0.5.7",
       "description": "Upgrade OpenAPI documents to the latest and greatest version",
       "licenses": [
         {
@@ -5194,7 +5132,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/openapi-upgrader@0.5.3",
+      "purl": "pkg:npm/%40scalar/openapi-upgrader@0.5.7",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5209,11 +5147,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/openapi-upgrader/-/openapi-upgrader-0.5.3.tgz",
+          "url": "https://registry.npmjs.org/@scalar/openapi-upgrader/-/openapi-upgrader-0.5.7.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "a1a5c4b1746689af493b0c51c92c92a003c6d2429491672de3673281cc00b7d4dc36a45aa29bb0bcd07de3599af90cf445f7f3e8ec01c17faf996bdf83bcce7f"
+              "content": "834803950414d8b6d439491e552b091fc4065e8796fa99f4e405d547bebc6c7099d6bfb8f9b9814f25e10a014278eabc6f92e425a90296cb10d3f858ef6b733e"
             }
           ],
           "type": "distribution"
@@ -5221,12 +5159,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/schemas@0.21.0",
+      "bom-ref": "frontend@0.0.0|@scalar/schemas@0.24.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "schemas",
-      "version": "0.21.0",
+      "version": "0.24.0",
       "description": "Schemas for Scalar packages",
       "licenses": [
         {
@@ -5235,7 +5173,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/schemas@0.21.0",
+      "purl": "pkg:npm/%40scalar/schemas@0.24.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5250,11 +5188,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/schemas/-/schemas-0.21.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/schemas/-/schemas-0.24.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "431eb1c844dec0a4dba6d483bbc6b9f5d8231a715c5debf25cb6a7a79fabe011169cb994adba0934e01eef664972ecd5a67c57d61e70b42f08786d4ffd737c1c"
+              "content": "65b8a7fb455801a8973b385337b1ee8cc315207e1c866dd21d0fdd70047d57aa27ec08be36f4a2b0566031b51547785afcfe128e00a932a3ac90b04ae1eb13aa"
             }
           ],
           "type": "distribution"
@@ -5262,12 +5200,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/sidebar@0.13.4",
+      "bom-ref": "frontend@0.0.0|@scalar/sidebar@0.13.10",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "sidebar",
-      "version": "0.13.4",
+      "version": "0.13.10",
       "description": "Scalar sidebar component and sidebar state management",
       "licenses": [
         {
@@ -5276,7 +5214,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/sidebar@0.13.4",
+      "purl": "pkg:npm/%40scalar/sidebar@0.13.10",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5291,11 +5229,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/sidebar/-/sidebar-0.13.4.tgz",
+          "url": "https://registry.npmjs.org/@scalar/sidebar/-/sidebar-0.13.10.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b436a57574bdbbf39ca0adc02da85598b11c53a53c044c1c2bb76d9aeae81292ee1373e242488c90323de2413be884aead2543f24cfa104f219d41ae06cc7857"
+              "content": "423652caf73f0bf959fd47a790010794e01c5b5fb28fe95af12c34d92b7e743c3c98ddb82e5cf587facd2af3825f66f1898f3dce76ccd37da09ea4070d4907d6"
             }
           ],
           "type": "distribution"
@@ -5303,12 +5241,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/snippetz@0.10.24",
+      "bom-ref": "frontend@0.0.0|@scalar/snippetz@0.12.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "snippetz",
-      "version": "0.10.24",
+      "version": "0.12.0",
       "licenses": [
         {
           "license": {
@@ -5316,7 +5254,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/snippetz@0.10.24",
+      "purl": "pkg:npm/%40scalar/snippetz@0.12.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5331,11 +5269,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/snippetz/-/snippetz-0.10.24.tgz",
+          "url": "https://registry.npmjs.org/@scalar/snippetz/-/snippetz-0.12.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ca4df1fe2ed323cf5190014b58cd56e8ccf759cb0b391ea5b530166da5a2590c38decae884e435c269f754c55b638e88e012eea39b301426af393452ff43379b"
+              "content": "ea5e31999475fa98c3773c9675ed237bfee9120e9a36ac62e61220f77fbb40d1660d38c8b3f8bd707ad1478aba17430e54597c0049b9e044f5ff8207e2defd36"
             }
           ],
           "type": "distribution"
@@ -5343,12 +5281,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/themes@0.22.0",
+      "bom-ref": "frontend@0.0.0|@scalar/themes@0.23.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "themes",
-      "version": "0.22.0",
+      "version": "0.23.0",
       "description": "the default CSS variables for all Scalar packages",
       "licenses": [
         {
@@ -5357,7 +5295,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/themes@0.22.0",
+      "purl": "pkg:npm/%40scalar/themes@0.23.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5372,11 +5310,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/themes/-/themes-0.22.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/themes/-/themes-0.23.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3e9e729af21df74e95afb4779253c8f55b3fe3a3c0620c392d1ef549df2fcbb415e4c757016deffbd82ea0f59f2648034e79c3689f84564c787579c79fd24e0a"
+              "content": "63233fec9b522c6df98c384de08daa5d702b75f446367ff25eb70e5ff5098e6416d0c2c877d24fe63f3d107f63946c3b5de7fb463de10ac8e8f736b3cff0e114"
             }
           ],
           "type": "distribution"
@@ -5417,12 +5355,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/types@0.33.0",
+      "bom-ref": "frontend@0.0.0|@scalar/types@0.36.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "types",
-      "version": "0.33.0",
+      "version": "0.36.0",
       "description": "Types to work with Scalar packages",
       "licenses": [
         {
@@ -5431,7 +5369,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/types@0.33.0",
+      "purl": "pkg:npm/%40scalar/types@0.36.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5446,11 +5384,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/types/-/types-0.33.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/types/-/types-0.36.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "2a935efe19cd8f8475f3c1588d10a3895edb0e29bdc76d9054e8f09629901b90367d6867c88e70b133b9024a3ecc9ac31605f495fe41a59cee613ecb9ec2bc1c"
+              "content": "01308b6f7182a4963bab8ca0878ad85029d2e706b3db5ada7ec7af0041fde8d4250018534119d8b999c5458c3cc71ecf6dc82e67216635b8d43d233eb1ab7e24"
             }
           ],
           "type": "distribution"
@@ -5458,12 +5396,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/use-codemirror@0.14.21",
+      "bom-ref": "frontend@0.0.0|@scalar/use-codemirror@0.14.22",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "use-codemirror",
-      "version": "0.14.21",
+      "version": "0.14.22",
       "description": "CodeMirror for Vue",
       "licenses": [
         {
@@ -5472,7 +5410,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/use-codemirror@0.14.21",
+      "purl": "pkg:npm/%40scalar/use-codemirror@0.14.22",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5487,11 +5425,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/use-codemirror/-/use-codemirror-0.14.21.tgz",
+          "url": "https://registry.npmjs.org/@scalar/use-codemirror/-/use-codemirror-0.14.22.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "d0ecd2e69480f4068ea3f71c2c589cd642a328860d0d911cec4854164e8f2f62aa28918b4f5cb98101beb89c30f2d7e4afbcf1fa4e3b8218f44ae0213a1be586"
+              "content": "99f827ab2484571ec8a3312a5672931308fb48fe156eed50ba26270ffcde183572d8f8e078340eae00d15f34072fba3a8698ee32c9735d4a8544d81afd8e7ef7"
             }
           ],
           "type": "distribution"
@@ -5499,12 +5437,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/use-hooks@0.5.1",
+      "bom-ref": "frontend@0.0.0|@scalar/use-hooks@0.5.4",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "use-hooks",
-      "version": "0.5.1",
+      "version": "0.5.4",
       "description": "Utility hooks for Scalar",
       "licenses": [
         {
@@ -5513,7 +5451,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/use-hooks@0.5.1",
+      "purl": "pkg:npm/%40scalar/use-hooks@0.5.4",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5528,11 +5466,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/use-hooks/-/use-hooks-0.5.1.tgz",
+          "url": "https://registry.npmjs.org/@scalar/use-hooks/-/use-hooks-0.5.4.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3f13809a7af6adb0d9b56320c3b1310baf69e36a842f3b624869c3283f7c1952808adb253602323ef10fcd912fa5d21905af0c7ddad8c6f13409f778c73d2b01"
+              "content": "8bf4c704dcd9d343c313fad45d4ae18f7b66109cf5257727ace1665dd556da9b73c875d6b645e51dcd888756aa09982154624a2f754baaff18f57b884ba775d4"
             }
           ],
           "type": "distribution"
@@ -5540,12 +5478,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/use-toasts@0.10.11",
+      "bom-ref": "frontend@0.0.0|@scalar/use-toasts@0.11.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "use-toasts",
-      "version": "0.10.11",
+      "version": "0.11.0",
       "description": "display toasts in Vue",
       "licenses": [
         {
@@ -5554,7 +5492,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/use-toasts@0.10.11",
+      "purl": "pkg:npm/%40scalar/use-toasts@0.11.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5569,11 +5507,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/use-toasts/-/use-toasts-0.10.11.tgz",
+          "url": "https://registry.npmjs.org/@scalar/use-toasts/-/use-toasts-0.11.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "83c25ba81b5e97f66f03bc501268263f94ab0630f4bdab6e9d835f7fab282a85b9faae9b498bcd6f8ed66e7c1ff9aeb3c7bf66925b81374473f85d0765038676"
+              "content": "596cb223adabe84fb59e8cdbb1affd1d15c2cda8244c4a7c4e7201c8b60e957353cf2b99eefbba27d46cbf18705c5ba6362e13a0c69695be6c683b2b0134ca62"
             }
           ],
           "type": "distribution"
@@ -5622,12 +5560,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@scalar/workspace-store@0.78.0",
+      "bom-ref": "frontend@0.0.0|@scalar/workspace-store@0.80.0",
       "type": "library",
       "author": "Scalar",
       "group": "@scalar",
       "name": "workspace-store",
-      "version": "0.78.0",
+      "version": "0.80.0",
       "description": "Store interface for openapi documents",
       "licenses": [
         {
@@ -5636,7 +5574,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40scalar/workspace-store@0.78.0",
+      "purl": "pkg:npm/%40scalar/workspace-store@0.80.0",
       "externalReferences": [
         {
           "url": "https://github.com/scalar/scalar",
@@ -5651,11 +5589,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@scalar/workspace-store/-/workspace-store-0.78.0.tgz",
+          "url": "https://registry.npmjs.org/@scalar/workspace-store/-/workspace-store-0.80.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "79596674c345b9aee3fd04a6cb6a0ed8b6e46563ea2e8d3bb47f56fad1c008c3d68b5db1679de9e11018371ba1564937cb9145f931aea30fb5022ad823e080d4"
+              "content": "9f23d0d54c92e509ef90be01e36a0918f862d8dcd800937e02c18320218f9ad64caae352e509a8662ee70d817a1b0447e5d91eb2b08f27c78453718c8f305077"
             }
           ],
           "type": "distribution"
@@ -5741,12 +5679,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/query-core@5.108.4",
+      "bom-ref": "frontend@0.0.0|@tanstack/query-core@5.108.7",
       "type": "library",
       "author": "tannerlinsley",
       "group": "@tanstack",
       "name": "query-core",
-      "version": "5.108.4",
+      "version": "5.108.7",
       "description": "The framework agnostic core that powers TanStack Query",
       "licenses": [
         {
@@ -5755,7 +5693,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/query-core@5.108.4",
+      "purl": "pkg:npm/%40tanstack/query-core@5.108.7",
       "externalReferences": [
         {
           "url": "https://tanstack.com/query",
@@ -5766,11 +5704,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.4.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.7.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "d8ab397652d6cf879726bb613b21b4a96dd22eddf1c7446b426026374ae79a882269a398b968807ba1c09bd284d9bdaff278a0fafada373f1fb1f67a7c5eb316"
+              "content": "c6d285f620e77ec840bfd3c2cad18b023b7b0a664048f8432dafbb09a72baefbc0a3864433222563133485c5c7b168e83336cbb8f96a720ba781089ba5a0ecc8"
             }
           ],
           "type": "distribution"
@@ -5778,12 +5716,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/react-query@5.108.4",
+      "bom-ref": "frontend@0.0.0|@tanstack/react-query@5.108.7",
       "type": "library",
       "author": "tannerlinsley",
       "group": "@tanstack",
       "name": "react-query",
-      "version": "5.108.4",
+      "version": "5.108.7",
       "description": "Hooks for managing, caching and syncing asynchronous and remote data in React",
       "licenses": [
         {
@@ -5792,7 +5730,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/react-query@5.108.4",
+      "purl": "pkg:npm/%40tanstack/react-query@5.108.7",
       "externalReferences": [
         {
           "url": "https://tanstack.com/query",
@@ -5803,11 +5741,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.4.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.7.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "1a54daf7891f10a4d5b1bcd77b9f2b140dc6674644ecdd5a16d6d901f392dd7c4cbfc60d9f80bef2bb33e342e8ac72dacdd9b93eca82ae859a60047e66431731"
+              "content": "bccdd45a7ed0fb41985ab625de28f024cafa33beed6d97f13598e7b204f6c9801baf70f98cbec9a9f2d2ff25822027807374d62c222fb214f11f48b7fafa8be4"
             }
           ],
           "type": "distribution"
@@ -5815,12 +5753,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/react-virtual@3.14.29",
+      "bom-ref": "frontend@0.0.0|@tanstack/react-virtual@3.14.34",
       "type": "library",
       "author": "Tanner Linsley",
       "group": "@tanstack",
       "name": "react-virtual",
-      "version": "3.14.29",
+      "version": "3.14.34",
       "description": "Headless UI for virtualizing scrollable elements in React",
       "licenses": [
         {
@@ -5829,7 +5767,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/react-virtual@3.14.29",
+      "purl": "pkg:npm/%40tanstack/react-virtual@3.14.34",
       "externalReferences": [
         {
           "url": "https://tanstack.com/virtual",
@@ -5840,11 +5778,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.29.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.34.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "371b8059a82fc5da44621ffbf9558420a0e8ace311603d927e40fbcb7240226e344e5df260facbd5d1e91ce7526f6678aa508a44a5910dccbfeacfea0dbaa95a"
+              "content": "4712bc409f38644889bec1f431cc6477642f4c32a4529571ce5623ddc2e6f69ce39e474ac7bf78ebb632b5970dcc0ee19ecea68ccb921cab28330790d1236eb0"
             }
           ],
           "type": "distribution"
@@ -5889,12 +5827,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@tanstack/virtual-core@3.19.14",
+      "bom-ref": "frontend@0.0.0|@tanstack/virtual-core@3.20.0",
       "type": "library",
       "author": "Tanner Linsley",
       "group": "@tanstack",
       "name": "virtual-core",
-      "version": "3.19.14",
+      "version": "3.20.0",
       "description": "Headless UI for virtualizing scrollable elements in TS/JS + Frameworks",
       "licenses": [
         {
@@ -5903,7 +5841,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tanstack/virtual-core@3.19.14",
+      "purl": "pkg:npm/%40tanstack/virtual-core@3.20.0",
       "externalReferences": [
         {
           "url": "https://tanstack.com/virtual",
@@ -5914,11 +5852,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.19.14.tgz",
+          "url": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.20.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "df3eaad48544c0faa45c908e1a47e918aac60855038101471652823b11c9679f7e7ee1ce05f12063a4430fed51aea591ae12a729369f6f2eabf50a07f0059a34"
+              "content": "ac2a1933478a9413b086966ef408bf451c8657813ccf822b3d1601e308a4a1d3809bbd13cb7db614420ba1c5ff6450bcc780305016c3ee70b80d20ced2067ddc"
             }
           ],
           "type": "distribution"
@@ -6251,42 +6189,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@types/har-format@1.2.16",
-      "type": "library",
-      "group": "@types",
-      "name": "har-format",
-      "version": "1.2.16",
-      "description": "TypeScript definitions for har-format",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/har-format@1.2.16",
-      "externalReferences": [
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/har-format",
-          "type": "website"
-        },
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@types/har-format/-/har-format-1.2.16.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "7e5bb1772eebc83dcc57a87ca537d3629cbfc50cc2142ee6f3d9ce1fdcbde1c36a2759832033eeb7b32744723717aa919a1fdc4f67d48c6d4c2dd08d6f8844f4"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@types/hast@3.0.5",
       "type": "library",
       "group": "@types",
@@ -6395,42 +6297,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@types/node@24.19.2",
-      "type": "library",
-      "group": "@types",
-      "name": "node",
-      "version": "24.19.2",
-      "description": "TypeScript definitions for node",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/node@24.19.2",
-      "externalReferences": [
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
-          "type": "website"
-        },
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@types/node/-/node-24.19.2.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f77778f700962640b237ceccc4ba4d37a2973c2c05c3b6d5520efd986515d4e4b8d09196c150abf27eb50d7092ab3ec257afd57cf91bef179ceee3f633e40759"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@types/unist@3.0.3",
       "type": "library",
       "group": "@types",
@@ -6503,11 +6369,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@types/web-bluetooth@0.0.21",
+      "bom-ref": "frontend@0.0.0|@types/web-bluetooth@0.0.22",
       "type": "library",
       "group": "@types",
       "name": "web-bluetooth",
-      "version": "0.0.21",
+      "version": "0.0.22",
       "description": "TypeScript definitions for web-bluetooth",
       "licenses": [
         {
@@ -6516,7 +6382,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40types/web-bluetooth@0.0.21",
+      "purl": "pkg:npm/%40types/web-bluetooth@0.0.22",
       "externalReferences": [
         {
           "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/web-bluetooth",
@@ -6527,11 +6393,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.21.tgz",
+          "url": "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.22.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "a0840b0865ad705672d895bbee3f64f271f300ea6a3072d07a30c0e3c5d73161fab630901f3e51085cf56f3b2644ec8be8f526f8b2e75222380429f6db58a7c4"
+              "content": "e0eee453452dd22ad9bc5ca4dc4be00ebcc5601408f343ee8646fae48ede57a593657e223a8e73a03ac47e30c1441ef1e52b73df572ca073b88408d28914c02f"
             }
           ],
           "type": "distribution"
@@ -6580,12 +6446,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@unhead/bundler@3.4.3",
+      "bom-ref": "frontend@0.0.0|@unhead/bundler@3.5.5",
       "type": "library",
       "author": "Harlan Wilton",
       "group": "@unhead",
       "name": "bundler",
-      "version": "3.4.3",
+      "version": "3.5.5",
       "description": "Unhead build-time optimizations for Vite and Webpack.",
       "licenses": [
         {
@@ -6594,7 +6460,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40unhead/bundler@3.4.3",
+      "purl": "pkg:npm/%40unhead/bundler@3.5.5",
       "externalReferences": [
         {
           "url": "https://unhead.unjs.io",
@@ -6609,11 +6475,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@unhead/bundler/-/bundler-3.4.3.tgz",
+          "url": "https://registry.npmjs.org/@unhead/bundler/-/bundler-3.5.5.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "9e8513cdacd10787cc80efe796ea22aeb6495e780d6cd6f7b10cc8b2503cd39b4a9306a446fd9f89be177b811d893b8d07b5795e6a5416f7d090a45d050f6a00"
+              "content": "db362138bcf618337d08c378c9aad7dc709d7c3e67147c833af3462a3cc82a033b60fae64b1a38f46be6129bc45395df576a8fd3b7c8328b8a3d2aafe736d706"
             }
           ],
           "type": "distribution"
@@ -6621,12 +6487,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@unhead/vue@3.4.3",
+      "bom-ref": "frontend@0.0.0|@unhead/vue@3.5.5",
       "type": "library",
       "author": "Harlan Wilton",
       "group": "@unhead",
       "name": "vue",
-      "version": "3.4.3",
+      "version": "3.5.5",
       "description": "Full-stack <head> manager built for Vue.",
       "licenses": [
         {
@@ -6635,7 +6501,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40unhead/vue@3.4.3",
+      "purl": "pkg:npm/%40unhead/vue@3.5.5",
       "externalReferences": [
         {
           "url": "https://unhead.unjs.io",
@@ -6650,11 +6516,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@unhead/vue/-/vue-3.4.3.tgz",
+          "url": "https://registry.npmjs.org/@unhead/vue/-/vue-3.5.5.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5ab9a4eb6a02fd5d4470148a443bb2efb915681b415d7b23e9bfaf1045af99fa3d0107e92e57366fabefbd28fd5a75ebf1563592c2878f8f448e8f09ff02d238"
+              "content": "84d4fafc32f40086e857408848d96fb897a19cb8484e303ab8a45d0ab5b3002fa447878d77131892ec2660043b704de088df47d9566142589e58fa277da61dda"
             }
           ],
           "type": "distribution"
@@ -6743,6 +6609,47 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|@vue/compiler-core@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "compiler-core",
+      "version": "3.5.47",
+      "description": "@vue/compiler-core",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/compiler-core@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/compiler-core#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "c5b50a5ed3f1f71338f2076919ab68cf133276ac300b1c1adcddc7447d9bb03c25c20c153cf018e4e7fb6639fdb51b9fd5b422f48acd114bdfae203bc5800b84"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|@vue/compiler-dom@3.5.46",
       "type": "library",
       "author": "Evan You",
@@ -6777,6 +6684,47 @@
             {
               "alg": "SHA-512",
               "content": "063de5092c370d09c3443c70d75e57a9d2c3774fb5f0d7ed96077c3974861beb9def8871248135ede62b33e556810ad332cbc96cb87d1f37f6324c00cebbb7e9"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|@vue/compiler-dom@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "compiler-dom",
+      "version": "3.5.47",
+      "description": "@vue/compiler-dom",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/compiler-dom@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/compiler-dom#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "152472317908a3ea9f60d0141693e2a52bd7cec6c7eee43670870d224e3f929712c28cb6a2c208ad5cae3cd1b5bd6e809ef7fa914f0e89bfa262cda1051a2290"
             }
           ],
           "type": "distribution"
@@ -6825,6 +6773,47 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|@vue/compiler-sfc@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "compiler-sfc",
+      "version": "3.5.47",
+      "description": "@vue/compiler-sfc",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/compiler-sfc#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/compiler-sfc/-/compiler-sfc-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "4f60d18bb26d7e070772bb3c027c779d1d380d798dbf243adc7eb30160a0292c9ba99245947f94d40ead3306a916bc492d90bb7e494b0cff02f41c48b8b9c72d"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|@vue/compiler-ssr@3.5.46",
       "type": "library",
       "author": "Evan You",
@@ -6859,6 +6848,47 @@
             {
               "alg": "SHA-512",
               "content": "a9e6c284bdda3f49b593e4e549ff9f656bcec007f77e50428b9a3e9f4d72911dc35f899321685e165b66a22435dbecfaebfe1c19e5ea6c1d8feec3d690685035"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|@vue/compiler-ssr@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "compiler-ssr",
+      "version": "3.5.47",
+      "description": "@vue/compiler-ssr",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/compiler-ssr#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/compiler-ssr/-/compiler-ssr-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ec293ed9e2247ed082c3fd3b19a18984fa07e5407618b98fe17433e418f2572b8bd0210ac34590bcb55bd224dd84cb1275cbdc59f2930befd37ff34918e6b6ef"
             }
           ],
           "type": "distribution"
@@ -6907,6 +6937,47 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|@vue/reactivity@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "reactivity",
+      "version": "3.5.47",
+      "description": "@vue/reactivity",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/reactivity@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/reactivity#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ea2baca473b29fdc9e9ea87010b42239e05af895f76e92d569dc20f1cc0d92c96a70e2591ee494b1b17b114c3dda757889f2a367317bf044272d3847c0e9df00"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|@vue/runtime-core@3.5.46",
       "type": "library",
       "author": "Evan You",
@@ -6941,6 +7012,47 @@
             {
               "alg": "SHA-512",
               "content": "78953328051a1c09ad9f2b3f97da9db8fcd49c1ad83249ac094ed337ebdb48e4a99bc91c1134fb9da70ac483b83017a3fd788eada573abe952799bfba35fff8d"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|@vue/runtime-core@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "runtime-core",
+      "version": "3.5.47",
+      "description": "@vue/runtime-core",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/runtime-core@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/runtime-core#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "85de688e2ff4625075e1de242ef99af278fdab496d62e58b4bd3a2ec804d76a84d4cf371ce63118b88917c8e97ec8eae7fa6bb1ad0fb3d961d1996fff5fbe2c7"
             }
           ],
           "type": "distribution"
@@ -6989,6 +7101,47 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|@vue/runtime-dom@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "runtime-dom",
+      "version": "3.5.47",
+      "description": "@vue/runtime-dom",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/runtime-dom@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/runtime-dom#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b8449096c825016178d25912b8ef589ada3e3426a058fd436cba59a4cbd734257e0000eac6e1f969ac49aeecbffd8bb2d15b76b61ff6e4f61c11ac0f97762707"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|@vue/server-renderer@3.5.46",
       "type": "library",
       "author": "Evan You",
@@ -7023,6 +7176,47 @@
             {
               "alg": "SHA-512",
               "content": "e2673461644473a399e690c28a0bca3c3cc8515f9a722887f76cafc934bac5a1c7c56ffcd2b31c790427d75a587bb384101b76610818591f7317c405df418951"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|@vue/server-renderer@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "server-renderer",
+      "version": "3.5.47",
+      "description": "@vue/server-renderer",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/server-renderer@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/server-renderer#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5a81ed3888b49acbd693ce75e744dc08459d29f78470f3b6c28f324349568b551688d8e25568bee5929884ee201dee03e4d6f4b81541cd924eb497d2f8902cb4"
             }
           ],
           "type": "distribution"
@@ -7071,6 +7265,47 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|@vue/shared@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "group": "@vue",
+      "name": "shared",
+      "version": "3.5.47",
+      "description": "internal utils shared across @vue packages",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40vue/shared@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://github.com/vuejs/core/tree/main/packages/shared#readme",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "32b201880a163c4b3d3418366449538216943037e954bf996e8830df5b1a63dbe61d74a106770e014cee62401501245607702c0e1802727f0bf4b0c6ecb7b3d9"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|@vueuse/core@10.11.1",
       "type": "library",
       "author": "Anthony Fu",
@@ -7112,12 +7347,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@vueuse/core@15.0.0",
+      "bom-ref": "frontend@0.0.0|@vueuse/core@15.1.0",
       "type": "library",
       "author": "Anthony Fu",
       "group": "@vueuse",
       "name": "core",
-      "version": "15.0.0",
+      "version": "15.1.0",
       "description": "Collection of essential Vue Composition Utilities",
       "licenses": [
         {
@@ -7126,7 +7361,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40vueuse/core@15.0.0",
+      "purl": "pkg:npm/%40vueuse/core@15.1.0",
       "externalReferences": [
         {
           "url": "https://github.com/vueuse/vueuse#readme",
@@ -7141,52 +7376,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@vueuse/core/-/core-15.0.0.tgz",
+          "url": "https://registry.npmjs.org/@vueuse/core/-/core-15.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "66febb8799ab93b6070c9b1139bc7e0d7682073e91281529c6a2deb09fb7c5934f1bacae42cee36bb920def785aeba2e60b580ab2750ec2c0611b2d5c41e3736"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|@vueuse/integrations@15.0.0",
-      "type": "library",
-      "author": "Anthony Fu",
-      "group": "@vueuse",
-      "name": "integrations",
-      "version": "15.0.0",
-      "description": "Integration wrappers for utility libraries",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40vueuse/integrations@15.0.0",
-      "externalReferences": [
-        {
-          "url": "https://github.com/vueuse/vueuse/tree/main/packages/integrations#readme",
-          "type": "website"
-        },
-        {
-          "url": "git+https://github.com/vueuse/vueuse.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/vueuse/vueuse/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/@vueuse/integrations/-/integrations-15.0.0.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b960b5eb4f291287093de464d48aab100dee60784019324d89b70c01dc6074ad92cb61f2a5ce9bf9574d3bd29e902c723dce155caf12283a7cbec5de7d1fd916"
+              "content": "3ae67979c2f0fec8a45f41c58e524cfe9fcf91f2f4e7aecdb5fa2ff46d23625c3dd90a99a4f5629193a80753297b8ba767eec4fd043eb85a448008e3d856116f"
             }
           ],
           "type": "distribution"
@@ -7235,12 +7429,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@vueuse/metadata@15.0.0",
+      "bom-ref": "frontend@0.0.0|@vueuse/metadata@15.1.0",
       "type": "library",
       "author": "Anthony Fu",
       "group": "@vueuse",
       "name": "metadata",
-      "version": "15.0.0",
+      "version": "15.1.0",
       "description": "Metadata for VueUse functions",
       "licenses": [
         {
@@ -7249,7 +7443,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40vueuse/metadata@15.0.0",
+      "purl": "pkg:npm/%40vueuse/metadata@15.1.0",
       "externalReferences": [
         {
           "url": "https://github.com/vueuse/vueuse/tree/main/packages/metadata#readme",
@@ -7264,11 +7458,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@vueuse/metadata/-/metadata-15.0.0.tgz",
+          "url": "https://registry.npmjs.org/@vueuse/metadata/-/metadata-15.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b1f584e4b00300a2742a78ed1a588c75237c223fcbeee3faad72199603e5a00238cefbde7dbc3a1f92edeca240e91a90398815a961791ae8f9d071cc233ca006"
+              "content": "c872857a5453750769eef7635d7130ebc5a1f6ff0e832c569b5bf56876c633a678a9ba87841e90801f0c4cd07bea9658876db03de00b09dafcaa34a19713c11c"
             }
           ],
           "type": "distribution"
@@ -7316,12 +7510,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@vueuse/shared@15.0.0",
+      "bom-ref": "frontend@0.0.0|@vueuse/shared@15.1.0",
       "type": "library",
       "author": "Anthony Fu",
       "group": "@vueuse",
       "name": "shared",
-      "version": "15.0.0",
+      "version": "15.1.0",
       "licenses": [
         {
           "license": {
@@ -7329,7 +7523,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40vueuse/shared@15.0.0",
+      "purl": "pkg:npm/%40vueuse/shared@15.1.0",
       "externalReferences": [
         {
           "url": "https://github.com/vueuse/vueuse/tree/main/packages/shared#readme",
@@ -7344,11 +7538,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/@vueuse/shared/-/shared-15.0.0.tgz",
+          "url": "https://registry.npmjs.org/@vueuse/shared/-/shared-15.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "bdb357846adb579df13ce312c8eccc1d046f84c8197fba0d0f0d910a151eb55c704c81242274358e867d25b4f41b7cf69f6009363be609678cf72498ae7be880"
+              "content": "2406d02cefaf3942edf0c3d1e2845bbecb41bb3b534cc217e0b39f086781be9f494a08f93a9a590e29e0de0283ae6972510bd860548f217e1dc647c981db3159"
             }
           ],
           "type": "distribution"
@@ -7460,10 +7654,10 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|ai@7.0.179",
+      "bom-ref": "frontend@0.0.0|ai@7.1.1",
       "type": "library",
       "name": "ai",
-      "version": "7.0.179",
+      "version": "7.1.1",
       "description": "AI SDK by Vercel - build apps like ChatGPT, Claude, Gemini, and more with a single interface for any model using the Vercel AI Gateway or go direct to OpenAI, Anthropic, Google, or any other model provider.",
       "licenses": [
         {
@@ -7472,7 +7666,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ai@7.0.179",
+      "purl": "pkg:npm/ai@7.1.1",
       "externalReferences": [
         {
           "url": "https://ai-sdk.dev/docs",
@@ -7487,11 +7681,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/ai/-/ai-7.0.179.tgz",
+          "url": "https://registry.npmjs.org/ai/-/ai-7.1.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "593d9a777a8440f2e77bfe510c4feeb4d31229852e3699c6908e3a00effa2eff886c4277911c1b6ad2d7dc735f936e58ecdf0ba5da8e7129cc2dc770d7557221"
+              "content": "3fd2c404870fb3b5fc6502e810fdb055d38ffa5ded8c4567f3d07dd56d91dd749d4a928e5e14fff8e7defa60ce21c03f0f89bc68005b983b883aa881b417a938"
             }
           ],
           "type": "distribution"
@@ -7607,37 +7801,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|chalk@6.0.1",
-      "type": "library",
-      "name": "chalk",
-      "version": "6.0.1",
-      "description": "Terminal string styling done right",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/chalk@6.0.1",
-      "externalReferences": [
-        {
-          "url": "chalk/chalk",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/chalk/-/chalk-6.0.1.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "fc27ba28d9b7bc86d674c94d9dae9154867f2024319c9c4289c7ade4b04a2bd65f7c192acc3c34c61f4488a4a58dd46d8884354b5cf862072c714506ccd096ac"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|character-entities-html4@2.1.0",
       "type": "library",
       "author": "Titus Wormer",
@@ -7746,10 +7909,10 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|chart.js@4.6.2",
+      "bom-ref": "frontend@0.0.0|chart.js@4.6.3",
       "type": "library",
       "name": "chart.js",
-      "version": "4.6.2",
+      "version": "4.6.3",
       "description": "Simple HTML5 charts using the canvas element.",
       "licenses": [
         {
@@ -7758,7 +7921,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/chart.js@4.6.2",
+      "purl": "pkg:npm/chart.js@4.6.3",
       "externalReferences": [
         {
           "url": "https://www.chartjs.org",
@@ -7773,11 +7936,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/chart.js/-/chart.js-4.6.2.tgz",
+          "url": "https://registry.npmjs.org/chart.js/-/chart.js-4.6.3.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "c5a72107ea4f1e3a74b32262ee5954040d70de431897a345de8ede56bbe39d6093f88076ccc685da95f95180e2c1b6dfb22a05108467023ade34e32c1a3e5320"
+              "content": "29b17d5c9dd4484fdeaa1879c8d261e5f348bbfc83b5569b61a364d92b9e1bceb0a663785cf029f840223ac4cc41676f9e15040dfbea777449b8cdfb71610a5e"
             }
           ],
           "type": "distribution"
@@ -8757,6 +8920,38 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|entities@9.0.0",
+      "type": "library",
+      "author": "Felix Boehm",
+      "name": "entities",
+      "version": "9.0.0",
+      "description": "Encode & decode XML and HTML entities with ease & speed",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/entities@9.0.0",
+      "externalReferences": [
+        {
+          "url": "https://github.com/fb55/entities.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a0914d0c98379133f0003d5c367dbe5a652ae30168a34f67a5cdd875fd43ec40f8b264625abb0a9da2f1ca4ad35a0c8611cbac73cecfe5dc650257a897d92992"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|escape-string-regexp@5.0.0",
       "type": "library",
       "author": "Sindre Sorhus",
@@ -8973,11 +9168,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|flatted@3.4.4",
+      "bom-ref": "frontend@0.0.0|flatted@3.6.1",
       "type": "library",
       "author": "Andrea Giammarchi",
       "name": "flatted",
-      "version": "3.4.4",
+      "version": "3.6.1",
       "description": "A super light and fast circular JSON parser.",
       "licenses": [
         {
@@ -8986,7 +9181,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/flatted@3.4.4",
+      "purl": "pkg:npm/flatted@3.6.1",
       "externalReferences": [
         {
           "url": "https://github.com/WebReflection/flatted#readme",
@@ -9001,51 +9196,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/flatted/-/flatted-3.4.4.tgz",
+          "url": "https://registry.npmjs.org/flatted/-/flatted-3.6.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e7ec9b841640344271687dd7e5ebc015ab54c4b7c41d2afb9fa91827ed50774994aabe1ebbd8087fa1836d61dff112628c7ae38cef06fa56b5e1294bd92792d5"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|focus-trap@8.2.6",
-      "type": "library",
-      "author": "David Clark",
-      "name": "focus-trap",
-      "version": "8.2.6",
-      "description": "Trap focus within a DOM node.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/focus-trap@8.2.6",
-      "externalReferences": [
-        {
-          "url": "https://github.com/focus-trap/focus-trap#readme",
-          "type": "website"
-        },
-        {
-          "url": "git+https://github.com/focus-trap/focus-trap.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/focus-trap/focus-trap/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/focus-trap/-/focus-trap-8.2.6.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "e15eee4dfffb031df29df6decba2b7a3c34e7c8cfe828f5ab4a36d154f8a08fe4d5a1caf9f633f424e0763ef643a2f0d5ae8e98254467b4cba1b7aff2f933f3f"
+              "content": "cbe752000a3cadcc75fd1e99dd76d990d3766e8bbb9f1f8485e995a92a6494165d2c2c496ed086e169ee197ac36a7a4586df2e99b374fb804b95ff30b43a0b86"
             }
           ],
           "type": "distribution"
@@ -9241,11 +9396,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|hast-util-from-html@2.0.3",
+      "bom-ref": "frontend@0.0.0|hast-util-from-html@2.1.0",
       "type": "library",
       "author": "Titus Wormer",
       "name": "hast-util-from-html",
-      "version": "2.0.3",
+      "version": "2.1.0",
       "description": "hast utility to parse from HTML",
       "licenses": [
         {
@@ -9254,7 +9409,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/hast-util-from-html@2.0.3",
+      "purl": "pkg:npm/hast-util-from-html@2.1.0",
       "externalReferences": [
         {
           "url": "syntax-tree/hast-util-from-html",
@@ -9265,11 +9420,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/hast-util-from-html/-/hast-util-from-html-2.0.3.tgz",
+          "url": "https://registry.npmjs.org/hast-util-from-html/-/hast-util-from-html-2.1.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "0944911d7c8a8f31e8bfcc8ab108c6384957cbfdc42a9c97e7a10b9e41c7df8bc3570d4dd57490d59700bd3c803ed1aa2d3b8a3ffbb133e68b9123ea17f12d33"
+              "content": "f3bde9f40b87f778019c04db1fcad4dd8be34cac72ac879677f33db622ccce7dc6f363acd31850bab72d7e76d8512ac35e8ca36c91a9276aa64e979f330ed969"
             }
           ],
           "type": "distribution"
@@ -9601,11 +9756,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|hast-util-to-html@9.0.5",
+      "bom-ref": "frontend@0.0.0|hast-util-to-html@9.0.7",
       "type": "library",
       "author": "Titus Wormer",
       "name": "hast-util-to-html",
-      "version": "9.0.5",
+      "version": "9.0.7",
       "description": "hast utility to serialize to HTML",
       "licenses": [
         {
@@ -9614,7 +9769,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/hast-util-to-html@9.0.5",
+      "purl": "pkg:npm/hast-util-to-html@9.0.7",
       "externalReferences": [
         {
           "url": "syntax-tree/hast-util-to-html",
@@ -9625,11 +9780,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/hast-util-to-html/-/hast-util-to-html-9.0.5.tgz",
+          "url": "https://registry.npmjs.org/hast-util-to-html/-/hast-util-to-html-9.0.7.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3a0b8f76275bf9f6c74125384386622ca9f35a8f16c2c7f96d97dbbeeefffdaf684d8a2a0ff7d6a5ef7a36e1e4a12f61d1c7063937b40b83465ddb52d2239b3b"
+              "content": "1d8343037a9d9f350f8ad63f2dc426d675acf33d1c585347d4dcf4f63748fed5e27c0a85ee1dfe8eb2e5e12fdbf4c8b85528e7d03b27e7872db9357ace106d84"
             }
           ],
           "type": "distribution"
@@ -9702,42 +9857,6 @@
             {
               "alg": "SHA-512",
               "content": "325593e8f8ede021bd9450a38b3e011fb97dc26acc91f909602c45c0a42273cf914d98163ee5b1c007e324496c5e47b1ec32637d226c408b7ddf58a55209b074"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|hast-util-to-text@4.0.2",
-      "type": "library",
-      "author": "Titus Wormer",
-      "name": "hast-util-to-text",
-      "version": "4.0.2",
-      "description": "hast utility to get the plain-text value of a node according to the `innerText` algorithm",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/hast-util-to-text@4.0.2",
-      "externalReferences": [
-        {
-          "url": "syntax-tree/hast-util-to-text",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/syntax-tree/hast-util-to-text/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/hast-util-to-text/-/hast-util-to-text-4.0.2.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "28aeb2fc137c95b6aaeb9e23ec9801c9d7afef0b8d31c203e7896445abf53f409a1357b8ecfef601658f8862974c9536ef5a2863372f4c09ff66dd11127bdcec"
             }
           ],
           "type": "distribution"
@@ -10136,11 +10255,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|js-base64@3.9.7",
+      "bom-ref": "frontend@0.0.0|js-base64@3.9.10",
       "type": "library",
       "author": "Dan Kogai",
       "name": "js-base64",
-      "version": "3.9.7",
+      "version": "3.9.10",
       "description": "Yet another Base64 transcoder in pure-JS",
       "licenses": [
         {
@@ -10149,18 +10268,18 @@
           }
         }
       ],
-      "purl": "pkg:npm/js-base64@3.9.7",
+      "purl": "pkg:npm/js-base64@3.9.10",
       "externalReferences": [
         {
           "url": "git+https://github.com/dankogai/js-base64.git",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/js-base64/-/js-base64-3.9.7.tgz",
+          "url": "https://registry.npmjs.org/js-base64/-/js-base64-3.9.10.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "513d9760e09b5ce5d8a3299bcadadeb510c59dbe84eaf60fa82d5b95e840fda9671babd10b498d4d0ea28d76003ed8821bda351433495c9bd0b42c1b0a114345"
+              "content": "5c341bc31eff11f189c0b4deafe945200d0e0f7f2967f56d45c208e0a81e7e500fe08c10c81eeb695305e88d1fdda8bec36f03f5da3dee0811e80446d3adbb33"
             }
           ],
           "type": "distribution"
@@ -10306,11 +10425,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|lucide-react@1.84.0",
+      "bom-ref": "frontend@0.0.0|lucide-react@1.91.0",
       "type": "library",
       "author": "Eric Fennis",
       "name": "lucide-react",
-      "version": "1.84.0",
+      "version": "1.91.0",
       "description": "A Lucide icon library package for React applications.",
       "licenses": [
         {
@@ -10319,7 +10438,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/lucide-react@1.84.0",
+      "purl": "pkg:npm/lucide-react@1.91.0",
       "externalReferences": [
         {
           "url": "https://lucide.dev",
@@ -10334,11 +10453,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.84.0.tgz",
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.91.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "91320afd25713075bf77b8698e095eb9f44e377b3a8963afbfbc3d0bc01e1900d8338b43c96a79f3196d0c7ce587bfb1daec9d35ebebafb160880bf4fddca72c"
+              "content": "bfca2e22f765a0167f10c56fc8236f43dc22a64311968d17284a2d9bc71076abae64ec1f854761f161527422697a33eb1460ba3e3bf63db15a8d1547f2867b52"
             }
           ],
           "type": "distribution"
@@ -10410,11 +10529,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|magic-string@1.4.3",
+      "bom-ref": "frontend@0.0.0|magic-string@1.4.5",
       "type": "library",
       "author": "Rich Harris",
       "name": "magic-string",
-      "version": "1.4.3",
+      "version": "1.4.5",
       "description": "Modify strings, generate sourcemaps",
       "licenses": [
         {
@@ -10423,18 +10542,18 @@
           }
         }
       ],
-      "purl": "pkg:npm/magic-string@1.4.3",
+      "purl": "pkg:npm/magic-string@1.4.5",
       "externalReferences": [
         {
           "url": "git+https://github.com/Rich-Harris/magic-string.git",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/magic-string/-/magic-string-1.4.3.tgz",
+          "url": "https://registry.npmjs.org/magic-string/-/magic-string-1.4.5.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "cf5d8ec6668f184d05e3196919d8ee0147248a92e94254c0b809b21a13680fb383a58533bc37efb7151b8ccfe3c339f23f5efca23bbf2837728b6db4c0d27445"
+              "content": "a0b2c2dbe62f4147c06bebf1a2e7c4ff273589c6fceccf625c846a02847fd84844ffc71bdd217ff868b4736072d41fb9573d9edaf42d52f1e2bb5fbadd99e1fb"
             }
           ],
           "type": "distribution"
@@ -12181,6 +12300,42 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|parse5@8.1.1",
+      "type": "library",
+      "author": "Ivan Nikulin",
+      "name": "parse5",
+      "version": "8.1.1",
+      "description": "HTML parser and serializer.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/parse5@8.1.1",
+      "externalReferences": [
+        {
+          "url": "https://parse5.js.org",
+          "type": "website"
+        },
+        {
+          "url": "git://github.com/inikulin/parse5.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "11c47fe960dc53b6f6377bd04b12802c293d9571ad50c4315e2a34d3c38430113491abeeffb24b7c111e14fce2e379cca950d26c49f74022be04c09cf733bfff"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|path-key@4.0.0",
       "type": "library",
       "author": "Sindre Sorhus",
@@ -12457,42 +12612,6 @@
             {
               "alg": "SHA-512",
               "content": "200b73201eac52259a258ad7f6c9a9dd5e3aa4119b05e2c5446761db9920d77df855c0650fc1f384f78d216407f738469a8da2b487b6e441edf5d40fec6e619a"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|proto-parser@0.0.9",
-      "type": "library",
-      "author": "lancewuz",
-      "name": "proto-parser",
-      "version": "0.0.9",
-      "description": "A parser for proto files",
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ],
-      "purl": "pkg:npm/proto-parser@0.0.9",
-      "externalReferences": [
-        {
-          "url": "https://github.com/lancewuz/proto-parser",
-          "type": "website"
-        },
-        {
-          "url": "git@github.com:lancewuz/proto-parser.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/proto-parser/-/proto-parser-0.0.9.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d6b16c51d799d5b28e19f872d4fc3645636200f8fb96ec01205795489417640d86dec8786b6e2c1ed3609d87e2b1d8b862f01eed3b0336ad71444a2cf88c1fc3"
             }
           ],
           "type": "distribution"
@@ -13456,6 +13575,42 @@
       ]
     },
     {
+      "bom-ref": "frontend@0.0.0|source-map-js@1.3.0",
+      "type": "library",
+      "author": "Valentin 7rulnik Semirulnik",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "description": "Generates and consumes source maps",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/source-map-js@1.3.0",
+      "externalReferences": [
+        {
+          "url": "https://github.com/7rulnik/source-map-js",
+          "type": "website"
+        },
+        {
+          "url": "7rulnik/source-map-js",
+          "type": "vcs"
+        },
+        {
+          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
       "bom-ref": "frontend@0.0.0|space-separated-tokens@2.0.2",
       "type": "library",
       "author": "Titus Wormer",
@@ -13670,46 +13825,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|tabbable@6.5.2",
-      "type": "library",
-      "author": "David Clark",
-      "name": "tabbable",
-      "version": "6.5.2",
-      "description": "Returns an array of all tabbable DOM nodes within a containing node.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/tabbable@6.5.2",
-      "externalReferences": [
-        {
-          "url": "https://github.com/focus-trap/tabbable#readme",
-          "type": "website"
-        },
-        {
-          "url": "git+https://github.com/focus-trap/tabbable.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/focus-trap/tabbable/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/tabbable/-/tabbable-6.5.2.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5e07670759c653a294e1580c9d93da642c7b335841acbc8489961abb61b682af544f477b778154065357eefbcf966fc1d6f9353e3af3241c7d2dbbf87eca92f6"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|tagged-tag@1.0.0",
       "type": "library",
       "author": "Sindre Sorhus",
@@ -13775,6 +13890,46 @@
             {
               "alg": "SHA-512",
               "content": "bfbcb8055e055253bc7b18ffe0ce545ca7a8a300e2bae815520ded90c348c8e502387cb9c69f3ee5a5907970ad676e3dd6c515d583ec55e33d12f799ebfc6e65"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|tailwind-merge@3.7.3",
+      "type": "library",
+      "author": "Dany Castillo",
+      "name": "tailwind-merge",
+      "version": "3.7.3",
+      "description": "Merge Tailwind CSS classes without style conflicts",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tailwind-merge@3.7.3",
+      "externalReferences": [
+        {
+          "url": "https://github.com/dcastil/tailwind-merge",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/dcastil/tailwind-merge.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/dcastil/tailwind-merge/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.7.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9aca359c919e8698bee81f2f8f2db52aa4814621f4eceda04e885269fed38db353611b53f021ea289fba2329031217c4f1ed54a4a5fb0b1e568cbdd023b8dbad"
             }
           ],
           "type": "distribution"
@@ -14079,45 +14234,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|undici-types@7.24.6",
-      "type": "library",
-      "name": "undici-types",
-      "version": "7.24.6",
-      "description": "A stand-alone types package for Undici",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/undici-types@7.24.6",
-      "externalReferences": [
-        {
-          "url": "https://undici.nodejs.org",
-          "type": "website"
-        },
-        {
-          "url": "git+https://github.com/nodejs/undici.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/nodejs/undici/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "591356fac2608f9381378ff42691c5aadab38696e75741ae07e3a8cc0f6008bedaf7ddd2994fb5241642ccb37162c6cc7c87832fe953b29843e6337937e9f4ce"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|undici@8.12.3",
       "type": "library",
       "name": "undici",
@@ -14157,11 +14273,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|unhead@3.4.3",
+      "bom-ref": "frontend@0.0.0|unhead@3.5.5",
       "type": "library",
       "author": "Harlan Wilton",
       "name": "unhead",
-      "version": "3.4.3",
+      "version": "3.5.5",
       "description": "Full-stack <head> manager built for any framework.",
       "licenses": [
         {
@@ -14170,7 +14286,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/unhead@3.4.3",
+      "purl": "pkg:npm/unhead@3.5.5",
       "externalReferences": [
         {
           "url": "https://unhead.unjs.io",
@@ -14185,11 +14301,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/unhead/-/unhead-3.4.3.tgz",
+          "url": "https://registry.npmjs.org/unhead/-/unhead-3.5.5.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "d05648fea082c887b2d7808a946305a6242e99649ab65b61272ed7beba3b1f79e68bf576a3091c0971b4de4d065c3736fd35752ba6efadb0308734d17b936177"
+              "content": "1cbad639a707dea05414dfcb4d35f850464fbba77475eb09521c3bdd444d7f2e050e3f74ee54e90db7a8832ea3f85fed78f698e238d4c5aa48518456ca12da4b"
             }
           ],
           "type": "distribution"
@@ -14230,42 +14346,6 @@
             {
               "alg": "SHA-512",
               "content": "c4abc684f5b0de4f3842387c6c8dd97898ea9f269d2be18416d6b349f66ffeb29e4e44e3389868ea616a87648cf7a888719a24c623a983bf066b34d283cf8a1c"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|unist-util-find-after@5.0.0",
-      "type": "library",
-      "author": "Titus Wormer",
-      "name": "unist-util-find-after",
-      "version": "5.0.0",
-      "description": "unist utility to find a node after another node",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/unist-util-find-after@5.0.0",
-      "externalReferences": [
-        {
-          "url": "syntax-tree/unist-util-find-after",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/syntax-tree/unist-util-find-after/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/unist-util-find-after/-/unist-util-find-after-5.0.0.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "6a641ad04a769ba844da0ef602e81422d8dbb8cf17f1c1909c5a07934a467eb15e4fd199873379496f2746c88628aec089fe02ac008f10d900e8ffcbc3a7c719"
             }
           ],
           "type": "distribution"
@@ -14631,10 +14711,10 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|vue-component-type-helpers@3.3.14",
+      "bom-ref": "frontend@0.0.0|vue-component-type-helpers@3.4.1",
       "type": "library",
       "name": "vue-component-type-helpers",
-      "version": "3.3.14",
+      "version": "3.4.1",
       "licenses": [
         {
           "license": {
@@ -14642,18 +14722,18 @@
           }
         }
       ],
-      "purl": "pkg:npm/vue-component-type-helpers@3.3.14",
+      "purl": "pkg:npm/vue-component-type-helpers@3.4.1",
       "externalReferences": [
         {
           "url": "https://github.com/vuejs/language-tools.git",
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/vue-component-type-helpers/-/vue-component-type-helpers-3.3.14.tgz",
+          "url": "https://registry.npmjs.org/vue-component-type-helpers/-/vue-component-type-helpers-3.4.1.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3eadfe3a76c288f08793447b29266bc7e8ff5d76949f69124357a9c6aeb4c3c08f6c1c8b8c2d44260579d67e1663ce75b135d4573b0d32e8adcb0764755c8a8c"
+              "content": "9109e13ffa81f45ead5a4defcc65d75d81416cb4839fc28633e5754e4c7308f24275c5f202bc4a529709c05a140d4cc9e9f9c1a1795cc57f9160f78dba941e06"
             }
           ],
           "type": "distribution"
@@ -14760,6 +14840,46 @@
             {
               "alg": "SHA-512",
               "content": "d245b90a07e330f06a987d79f34e3d49a1359aeb9fa7e2bf672af0bd2130af0624cba401ef32f6cbc9177ebba778a6fd3b5d9e874c4024be82552a736fda342a"
+            }
+          ],
+          "type": "distribution"
+        }
+      ]
+    },
+    {
+      "bom-ref": "frontend@0.0.0|vue@3.5.47",
+      "type": "library",
+      "author": "Evan You",
+      "name": "vue",
+      "version": "3.5.47",
+      "description": "The progressive JavaScript framework for building modern web UI.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/vue@3.5.47",
+      "externalReferences": [
+        {
+          "url": "https://vuejs.org/",
+          "type": "website"
+        },
+        {
+          "url": "git+https://github.com/vuejs/core.git",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/vuejs/core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://registry.npmjs.org/vue/-/vue-3.5.47.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "79bd965f6f18f3de6ef704955435ebe69be2a476f753cc12bd8aa84f9514a86e627663634f5ebd0439e18a039f9043fecc8ea70d59e11ea660ac446927dd0cd3"
             }
           ],
           "type": "distribution"
