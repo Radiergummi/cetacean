@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `EXE001` gives the reason `self_unknown`, not `cetacean`, for a task Cetacean can't tell apart from itself because it can't identify its own container
 
 ### Security
-- Built with Go 1.27.4, fixing an HTTP server crash (CVE-2026-97054), and updated dependencies to clear every outstanding advisory
+- Built with Go 1.27.5, fixing an HTTP server crash and several requests that could exhaust memory or CPU (CVE-2026-97054, CVE-2026-97048, CVE-2026-97050), and updated dependencies to clear every fixable advisory
 
 ## [0.19.0] - 2026-11-05
 
