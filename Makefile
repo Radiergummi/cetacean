@@ -52,9 +52,9 @@ VALE_PACKAGES := \
 	touch $@
 
 ## Fail on a reachable vulnerability that VULN_IGNORE does not list
-# Both are in github.com/docker/docker and have no fixed version. Drop an ID
+# All are in github.com/docker/docker and have no fixed version. Drop an ID
 # once govulncheck names a release that fixes it.
-VULN_IGNORE := GO-2026-4887 GO-2026-4883
+VULN_IGNORE := GO-2026-4887 GO-2026-4883 GO-2026-7067
 
 vuln:
 	@out=$$(go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 -format json ./...) && \

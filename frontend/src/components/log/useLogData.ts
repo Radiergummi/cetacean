@@ -137,6 +137,7 @@ export function useLogData({ logId, isTask, timeRange, streamFilter }: UseLogDat
   }, [logId, isTask, limit, timeRange, streamParam]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- a fetch resets its loading and error state as it starts
     fetchLogs();
     return () => {
       fetchAbortRef.current?.abort();
