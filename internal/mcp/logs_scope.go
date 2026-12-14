@@ -87,6 +87,14 @@ func (s *Server) readScopedLogs(
 		perService.since = ""
 	}
 
+	// A fresh read positions a service the merge cut entirely at its newest
+	// line fetched: the cut is disclosed, and from no position at all its
+	// whole tail would count as new on the resume.
+	fresh := opts.since == ""
+	if fresh {
+		resumed = map[string]string{}
+	}
+
 	var (
 		mu        sync.Mutex
 		merged    []logs.LogLine
@@ -128,6 +136,10 @@ func (s *Server) readScopedLogs(
 			// that cut the window short for everything.
 			if resp.Truncated {
 				shortened = append(shortened, svc.Spec.Name)
+			}
+
+			if fresh && len(resp.Lines) > 0 {
+				resumed[svc.ID] = resp.Cursor
 			}
 
 			for _, line := range resp.Lines {

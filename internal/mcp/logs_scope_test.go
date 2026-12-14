@@ -524,3 +524,38 @@ func TestScopedCursorKeepsAPositionForAQuietService(t *testing.T) {
 		t.Errorf("positions = %v, want svca kept at %s", positions, since)
 	}
 }
+
+// A fresh read whose merge cut one service entirely must still bound it, or a
+// resume from the cursor returns that service's old lines as new.
+func TestScopedCursorPositionsAServiceTheMergeCut(t *testing.T) {
+	c := cache.New(nil)
+	c.SetService(stackService("svca", "demo_a", "demo"))
+	c.SetService(stackService("svcb", "demo_b", "demo"))
+
+	streamer := &perServiceStreamer{frames: map[string][]byte{
+		"svca": buildLogFrame(1, "2026-09-04T09:00:00.000000000Z yesterday's error\n"),
+		"svcb": buildLogFrame(1, "2026-09-05T14:00:05.000000000Z hello\n"),
+	}}
+	srv := newLogTestServer(t, c, streamer)
+
+	first, err := srv.readScopedLogs(context.Background(), "stack", "demo", logOptions{tail: 1})
+	if err != nil {
+		t.Fatalf("readScopedLogs: %v", err)
+	}
+
+	second, err := srv.readScopedLogs(
+		context.Background(), "stack", "demo", logOptions{tail: 10, since: first.Cursor},
+	)
+	if err != nil {
+		t.Fatalf("readScopedLogs (resume): %v", err)
+	}
+
+	for _, line := range second.Lines {
+		if line.Message == "yesterday's error" {
+			t.Errorf(
+				"the resume returned %q, a line older than the read that issued the cursor",
+				line.Message,
+			)
+		}
+	}
+}
