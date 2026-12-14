@@ -16,7 +16,7 @@ import {
   Background,
   Panel,
   useReactFlow,
-  useStore,
+  useViewportStore,
   type CoordinateExtent,
   type Edge,
   type Node,
@@ -92,8 +92,8 @@ function Canvas({
   const [hovered, setHovered] = useState<string | null>(null);
   const own = useState<string | null>(null);
   const { fitView, getNode, getViewport, setCenter, setViewport } = useReactFlow();
-  const width = useStore((state) => state.width);
-  const height = useStore((state) => state.height);
+  const width = useViewportStore((state) => state.width);
+  const height = useViewportStore((state) => state.height);
   const restored = useRef(false);
   const shown = useRef<string | null>(null);
 
