@@ -683,17 +683,19 @@ answers, and the frames.
 `GET /exec` lists the sessions you may see, keeping ended ones for five minutes, and `GET /tasks/{id}/exec` lists one
 task's. You see your own sessions and every one on a service you hold `exec` on; any other answers `404` (`EXE006`).
 
-Opening a session needs [operations level][operations-level] 3 and an [`exec` grant][exec-grant] on the task's
-service. `GET /tasks/{id}/exec` lists `POST` in `Allow` when a new session would pass every check but the session
-limits. Opening is refused with `403` (`OPS001` or `ACL003`); a task that can't take a shell, or whose node no
-transport reaches, `409` (`EXE001`, `EXE002`); and one past `exec.max_sessions` or `exec.max_sessions_per_identity`,
-`429` (`EXE003`) with `Retry-After`. `DELETE /exec/{sid}` ends a session you can see, at operations level 3, and the
-session names you as who ended it.
+Opening a session needs [operations level][operations-level] 3 and an [`exec` grant][exec-grant] on the task's service.
+`GET /tasks/{id}/exec` lists `POST` in `Allow` when a new session would pass every check but the session limits. Opening
+is refused with `403` (`OPS001` or `ACL003`); a task that can't take a shell, or whose node no transport reaches, `409`
+(`EXE001`, `EXE002`); and one past `exec.max_sessions` or `exec.max_sessions_per_identity`, `429` (`EXE003`) with
+`Retry-After`. While Cetacean shuts down, opening is refused with `503`. `DELETE /exec/{sid}` ends a session you can see, at
+operations level 3, and the session names you as who ended it.
 
-With [`audit.enabled`][audit.enabled], a session is recorded when its shell starts (`exec.start`) and, if it started,
-when it ends (`exec.end`, naming who ended it). A refused open of a task you can read, and a refused attach to a
-session that exists, are recorded as `exec.denied`. Creating a session, one that ends without its shell starting, and
-a refused `DELETE` leave no record.
+With [`audit.enabled`][audit.enabled], a session is recorded when it's created (`exec.open`), when its shell starts
+(`exec.start`), and when it ends (`exec.end`, naming who ended it and why, even if its shell never started). A refused
+open of a task you can read, and a refused attach to or `DELETE` of a session that exists, are recorded as
+`exec.denied`. An attach refused because no transport reaches the node (`EXE002`) also ends the session, so it writes
+`exec.end` as well. A shell never starts unless `exec.start` is written, but a session whose `exec.open` couldn't be
+written still opens, so the log can show a start with no open. A `DELETE` the cross-origin check refuses isn't recorded.
 
 ## Response format
 

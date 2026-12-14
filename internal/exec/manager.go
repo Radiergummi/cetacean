@@ -23,6 +23,7 @@ const (
 var (
 	ErrCapacity         = errors.New("exec session capacity reached")
 	ErrIdentityCapacity = errors.New("exec session capacity for this identity reached")
+	ErrShuttingDown     = errors.New("exec sessions are closing for shutdown")
 	ErrNotFound         = errors.New("exec session not found")
 	ErrNotOwner         = errors.New("exec session belongs to someone else")
 	ErrAlreadyAttached  = errors.New("exec session is already attached or has ended")
@@ -114,6 +115,10 @@ type entry struct {
 	lastInput time.Time
 	attached  bool
 	cancel    context.CancelFunc
+
+	// starting holds the end record back from Finish: Connected writes it, so
+	// that it can never land before the start record.
+	starting bool
 }
 
 type Manager struct {
@@ -122,6 +127,11 @@ type Manager struct {
 	mu             sync.Mutex
 	sessions       map[string]*entry
 	lastGeneration uint64
+	closing        bool
+
+	// opening holds the sessions whose open record is being written: counted
+	// against the limits, but not visible until the record is.
+	opening map[string]*entry
 
 	// endWrites counts end records being written after their session ended,
 	// which Shutdown waits for as it does for the sessions themselves.
@@ -136,7 +146,11 @@ func NewManager(cfg ManagerConfig) *Manager {
 		cfg.Audit = audit.Nop{}
 	}
 
-	m := &Manager{cfg: cfg, sessions: make(map[string]*entry)}
+	m := &Manager{
+		cfg:      cfg,
+		sessions: make(map[string]*entry),
+		opening:  make(map[string]*entry),
+	}
 	if cfg.PolicyGeneration != nil {
 		m.lastGeneration = cfg.PolicyGeneration()
 	}
@@ -151,41 +165,88 @@ func newID() string {
 	return strings.ToLower(base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(b))
 }
 
+// Create records the session. Unlike a start, an open that cannot be recorded
+// still happens: nothing runs until Connected, which fails closed.
 func (m *Manager) Create(
 	id *auth.Identity,
 	client string,
 	target Target,
 	transport string,
 ) (Session, error) {
+	e, err := m.admit(id, client, target, transport)
+	if err != nil {
+		return Session{}, err
+	}
+
+	_ = m.write(m.record("exec.open", e))
+
+	// Shutdown may have swept past while the record was written, so a session
+	// that appears after it ends here. It stays opening until it has, so that
+	// Shutdown also waits for its end record; otherwise it leaves opening at
+	// once, or admit would count it twice.
+	m.mu.Lock()
+	m.sessions[e.ID] = e
+	closing := m.closing
+	if !closing {
+		delete(m.opening, e.ID)
+	}
+	snapshot := e.Session
+	m.mu.Unlock()
+
+	if !closing {
+		return snapshot, nil
+	}
+
+	m.End(e.ID, "shutdown", nil)
+
+	m.mu.Lock()
+	delete(m.opening, e.ID)
+	m.mu.Unlock()
+
+	return Session{}, ErrShuttingDown
+}
+
+// admit reserves a session within the limits, in m.opening until Create adds it.
+func (m *Manager) admit(
+	id *auth.Identity,
+	client string,
+	target Target,
+	transport string,
+) (*entry, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
-	owner := OwnerOf(id)
+	if m.closing {
+		return nil, ErrShuttingDown
+	}
+
 	live, mine := 0, 0
-	for _, e := range m.sessions {
-		if e.State == StateEnded {
-			continue
-		}
-		live++
-		if e.Owner.Is(id) {
-			mine++
+	for _, group := range []map[string]*entry{m.sessions, m.opening} {
+		for _, e := range group {
+			if e.State == StateEnded {
+				continue
+			}
+			live++
+			if e.Owner.Is(id) {
+				mine++
+			}
 		}
 	}
 	if mine >= m.cfg.Limits.MaxPerIdentity {
-		return Session{}, ErrIdentityCapacity
+		return nil, ErrIdentityCapacity
 	}
 	if live >= m.cfg.Limits.MaxSessions {
-		return Session{}, ErrCapacity
+		return nil, ErrCapacity
 	}
 
 	e := &entry{
-		ID: newID(), Owner: owner, Target: target, Transport: transport,
+		ID: newID(), Owner: OwnerOf(id), Target: target, Transport: transport,
 		Client: client, State: StatePending, CreatedAt: m.cfg.Now(),
 		identity: id,
 	}
-	m.sessions[e.ID] = e
+	m.opening[e.ID] = e
 
-	return e.Session, nil
+	return e, nil
 }
 
 func (m *Manager) Get(sid string) (Session, bool) {
@@ -251,21 +312,23 @@ func (m *Manager) Connected(sid string) error {
 		return ErrNotPending
 	}
 	now := m.cfg.Now()
+	e.starting = true
 	rec := m.record("exec.start", e)
 	m.mu.Unlock()
 
 	if err := m.write(rec); err != nil {
+		var landed <-chan error
 		if abandoned, ok := errors.AsType[*audit.AbandonedError](err); ok {
-			m.abortLate(sid, abandoned.Landed)
-		} else {
-			m.Abort(sid, "audit_unavailable")
+			landed = abandoned.Landed
 		}
+		m.abortLate(sid, landed)
 
 		return audit.ErrUnavailable
 	}
 
 	// A start record that was written must be paired with an end record.
 	m.mu.Lock()
+	e.starting = false
 	switch {
 	case e.State == StatePending && e.Reason == "":
 		e.State, e.ConnectedAt, e.lastInput = StateConnected, &now, now
@@ -278,8 +341,13 @@ func (m *Manager) Connected(sid string) error {
 		m.Finish(sid, Exit{Code: -1, Outcome: OutcomeDetached})
 	default:
 		end := m.record("exec.end", e)
+		m.endWrites++
 		m.mu.Unlock()
 		_ = m.write(end)
+
+		m.mu.Lock()
+		m.endWrites--
+		m.mu.Unlock()
 	}
 
 	return ErrNotPending
@@ -338,8 +406,7 @@ func (m *Manager) Abort(sid, reason string) {
 	m.Finish(sid, Exit{Code: -1, Outcome: OutcomeDetached})
 }
 
-// Finish marks the session ended, once, and writes the end record if a start
-// record was written.
+// Finish marks the session ended, once, and writes the end record.
 func (m *Manager) Finish(sid string, exit Exit) Session {
 	m.mu.Lock()
 	e, ok := m.sessions[sid]
@@ -353,7 +420,7 @@ func (m *Manager) Finish(sid string, exit Exit) Session {
 		return snapshot
 	}
 
-	wasConnected := e.State == StateConnected
+	writeEnd := !e.starting
 	now := m.cfg.Now()
 	e.State, e.EndedAt, e.Exit = StateEnded, &now, &exit
 	// A shell that exited on its own did, whatever asked it to stop meanwhile.
@@ -368,12 +435,12 @@ func (m *Manager) Finish(sid string, exit Exit) Session {
 	}
 	rec := m.record("exec.end", e)
 	snapshot := e.Session
-	if wasConnected {
+	if writeEnd {
 		m.endWrites++
 	}
 	m.mu.Unlock()
 
-	if wasConnected {
+	if writeEnd {
 		_ = m.write(rec)
 
 		m.mu.Lock()
@@ -384,9 +451,9 @@ func (m *Manager) Finish(sid string, exit Exit) Session {
 	return snapshot
 }
 
-// abortLate aborts a session whose start record was given up but may still
-// land, and writes its end record once it has. The write is counted before the
-// abort, so Shutdown never sees the session ended with nothing left to write.
+// abortLate aborts a session whose start record failed or, given up on, may
+// still land, which landed then reports; the end record waits for it. The write
+// is counted before the abort, so Shutdown always sees it.
 func (m *Manager) abortLate(sid string, landed <-chan error) {
 	m.mu.Lock()
 	m.endWrites++
@@ -399,9 +466,10 @@ func (m *Manager) abortLate(sid string, landed <-chan error) {
 	m.mu.Unlock()
 
 	go func() {
-		if <-landed == nil {
-			_ = m.write(end)
+		if landed != nil {
+			<-landed
 		}
+		_ = m.write(end)
 
 		m.mu.Lock()
 		m.endWrites--
@@ -417,9 +485,9 @@ func (m *Manager) Denied(id *auth.Identity, client string, target Target, reason
 	_ = m.write(rec)
 }
 
-// DeniedAttach records a refused attach to the session sid, if it exists, as
-// the caller's refusal.
-func (m *Manager) DeniedAttach(sid string, id *auth.Identity, client, reason string) {
+// DeniedSession records a refused attach to or end of the session sid, if it
+// exists, as the caller's refusal.
+func (m *Manager) DeniedSession(sid string, id *auth.Identity, client, reason string) {
 	m.mu.Lock()
 	e, ok := m.sessions[sid]
 	if !ok {
@@ -541,11 +609,25 @@ func (m *Manager) Sweep() {
 }
 
 // Shutdown ends every session with reason "shutdown" and waits, until ctx
-// expires, for the pumps of those already attached to finish them and for
-// their end records to be written.
+// expires, for the pumps of those already attached to finish them, for creates
+// in progress, and for their end records to be written.
 func (m *Manager) Shutdown(ctx context.Context) {
-	for _, s := range m.List() {
-		m.End(s.ID, "shutdown", nil)
+	m.mu.Lock()
+	m.closing = true
+	m.mu.Unlock()
+
+	// Ending an unattached session writes its end record, which may block.
+	ended := make(chan struct{})
+	go func() {
+		defer close(ended)
+		for _, s := range m.List() {
+			m.End(s.ID, "shutdown", nil)
+		}
+	}()
+	select {
+	case <-ctx.Done():
+		return
+	case <-ended:
 	}
 
 	ticker := time.NewTicker(10 * time.Millisecond)
@@ -560,18 +642,19 @@ func (m *Manager) Shutdown(ctx context.Context) {
 	}
 }
 
-// settling reports whether an attached session is still live or an end record
-// is still being written.
+// settling reports whether an attached session is still live or its start
+// record is being written, a create is in progress, or an end record is still
+// being written.
 func (m *Manager) settling() bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
-	if m.endWrites > 0 {
+	if m.endWrites > 0 || len(m.opening) > 0 {
 		return true
 	}
 
 	for _, e := range m.sessions {
-		if e.attached && e.State != StateEnded {
+		if e.starting || e.attached && e.State != StateEnded {
 			return true
 		}
 	}
