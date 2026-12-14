@@ -1010,18 +1010,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.8.0?type=module",
+      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.9.0?type=module",
       "type": "library",
       "name": "github.com/mark3labs/mcp-go",
-      "version": "v1.8.0",
+      "version": "v1.9.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b2934888c84b72289c6df287a9d70db34465fb8bdbe54c6152d91d5e65f2bc22"
+          "content": "72ff2d8f155198bd68f1ee9c67808ef3d1632079656e25819fcf567950e9014d"
         }
       ],
-      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.8.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.9.0?type=module&goos=linux&goarch=amd64",
       "externalReferences": [
         {
           "url": "https://github.com/mark3labs/mcp-go",
@@ -6153,42 +6153,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|@types/hammerjs@2.0.46",
-      "type": "library",
-      "group": "@types",
-      "name": "hammerjs",
-      "version": "2.0.46",
-      "description": "TypeScript definitions for hammerjs",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/hammerjs@2.0.46",
-      "externalReferences": [
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hammerjs",
-          "type": "website"
-        },
-        {
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/@types/hammerjs/-/hammerjs-2.0.46.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "ca746f72aeb0bea7b127d6eb0cc4b806704bce6af47b5e1de992531128530562b2990887c250321aed193c4148d85875539dc5eed37db9f0a558ce4abea90a3b"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|@types/hast@3.0.5",
       "type": "library",
       "group": "@types",
@@ -7948,10 +7912,10 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|chartjs-plugin-zoom@2.2.0",
+      "bom-ref": "frontend@0.0.0|chartjs-plugin-zoom@3.0.2",
       "type": "library",
       "name": "chartjs-plugin-zoom",
-      "version": "2.2.0",
+      "version": "3.0.2",
       "description": "Plugin that enables zoom and pan functionality in Chart.js charts.",
       "licenses": [
         {
@@ -7960,7 +7924,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/chartjs-plugin-zoom@2.2.0",
+      "purl": "pkg:npm/chartjs-plugin-zoom@3.0.2",
       "externalReferences": [
         {
           "url": "https://www.chartjs.org/chartjs-plugin-zoom/",
@@ -7971,11 +7935,11 @@
           "type": "vcs"
         },
         {
-          "url": "https://registry.npmjs.org/chartjs-plugin-zoom/-/chartjs-plugin-zoom-2.2.0.tgz",
+          "url": "https://registry.npmjs.org/chartjs-plugin-zoom/-/chartjs-plugin-zoom-3.0.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8a7ea471d89394fea7a4854b31de335d9d3c3c35170b9da0678140cb9a328e4d735f780a6ab5cc0287fb07d7858a2b1ff56382ddb876b1a1e0f89e56b4b5d978"
+              "content": "f3f5c2251f33a90626f8caaccde6dfd1ffbf88ed98f6e7ae1b55b2b0055ac7bcc9ae4cb3f5cc91c679b6534530405ee6c2a1b0ffe4fb0dd1c2418753b97a32e1"
             }
           ],
           "type": "distribution"
@@ -9277,46 +9241,6 @@
             {
               "alg": "SHA-512",
               "content": "2d667756bf011bb0c71374f33d816a9218cd470e2f620152b2fda77ccb8792502539f8b2e78fc4c220d0b907c554bc4434256fdb4c296e37d36b2a28407ac485"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|hammerjs@2.0.8",
-      "type": "library",
-      "author": "Jorik Tangelder",
-      "name": "hammerjs",
-      "version": "2.0.8",
-      "description": "A javascript library for multi-touch gestures",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/hammerjs@2.0.8",
-      "externalReferences": [
-        {
-          "url": "http://hammerjs.github.io/",
-          "type": "website"
-        },
-        {
-          "url": "git://github.com/hammerjs/hammer.js.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://github.com/hammerjs/hammer.js/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://registry.npmjs.org/hammerjs/-/hammerjs-2.0.8.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b524170574bf31640e9ff44a7246b027ad6fbec0e90a89bcec9831898746c0774e6b486dd2fcd458395f8a8a1f142454d0bfba3460ede97cdb82826f66431e45"
             }
           ],
           "type": "distribution"
@@ -12659,12 +12583,12 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|react-chartjs-2@5.3.1",
+      "bom-ref": "frontend@0.0.0|react-chartjs-2@6.0.0",
       "type": "library",
       "author": "Jeremy Ayerst",
       "name": "react-chartjs-2",
-      "version": "5.3.1",
-      "description": "React components for Chart.js",
+      "version": "6.0.0",
+      "description": "React components for Chart.js.",
       "licenses": [
         {
           "license": {
@@ -12672,10 +12596,10 @@
           }
         }
       ],
-      "purl": "pkg:npm/react-chartjs-2@5.3.1",
+      "purl": "pkg:npm/react-chartjs-2@6.0.0",
       "externalReferences": [
         {
-          "url": "https://github.com/reactchartjs/react-chartjs-2",
+          "url": "https://react-chartjs-2.js.org",
           "type": "website"
         },
         {
@@ -12687,11 +12611,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/react-chartjs-2/-/react-chartjs-2-5.3.1.tgz",
+          "url": "https://registry.npmjs.org/react-chartjs-2/-/react-chartjs-2-6.0.0.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "87920f5ca83d117a63a01cd47f2589be594c8c6da6438122b87405866b3f023526d174991e1c91cb6c5598b5c72abb5c76b3cee269c6a91b58a03d2fa7de40d0"
+              "content": "fa441de5e90bf033f51d5a2866b256edee19a4dc7b3b78f1111bfcfaa83d5d21310a5b74b02ff7f0c3f461d4776085e355e2d0b403a59e50579626334fe30651"
             }
           ],
           "type": "distribution"
