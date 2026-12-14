@@ -2,14 +2,16 @@ import type { HistoryPage } from "../api/client";
 import type { HistoryEntry } from "../api/types";
 import { MockEventSource, createTestQueryClient, createWrapper } from "../test/mocks";
 import History from "./History";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../api/client", async (importOriginal) => {
-  const { api } = await importOriginal<typeof import("../api/client")>();
+  const { api, setTagParams } = await importOriginal<typeof import("../api/client")>();
 
   return {
+    setTagParams,
     api: {
       historyPath: api.historyPath,
       historyPage: vi.fn<() => Promise<HistoryPage>>(),
@@ -51,6 +53,32 @@ function renderPage() {
 }
 
 describe("History", () => {
+  it("links to the annotations list", async () => {
+    mockHistoryPage.mockResolvedValue({ items: [] });
+    renderPage();
+
+    expect(await screen.findByRole("link", { name: "Annotations" })).toHaveAttribute(
+      "href",
+      "/annotations",
+    );
+  });
+
+  it("carries its tag filter to the annotations list", async () => {
+    mockHistoryPage.mockResolvedValue({ items: [] });
+    render(
+      <QueryClientProvider client={testQueryClient}>
+        <MemoryRouter initialEntries={["/history?kind=change&tag=deploy&tag=web&matchAny=true"]}>
+          <History />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByRole("link", { name: "Annotations" })).toHaveAttribute(
+      "href",
+      "/annotations?tag=deploy&tag=web&matchAny=true",
+    );
+  });
+
   it("asks for the most entries one page holds", async () => {
     mockHistoryPage.mockResolvedValue({
       items: [entry(1, "service", "web"), entry(2, "node", "node-1")],

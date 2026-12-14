@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- The History page links to the annotations list, carrying its tag filter
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed
