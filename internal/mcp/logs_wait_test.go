@@ -214,6 +214,33 @@ func TestGetLogsWaitBatchesABurst(t *testing.T) {
 	}
 }
 
+// The cursor moves past whatever a burst over `tail` loses, so the loss has to
+// be in the answer: nothing later will return those lines.
+func TestGetLogsWaitDisclosesABurstCutToTail(t *testing.T) {
+	streamer := newLiveLogStreamer()
+	srv := newLogTestServer(t, cache.New(nil), streamer)
+
+	go func() {
+		for i := range 3 {
+			streamer.write(t, fmt.Sprintf("%s burst %d\n", stampAt(time.Now().Add(time.Second)), i))
+		}
+	}()
+
+	resp, err := callGetLogs(t, context.Background(), srv, map[string]any{
+		"service": "svc1",
+		"tail":    float64(1),
+		"wait":    float64(30),
+	})
+	if err != nil {
+		t.Fatalf("get_logs: %v", err)
+	}
+
+	if len(resp.Lines) != 1 || !resp.Truncated || !strings.Contains(resp.Note, "3 matching lines") {
+		t.Errorf("lines = %d, truncated = %v, note %q; want 1 line and the cut disclosed",
+			len(resp.Lines), resp.Truncated, resp.Note)
+	}
+}
+
 func TestGetLogsWaitTimesOut(t *testing.T) {
 	streamer := newLiveLogStreamer()
 	srv := newLogTestServer(t, cache.New(nil), streamer)

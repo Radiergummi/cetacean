@@ -120,19 +120,34 @@ func (s *Server) waitLogs(
 	}
 
 	resp := finishLogRead(matched, boundLogTail(opts.tail), opts.since)
-	markWaitOutcome(&resp, first, ended)
+	markWaitOutcome(&resp, first, ended, len(matched))
 
 	return resp, nil
 }
 
 // markWaitOutcome keeps the first read's caveats, which bound what the wait
-// followed too, and says why a wait that matched nothing returned.
-func markWaitOutcome(resp *LogResourceResponse, first LogResourceResponse, ended bool) {
+// followed too, discloses a cut of what it collected, which the cursor moves
+// past for good, and says why a wait that matched nothing returned.
+func markWaitOutcome(
+	resp *LogResourceResponse,
+	first LogResourceResponse,
+	ended bool,
+	collected int,
+) {
 	resp.Truncated = resp.Truncated || first.Truncated
 	notes := []string{}
 
 	if first.Note != "" {
 		notes = append(notes, first.Note)
+	}
+
+	if collected > len(resp.Lines) {
+		resp.Truncated = true
+		notes = append(notes, fmt.Sprintf(
+			"%d matching lines arrived and were cut to the newest %d; the "+
+				"cursor moves past the rest — raise `tail` to keep them",
+			collected, len(resp.Lines),
+		))
 	}
 
 	switch {
@@ -339,7 +354,7 @@ func (s *Server) waitScopedLogs(
 		resp.Cursor = nextScopedCursor(services, resumed, "", resp.Lines)
 	}
 
-	markWaitOutcome(&resp, first, ended)
+	markWaitOutcome(&resp, first, ended, len(matched))
 
 	return resp, nil
 }
