@@ -776,6 +776,30 @@ func TestReadLogsReportsAPerStreamCeilingAcrossReplicas(t *testing.T) {
 	}
 }
 
+// A full stream whose oldest line is already before `since` covered the window,
+// however much history the service has. A wait always reads with `since`, so
+// getting this wrong caveats every wait on a busy service.
+func TestReadLogsDoesNotClaimTruncationWhenAFullStreamReachedSince(t *testing.T) {
+	streamer := &fakeLogStreamer{frames: taskLogFrames("t-1", 100)}
+	srv := newLogTestServer(t, cache.New(nil), streamer)
+
+	resp, err := srv.readLogsImpl(
+		context.Background(), docker.ServiceLog, "svc",
+		logOptions{tail: 10, since: "2026-09-06T14:01:00Z"},
+	)
+	if err != nil {
+		t.Fatalf("readLogsImpl: %v", err)
+	}
+
+	if resp.Truncated || resp.Note != "" {
+		t.Errorf(
+			"truncated = %v, note %q; the fetch reached back past since",
+			resp.Truncated,
+			resp.Note,
+		)
+	}
+}
+
 // `tail` is widened for `contains` and `level` exactly as for `since`, so a
 // grep fills the ceiling too — and `since` is optional, which makes this the
 // common shape. truncated: false on a search that matched nothing and never

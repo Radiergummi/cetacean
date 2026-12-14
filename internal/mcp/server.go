@@ -234,6 +234,10 @@ type Server struct {
 	// only New wires it, and only New serves real traffic.
 	watches chan struct{}
 
+	// logWaits bounds concurrent get_logs waits — see maxConcurrentLogWaits.
+	// Nil disables the bound, as for watches.
+	logWaits chan struct{}
+
 	// listens bounds open subscriptions/listen streams — see maxListenStreams.
 	// Nil disables the bound, as for watches.
 	listens chan struct{}
@@ -369,6 +373,7 @@ func New(shared *core.Core, opts Options) (*Server, error) {
 		notifications:  NewNotificationManager(),
 		versions:       shared.Versions,
 		watches:        make(chan struct{}, maxConcurrentWatches),
+		logWaits:       make(chan struct{}, maxConcurrentLogWaits),
 		listens:        make(chan struct{}, maxListenStreams),
 		streams:        shared.Streams,
 		logReads:       shared.LogReads,
