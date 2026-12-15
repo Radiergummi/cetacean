@@ -21,6 +21,9 @@ const oauthProtectedResourcePath = "/.well-known/oauth-protected-resource"
 // for the audience split, and this handler names it twice.
 const mcpPath = "/mcp"
 
+// documentationSite is the only target the catalog names off this deployment.
+const documentationSite = "https://cetacean.mazetti.me"
+
 // catalogMounts is what the router mounted, which is what the catalog may
 // claim. MCP is off by default, and the authorization server is wired only
 // when oauth.enabled — so MCP can be reachable while the metadata document
@@ -74,16 +77,21 @@ func HandleAPICatalog(mounts catalogMounts) http.HandlerFunc {
 				Title: "Cetacean MCP server",
 			})
 
-			if mounts.oauthMetadata {
-				mcpContexts = []linkset.Context{{
-					Anchor: mcpAPI,
-					Relations: map[string][]linkset.Target{
-						"service-meta": protectedResourceMeta(
-							link(oauthProtectedResourcePath + mcpPath),
-						),
-					},
-				}}
+			mcpRelations := map[string][]linkset.Target{
+				"service-doc": {{
+					Href:  documentationSite + "/mcp",
+					Type:  "text/html",
+					Title: "MCP server documentation",
+				}},
 			}
+
+			if mounts.oauthMetadata {
+				mcpRelations["service-meta"] = protectedResourceMeta(
+					link(oauthProtectedResourcePath + mcpPath),
+				)
+			}
+
+			mcpContexts = []linkset.Context{{Anchor: mcpAPI, Relations: mcpRelations}}
 		}
 
 		restRelations := map[string][]linkset.Target{
@@ -102,6 +110,10 @@ func HandleAPICatalog(mounts catalogMounts) http.HandlerFunc {
 				Href:  link("/api"),
 				Type:  "text/html",
 				Title: "API reference",
+			}, {
+				Href:  documentationSite + "/api",
+				Type:  "text/html",
+				Title: "Documentation",
 			}},
 			"describedby": {{
 				Href:  link(jsonLDContext),

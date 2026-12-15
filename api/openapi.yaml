@@ -4,7 +4,7 @@ info:
   version: "1.0"
   description: |
     Observability and management API for Docker Swarm Mode clusters.
-    For a detailed walkthrough of conventions, query parameters, SSE streaming, and write operations, see the [API guide](/api).
+    For a detailed walkthrough of conventions, query parameters, SSE streaming, and write operations, see the [API guide](https://cetacean.mazetti.me/api).
 
     Uses content negotiation — same URLs serve JSON, HTML (SPA), or SSE based on
     the Accept header. Append `.json` or `.html` to any path to force a content type.
@@ -19,7 +19,7 @@ info:
     Error responses follow RFC 9457 (Problem Details).
 
     A request whose `Host` is not one of the
-    [names Cetacean answers for](/configuration#server.public_url) is answered
+    [names Cetacean answers for](https://cetacean.mazetti.me/configuration#server.public_url) is answered
     `421 Misdirected Request` (`CSR002`). It is not repeated under each operation.
 
     Every response (except `/-/` meta endpoints) includes:
@@ -51,7 +51,7 @@ tags:
     description: Authentication endpoints (OIDC login flow, identity)
     externalDocs:
       description: Authentication guide
-      url: /authentication
+      url: https://cetacean.mazetti.me/authentication
   - name: Cluster
     description: Cluster-wide information, swarm config, disk usage, and plugins
   - name: Plugins
@@ -60,12 +60,12 @@ tags:
     description: Swarm nodes
     externalDocs:
       description: Dashboard guide
-      url: /dashboard
+      url: https://cetacean.mazetti.me/dashboard
   - name: Services
     description: Swarm services
     externalDocs:
       description: Dashboard guide
-      url: /dashboard
+      url: https://cetacean.mazetti.me/dashboard
   - name: Tasks
     description: Swarm tasks (enriched with ServiceName and NodeHostname)
   - name: Exec
@@ -96,19 +96,19 @@ tags:
     description: Prometheus metrics proxy and monitoring status
     externalDocs:
       description: Monitoring setup guide
-      url: /monitoring
+      url: https://cetacean.mazetti.me/monitoring
   - name: Events
     description: Real-time SSE event stream
   - name: Recommendations
     description: Recommendation engine for sizing, config hygiene, operational health, and cluster topology
     externalDocs:
       description: Recommendations guide
-      url: /recommendations
+      url: https://cetacean.mazetti.me/recommendations
   - name: Documentation
     description: API spec and JSON-LD context
     externalDocs:
       description: API guide
-      url: /api
+      url: https://cetacean.mazetti.me/api
 
 x-tagGroups:
   - name: Meta & Docs
