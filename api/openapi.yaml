@@ -1076,6 +1076,7 @@ paths:
                     status: 409
                     description: The service was modified by another request since you last read it.
                     suggestion: Re-read the service and retry the operation.
+                    documentation: https://cetacean.mazetti.me/api/errors#SVC001
                   - "@id": /api/errors/OPS001
                     "@type": ErrorDef
                     code: OPS001
@@ -1083,6 +1084,7 @@ paths:
                     status: 403
                     description: This write operation requires a higher operations level.
                     suggestion: Increase the operations level or contact an administrator.
+                    documentation: https://cetacean.mazetti.me/api/errors#OPS001
                 total: 2
                 limit: 2
                 offset: 0
@@ -1094,7 +1096,8 @@ paths:
       summary: Error code detail
       description: |
         Returns documentation for a single error code including its title,
-        HTTP status, description, and suggested resolution.
+        HTTP status, description, suggested resolution, and its entry on the
+        documentation site.
       security: []
       parameters:
         - name: code
@@ -1123,6 +1126,7 @@ paths:
                 status: 409
                 description: The service was modified by another request since you last read it.
                 suggestion: Re-read the service and retry the operation.
+                documentation: https://cetacean.mazetti.me/api/errors#SVC001
         "404":
           description: Unknown error code
           content:
@@ -8917,7 +8921,7 @@ components:
     ErrorDef:
       type: object
       description: Documentation for a well-known error code
-      required: [code, title, status, description, suggestion]
+      required: [code, title, status, description, suggestion, documentation]
       properties:
         code:
           type: string
@@ -8934,12 +8938,17 @@ components:
         suggestion:
           type: string
           description: Recommended action to resolve the error
+        documentation:
+          type: string
+          format: uri
+          description: The code's entry on the documentation site
       example:
         code: SVC001
         title: Service Version Conflict
         status: 409
         description: A service write operation was rejected because the service has been modified since the version was read.
         suggestion: Re-fetch the service to get the current version, then retry the write.
+        documentation: https://cetacean.mazetti.me/api/errors#SVC001
 
     # ── JSON-LD Envelopes ────────────────────────────────────────────
 

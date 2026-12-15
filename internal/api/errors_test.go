@@ -63,6 +63,9 @@ func TestHandleErrorDetail_JSON(t *testing.T) {
 	if def.Status != http.StatusConflict {
 		t.Errorf("status=%d, want 409", def.Status)
 	}
+	if want := "https://cetacean.mazetti.me/api/errors#NOD001"; def.Documentation != want {
+		t.Errorf("documentation=%q, want %q", def.Documentation, want)
+	}
 }
 
 func TestHandleErrorDetail_NotFound(t *testing.T) {

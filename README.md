@@ -2,7 +2,8 @@
   <h1 align="center">Cetacean</h1>
   <p align="center">
     A fast, drop-in dashboard for Docker Swarm clusters.<br>
-    Single binary. Zero config. Real-time updates.
+    Single binary. Zero config. Real-time updates.<br>
+    Documentation: <a href="https://cetacean.mazetti.me">https://cetacean.mazetti.me</a>
   </p>
   <p align="center">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue.svg" alt="License"></a>

@@ -3,6 +3,7 @@ title: Authorization
 description: Grant-based access control with resource patterns, audiences, policy files, and provider grant sources.
 category: guide
 tags: [authorization, rbac, acl, grants, security]
+canonical: https://cetacean.mazetti.me/authorization
 ---
 
 # Authorization

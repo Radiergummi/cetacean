@@ -3,6 +3,7 @@ title: Integrations
 description: Structured panels for Traefik, Caddy, Shepherd, Gantry, swarm-cronjob, Diun, doco-cd, and Docker Swarm Deployment Action on the service detail page, and custom links from labels.
 category: guide
 tags: [integrations, traefik, caddy, shepherd, gantry, swarm-cronjob, diun, doco-cd, docker-swarm-deployment-action]
+canonical: https://cetacean.mazetti.me/integrations
 ---
 
 # Integrations

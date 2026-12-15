@@ -21,6 +21,18 @@ export function latestVersion(): string {
 }
 
 /**
+ * What the site documents. It deploys from `main`, so the docs can run ahead of
+ * the latest release; this says so whenever the changelog has unreleased entries.
+ */
+export function documentedVersion(): string {
+  const raw = readFileSync(changelogPath, "utf-8");
+  const unreleased = raw.match(/^## \[Unreleased]\s*\n([\s\S]*?)^## \[/m)?.[1] ?? "";
+  const latest = latestVersion();
+
+  return /^- /m.test(unreleased) ? `${latest} plus unreleased changes on main` : latest;
+}
+
+/**
  * The operations levels, by index: a tool's `level` is its position here. Shared
  * by the tool cards and the raw Markdown route, which would otherwise each keep
  * their own copy of the four names.

@@ -3,6 +3,7 @@ title: Getting started
 description: Install Cetacean, deploy it to a Docker Swarm cluster, and open the dashboard.
 category: guide
 tags: [installation, docker, swarm, quickstart]
+canonical: https://cetacean.mazetti.me/getting-started
 ---
 
 # Getting started

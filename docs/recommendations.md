@@ -3,6 +3,7 @@ title: Recommendations
 description: What Cetacean flags about your cluster, how to act on it, and how to tune or turn it off.
 category: guide
 tags: [recommendations, sizing, health-checks, cluster-topology]
+canonical: https://cetacean.mazetti.me/recommendations
 ---
 
 # Recommendations
