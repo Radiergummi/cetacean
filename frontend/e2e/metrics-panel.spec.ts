@@ -13,7 +13,7 @@ import type { Page } from "@playwright/test";
  * declined to run them.
  */
 function panelHeader(page: Page, name: RegExp) {
-  return page.getByRole("button", { name }).locator("xpath=..");
+  return page.getByRole("heading", { name }).locator("xpath=..");
 }
 
 test.describe("Metrics Panel", () => {

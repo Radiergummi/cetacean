@@ -19,7 +19,7 @@ test.describe("Metrics Console (/metrics)", () => {
     });
 
     // Type "up" in the query input and run it
-    const input = page.getByRole("combobox");
+    const input = page.getByRole("textbox", { name: /PromQL/ });
     await input.fill("up");
     await input.press("ControlOrMeta+Enter");
 

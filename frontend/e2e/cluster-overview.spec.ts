@@ -127,7 +127,10 @@ test.describe("Cluster Overview", () => {
 
     await page.goto("/");
 
-    const viewAll = page.getByRole("link", { name: /View all/i });
+    const viewAll = page
+      .getByRole("heading", { name: "Recommendations", exact: true })
+      .locator("xpath=..")
+      .getByRole("link", { name: /View all/i });
     await expect(viewAll).toBeVisible({ timeout: 10_000 });
 
     await viewAll.click();

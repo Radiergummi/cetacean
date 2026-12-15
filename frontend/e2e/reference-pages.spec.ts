@@ -74,6 +74,6 @@ test.describe("Error reference (/api/errors/:code)", () => {
   test("an unknown code reports the failure instead of rendering blank", async ({ page }) => {
     await page.goto("/api/errors/ZZZ999");
 
-    await expect(page.getByText(/not found/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("no error code ZZZ999")).toBeVisible({ timeout: 10_000 });
   });
 });
