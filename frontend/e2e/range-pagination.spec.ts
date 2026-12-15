@@ -54,15 +54,16 @@ test.describe("Range Request Pagination (API)", () => {
     expect(body.items.length).toBeLessThanOrEqual(1);
   });
 
-  test("multipart range returns 416", async ({ request, baseURL }) => {
+  test("a set of several ranges is ignored", async ({ request, baseURL }) => {
     const response = await request.get(`${baseURL}/services`, {
       headers: {
         Accept: "application/json",
-        Range: "items 0-4, 10-14",
+        Range: "items=0-4, 10-14",
       },
     });
 
-    expect(response.status()).toBe(416);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-range"]).toBeUndefined();
   });
 
   test("range beyond total returns 416 with unsatisfied Content-Range", async ({

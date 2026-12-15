@@ -35,12 +35,14 @@ test.describe("Node List (/nodes)", () => {
     await expect(page.locator("table tbody tr").first()).toBeVisible({ timeout: 10_000 });
 
     // Read the first row's hostname to use as a search term
-    const firstHostname = await page.locator("table tbody tr td").first().innerText();
+    const firstCell = page.locator("table tbody tr td").first();
+    await expect(firstCell).toHaveText(/\S/);
+    const firstHostname = await firstCell.innerText();
     const searchInput = page.getByPlaceholder("Search nodes…");
     await searchInput.fill(firstHostname);
 
     // Row with that hostname should remain visible
-    await expect(page.getByRole("gridcell", { name: firstHostname })).toBeVisible({
+    await expect(page.getByRole("gridcell", { name: firstHostname, exact: true })).toBeVisible({
       timeout: 5_000,
     });
 
