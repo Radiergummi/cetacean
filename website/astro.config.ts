@@ -8,6 +8,7 @@ import { rehypeMermaid } from "@/lib/mermaid-diagrams.ts";
 import { lastModifiedFor } from "@/lib/pages.ts";
 import { slugify } from "@/lib/slug.ts";
 import { existsSync, readFileSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sirv from "sirv";
 import type { Element, ElementContent, Properties } from "hast";
@@ -48,6 +49,39 @@ function sitemapRequired(): AstroIntegration {
             "no sitemap was written; @astrojs/sitemap logged the reason above and swallowed it",
           );
         }
+      },
+    },
+  };
+}
+
+/**
+ * Writes `llms-full.txt`: every Markdown page `llms.txt` lists outside its
+ * Optional section, inlined in the same order. It reads the built files, so it
+ * holds exactly what the `.md` routes serve; there is no dev-server equivalent.
+ */
+function llmsFull(): AstroIntegration {
+  return {
+    name: "cetacean:llms-full",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        const index = await readFile(new URL("llms.txt", dir), "utf-8");
+        const listed = index.split(/^## Optional$/m)[0];
+        const paths = [...listed.matchAll(/^- \[[^\]]+]\((https?:\/\/[^)]+\.md)\)/gm)].map(
+          ([, href]) => new URL(href).pathname,
+        );
+
+        if (paths.length === 0) {
+          throw new Error("llms.txt lists no Markdown pages to inline into llms-full.txt");
+        }
+
+        const pages = await Promise.all(
+          paths.map((path) => readFile(new URL(`.${path}`, dir), "utf-8")),
+        );
+
+        await writeFile(
+          new URL("llms-full.txt", dir),
+          `${pages.map((page) => page.trim()).join("\n\n")}\n`,
+        );
       },
     },
   };
@@ -609,6 +643,7 @@ export default defineConfig({
     // throw into a failed build, and has to follow this entry to see its work.
     sitemap({ serialize: (item) => ({ ...item, lastmod: lastModifiedFor(item.url) }) }),
     sitemapRequired(),
+    llmsFull(),
     mdx(),
   ],
   vite: {

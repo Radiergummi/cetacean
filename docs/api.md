@@ -1365,9 +1365,9 @@ the API behind it isn't.
 ([RFC 9727](https://www.rfc-editor.org/rfc/rfc9727)). No authentication required.
 
 Each `item` names an API; the contexts beside it carry that API's `service-desc`, `service-doc`, `describedby` and
-`status` links. The MCP server appears only when [`mcp.enabled`][mcp.enabled] is set, and its authorization metadata
-only when [`oauth.enabled`][oauth.enabled] is set. The web API's own authorization metadata needs
-[`oauth.api_tokens`][oauth.api_tokens] as well.
+`status` links, and each API's `service-doc` also names its page on this site. The MCP server appears only when
+[`mcp.enabled`][mcp.enabled] is set, and its authorization metadata only when [`oauth.enabled`][oauth.enabled] is set.
+The web API's own authorization metadata needs [`oauth.api_tokens`][oauth.api_tokens] as well.
 
 URIs are absolute—set [`server.public_url`][server.public_url] behind a reverse proxy.
 

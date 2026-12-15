@@ -123,6 +123,12 @@ export const siteResources: SiteResource[] = [
     description: "This site's contents, as llmstxt.org describes.",
   },
   {
+    path: "/llms-full.txt",
+    mediaType: "text/plain",
+    title: "llms-full.txt",
+    description: "Every page listed in llms.txt, as Markdown, in one file.",
+  },
+  {
     path: "/sitemap-index.xml",
     mediaType: "application/xml",
     title: "Sitemap index",

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The MCP server's instructions point agents at the documentation site and its `llms.txt`
 - `GET /api/errors` and `GET /api/errors/{code}` include `documentation`, a link to the code's entry on the documentation site
 - The image carries `org.opencontainers.image.documentation`
+- `/.well-known/api-catalog` names the documentation site as a `service-doc` for the web API and the MCP server
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes
 
 ### Fixed
+- The dashboard's Docs link and the guide links in the OpenAPI document open the documentation site instead of GitHub or dashboard routes
 - A stuck write to `audit.output` no longer loses the records behind it: they land late and in order, and an `audit.dropped` record counts any that were lost
 - `server.cors.origins` entries match whatever their case or default port, and origins compare case-insensitively on writes
 - `EXE001` gives the reason `self_unknown`, not `cetacean`, for a task Cetacean can't tell apart from itself because it can't identify its own container

@@ -149,7 +149,16 @@ func TestAPICatalogTargetsAnswerAsAdvertised(t *testing.T) {
 
 	var typed int
 
+	var documented bool
+
 	for _, target := range targets {
+		// The documentation site is not this router's to answer for.
+		if strings.HasPrefix(target.Href, documentationSite+"/") {
+			documented = true
+
+			continue
+		}
+
 		if target.Type != "" {
 			typed++
 		}
@@ -203,6 +212,10 @@ func TestAPICatalogTargetsAnswerAsAdvertised(t *testing.T) {
 	// while asserting nothing.
 	if typed < 4 {
 		t.Errorf("only %d targets declared a media type; the walk checks little", typed)
+	}
+
+	if !documented {
+		t.Error("the catalog does not name the documentation site")
 	}
 }
 
@@ -314,6 +327,11 @@ func TestAPICatalogOmitsUnmountedAPIs(t *testing.T) {
 				t.Errorf("names /mcp = %v, want %v; body: %s", names, tt.wantMCPItem, body)
 			}
 
+			if got := strings.Contains(body, `"`+documentationSite+`/mcp"`); got != tt.wantMCPItem {
+				t.Errorf("names the MCP documentation = %v, want %v; body: %s",
+					got, tt.wantMCPItem, body)
+			}
+
 			if got := strings.Contains(body, apiMeta); got != tt.wantAPIMeta {
 				t.Errorf("names the API's metadata = %v, want %v; body: %s",
 					got, tt.wantAPIMeta, body)
@@ -346,6 +364,10 @@ func TestAPICatalogIsAbsoluteUnderABasePath(t *testing.T) {
 	}
 
 	for _, target := range targets {
+		if strings.HasPrefix(target.Href, documentationSite+"/") {
+			continue
+		}
+
 		if !strings.HasPrefix(target.Href, "http://cetacean.example.com/cetacean") {
 			t.Errorf("href %q does not carry the base path", target.Href)
 		}

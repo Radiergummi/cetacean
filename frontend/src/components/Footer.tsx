@@ -67,7 +67,7 @@ function Footer() {
             GitHub
           </a>
           <a
-            href="https://github.com/radiergummi/cetacean/tree/main/docs"
+            href="https://cetacean.mazetti.me"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 transition hover:text-foreground"
