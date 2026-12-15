@@ -15,6 +15,22 @@ test("search opens from the header on a tap", async ({ page }) => {
   await expect(dialog.locator("[data-search-item]").first()).toBeVisible();
 });
 
+test("search opens in full after a client-side navigation", async ({ page }) => {
+  await page.goto("/getting-started");
+  await page.locator("#mobile-menu-toggle").tap();
+  await page.locator("#mobile-sidebar").getByRole("link", { name: "Configuration" }).tap();
+  await expect(page).toHaveURL(/\/configuration/);
+
+  await page.locator("#search-trigger-mobile").tap();
+
+  const dialog = page.getByRole("dialog", { name: "Search documentation" });
+
+  await expect(dialog.getByRole("textbox", { name: "Search" })).toBeInViewport();
+
+  await page.keyboard.type("operations level");
+  await expect(dialog.locator("[data-search-item]").first()).toBeInViewport();
+});
+
 test("the menu opens and closes on a tap", async ({ page }) => {
   await page.goto("/getting-started");
 
