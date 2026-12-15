@@ -9,6 +9,9 @@ vi.mock("@/hooks/useClusterAnnotatable", () => ({
 
 const service = { type: "service", id: "svc1", name: "web" } as const;
 
+// The mouse's pointer ID: capturing any other throws, as it does in a browser.
+const mouse = { pointerId: 1, pointerType: "mouse" } as const;
+
 interface Chart {
   timeFor?: ((x: number) => number | null) | undefined;
   locate?: ((time: number) => number | null) | undefined;
@@ -71,9 +74,9 @@ function show({
 }
 
 function click(overlay: HTMLElement, x: number) {
-  fireEvent.pointerDown(overlay, { clientX: x, pointerType: "mouse" });
+  fireEvent.pointerDown(overlay, { clientX: x, ...mouse });
   fireEvent.mouseDown(overlay, { clientX: x });
-  fireEvent.pointerUp(overlay, { clientX: x, pointerType: "mouse" });
+  fireEvent.pointerUp(overlay, { clientX: x, ...mouse });
   fireEvent.mouseUp(overlay, { clientX: x });
   fireEvent.click(overlay, { clientX: x });
 }
@@ -92,9 +95,9 @@ describe("AnnotateOverlay", () => {
     const { overlay } = show();
 
     act(() => {
-      fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
-      fireEvent.pointerMove(overlay, { clientX: 200, pointerType: "mouse" });
-      fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse" });
+      fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
+      fireEvent.pointerMove(overlay, { clientX: 200, ...mouse });
+      fireEvent.pointerUp(overlay, { clientX: 300, ...mouse });
     });
 
     expect(await screen.findByLabelText("Text")).toBeInTheDocument();
@@ -104,8 +107,8 @@ describe("AnnotateOverlay", () => {
   it("keeps the marked range shaded while the form is open", async () => {
     const { overlay } = show();
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
-    fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
+    fireEvent.pointerUp(overlay, { clientX: 300, ...mouse });
     await screen.findByLabelText("Text");
 
     expect(screen.getByTestId("annotate-mark")).toHaveStyle({ left: "100px", width: "200px" });
@@ -114,8 +117,8 @@ describe("AnnotateOverlay", () => {
   it("draws the mark where its time will be saved", async () => {
     const { overlay } = show({ timeFor: (x) => 1_000_000 + x * 60, snap: (x) => x - 7 });
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
-    fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
+    fireEvent.pointerUp(overlay, { clientX: 300, ...mouse });
     await screen.findByLabelText("Text");
 
     expect(screen.getByTestId("annotate-mark")).toHaveStyle({ left: "93px", width: "200px" });
@@ -124,8 +127,8 @@ describe("AnnotateOverlay", () => {
   it("draws the drag under way where its mark will land", () => {
     const { overlay } = show({ timeFor: (x) => 1_000_000 + x * 60, snap: (x) => x - 7 });
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse", button: 0 });
-    fireEvent.pointerMove(overlay, { clientX: 200, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse, button: 0 });
+    fireEvent.pointerMove(overlay, { clientX: 200, ...mouse });
 
     expect(screen.getByTestId("annotate-drag")).toHaveStyle({ left: "93px", width: "100px" });
   });
@@ -133,8 +136,8 @@ describe("AnnotateOverlay", () => {
   it("draws a drag that snaps to one minute as a point", async () => {
     const { overlay } = show({ timeFor: (x) => 1_000_000 + x, snap: () => 50 });
 
-    fireEvent.pointerDown(overlay, { clientX: 40, pointerType: "mouse" });
-    fireEvent.pointerUp(overlay, { clientX: 60, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 40, ...mouse });
+    fireEvent.pointerUp(overlay, { clientX: 60, ...mouse });
     await screen.findByLabelText("Text");
 
     expect(screen.getByTestId("annotate-mark")).toHaveAttribute("data-point");
@@ -143,9 +146,9 @@ describe("AnnotateOverlay", () => {
   it("finishes a drag whose mode ended before the button came up", async () => {
     const { overlay, release } = show();
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse", button: 0 });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse, button: 0 });
     release();
-    fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse", button: 0 });
+    fireEvent.pointerUp(overlay, { clientX: 300, ...mouse, button: 0 });
 
     expect(await screen.findByLabelText("Text")).toBeInTheDocument();
   });
@@ -153,8 +156,8 @@ describe("AnnotateOverlay", () => {
   it("leaves a secondary button to the context menu", () => {
     const { overlay } = show();
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse", button: 2 });
-    fireEvent.pointerUp(overlay, { clientX: 100, pointerType: "mouse", button: 2 });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse, button: 2 });
+    fireEvent.pointerUp(overlay, { clientX: 100, ...mouse, button: 2 });
 
     expect(screen.queryByLabelText("Text")).not.toBeInTheDocument();
   });
@@ -162,8 +165,8 @@ describe("AnnotateOverlay", () => {
   it("makes a point of a drag shorter than the form's minute", async () => {
     const { overlay } = show({ timeFor: (x) => 1_000_020 + Math.round(x / 10) * 15 });
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
-    fireEvent.pointerUp(overlay, { clientX: 110, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
+    fireEvent.pointerUp(overlay, { clientX: 110, ...mouse });
 
     expect(await screen.findByLabelText("Until")).toHaveValue("");
   });
@@ -196,8 +199,8 @@ describe("AnnotateOverlay", () => {
 
     const note = await screen.findByLabelText("Text");
 
-    fireEvent.pointerDown(note, { clientX: 400, pointerType: "mouse" });
-    fireEvent.pointerUp(note, { clientX: 400, pointerType: "mouse" });
+    fireEvent.pointerDown(note, { clientX: 400, ...mouse });
+    fireEvent.pointerUp(note, { clientX: 400, ...mouse });
 
     expect(screen.getByTestId("annotate-mark")).toHaveStyle({ left: "100px" });
   });
@@ -205,8 +208,8 @@ describe("AnnotateOverlay", () => {
   it("keeps the mark at its time while the chart streams under it", async () => {
     const { overlay, shift } = show();
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
-    fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
+    fireEvent.pointerUp(overlay, { clientX: 300, ...mouse });
     await screen.findByLabelText("Text");
     shift(30);
 
@@ -216,9 +219,9 @@ describe("AnnotateOverlay", () => {
   it("starts a drag at the time it was pressed on, though the chart streamed", async () => {
     const { overlay, shift } = show();
 
-    fireEvent.pointerDown(overlay, { clientX: 100, pointerType: "mouse" });
+    fireEvent.pointerDown(overlay, { clientX: 100, ...mouse });
     shift(30);
-    fireEvent.pointerUp(overlay, { clientX: 300, pointerType: "mouse" });
+    fireEvent.pointerUp(overlay, { clientX: 300, ...mouse });
     await screen.findByLabelText("Text");
 
     expect(screen.getByTestId("annotate-mark")).toHaveStyle({ left: "70px", width: "230px" });
