@@ -261,18 +261,21 @@ import {Search} from "@lucide/astro";
             setActive(0);
             getStatus().textContent = loaded.length + " result" + (loaded.length === 1 ? "" : "s") + " found.";
         };
-    }
 
-    // Move overlay to body on initial load (persists across navigations via transition:persist).
-    const overlay = document.getElementById("search-overlay");
+        // Every swap puts the persisted overlay back in the header, whose
+        // backdrop-filter would contain it, and renders a fresh, empty label.
+        document.addEventListener("astro:page-load", () => {
+            const overlay = getOverlay();
 
-    if (overlay && overlay.parentElement !== document.body) {
-        document.body.appendChild(overlay);
-    }
+            if (overlay && overlay.parentElement !== document.body) {
+                document.body.appendChild(overlay);
+            }
 
-    const label = document.getElementById("search-shortcut-label");
+            const label = document.getElementById("search-shortcut-label");
 
-    if (label) {
-        label.textContent = /Mac|iPod|iPhone|iPad/.test(navigator.platform || "") ? "⌘K" : "Ctrl+K";
+            if (label) {
+                label.textContent = /Mac|iPod|iPhone|iPad/.test(navigator.platform || "") ? "⌘K" : "Ctrl+K";
+            }
+        });
     }
 </script>
