@@ -6,7 +6,8 @@ FROM scratch
 LABEL org.opencontainers.image.title="Cetacean" \
       org.opencontainers.image.description="A real-time observability dashboard for Docker Swarm clusters." \
       org.opencontainers.image.licenses="GPL-3.0" \
-      org.opencontainers.image.url="https://github.com/radiergummi/cetacean"
+      org.opencontainers.image.url="https://github.com/radiergummi/cetacean" \
+      org.opencontainers.image.documentation="https://cetacean.mazetti.me"
 
 ARG TARGETARCH
 

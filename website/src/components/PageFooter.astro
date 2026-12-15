@@ -1,6 +1,7 @@
 ---
 import PrevNext from "@/components/PrevNext.astro";
 import {Pencil} from "@lucide/astro";
+import {documentedVersion} from "@/lib/docs";
 
 interface Props {
     editUrl?: string;
@@ -46,6 +47,10 @@ const {editUrl, lastModified, slug} = Astro.props;
                          )
         }
     </div>
+
+    <p class="mt-2 text-sm text-muted-foreground" data-pagefind-ignore>
+        Documents Cetacean {documentedVersion()}.
+    </p>
 
     <PrevNext slug={slug} />
 </footer>

@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - The MCP `get_logs` tool takes `wait`, blocking until a matching line is logged, so an agent can wait for a job or deploy in one call
 - The History page links to the annotations list, carrying its tag filter
+- The MCP server's instructions point agents at the documentation site and its `llms.txt`
+- `GET /api/errors` and `GET /api/errors/{code}` include `documentation`, a link to the code's entry on the documentation site
+- The image carries `org.opencontainers.image.documentation`
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed

@@ -1,5 +1,6 @@
 import type { APIContext } from "astro";
 import { optionalPages, siteResources, siteSections } from "@/lib/manifest";
+import { documentedVersion } from "@/lib/docs";
 import { generatedPage } from "@/lib/pages";
 
 /**
@@ -27,6 +28,8 @@ export async function GET({ site }: APIContext) {
       "; the web API of Cetacean itself is described separately at " +
       url("/api/openapi.yaml") +
       ".",
+    "",
+    `This site documents Cetacean ${documentedVersion()}. For an older release, the changelog at ${url("/changelog.md")} says what changed since.`,
   ];
 
   for (const { label, pages } of sections) {

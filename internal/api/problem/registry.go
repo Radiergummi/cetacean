@@ -16,7 +16,12 @@ type Def struct {
 	Status      int    `json:"status"`
 	Description string `json:"description"`
 	Suggestion  string `json:"suggestion"`
+
+	// Documentation is the code's entry on the documentation site.
+	Documentation string `json:"documentation"`
 }
+
+const documentationBase = "https://cetacean.mazetti.me/api/errors#"
 
 // Domain names the domain a three-letter code prefix belongs to.
 type Domain struct {
@@ -894,7 +899,7 @@ func Defs() []Def {
 	defs := make([]Def, len(codes))
 
 	for i, code := range codes {
-		defs[i] = registry[code]
+		defs[i], _ = Lookup(code)
 	}
 
 	return defs
@@ -903,5 +908,9 @@ func Defs() []Def {
 // Lookup is the well-known error a code names.
 func Lookup(code string) (Def, bool) {
 	def, ok := registry[code]
+	if ok {
+		def.Documentation = documentationBase + code
+	}
+
 	return def, ok
 }

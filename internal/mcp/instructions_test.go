@@ -2,6 +2,7 @@ package mcp
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 
 	"github.com/radiergummi/cetacean/internal/cache"
@@ -15,6 +16,13 @@ import (
 func TestDiscoverAdvertisesInstructionsAndDescription(t *testing.T) {
 	if mcpInstructions == "" || mcpDescription == "" {
 		t.Fatal("mcpInstructions and mcpDescription must be non-empty")
+	}
+
+	// Clients don't show serverInfo's websiteUrl to the model; the instructions must.
+	for _, want := range []string{"https://cetacean.mazetti.me,", "https://cetacean.mazetti.me/llms.txt"} {
+		if !strings.Contains(mcpInstructions, want) {
+			t.Errorf("mcpInstructions does not mention %q", want)
+		}
 	}
 
 	srv := newToolTestServer(t, cache.New(nil), &fakeWriteClient{}, config.OpsReadOnly)

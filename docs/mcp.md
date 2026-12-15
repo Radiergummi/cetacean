@@ -3,6 +3,7 @@ title: MCP server
 description: Let AI agents read your cluster and make changes through Cetacean, under the same permissions as everyone else.
 category: guide
 tags: [mcp, ai, agents, oauth, automation]
+canonical: https://cetacean.mazetti.me/mcp
 ---
 
 # MCP server

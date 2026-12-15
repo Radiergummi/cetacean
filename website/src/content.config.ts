@@ -12,6 +12,7 @@ const docs = defineCollection({
     description: z.string(),
     category: z.enum(["overview", "guide", "reference"]),
     tags: z.array(z.string()),
+    canonical: z.url(),
   }),
 });
 

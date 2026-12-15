@@ -3,6 +3,7 @@ title: Dashboard
 description: Navigation, keyboard shortcuts, the command palette, list and detail pages, charts, annotations, logs, and topology.
 category: guide
 tags: [dashboard, ui, keyboard-shortcuts, search, charts, annotations, logs]
+canonical: https://cetacean.mazetti.me/dashboard
 ---
 
 # Dashboard

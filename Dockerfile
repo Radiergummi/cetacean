@@ -37,6 +37,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     -o cetacean .
 
 FROM scratch
+LABEL org.opencontainers.image.documentation="https://cetacean.mazetti.me"
 COPY --from=backend /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=backend /app/cetacean /usr/local/bin/cetacean
 EXPOSE 9000

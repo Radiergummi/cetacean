@@ -3,6 +3,7 @@ title: Monitoring
 description: Set up Prometheus, node-exporter, and cAdvisor so Cetacean can chart CPU, memory, disk, and capacity.
 category: guide
 tags: [monitoring, prometheus, node-exporter, cadvisor, metrics]
+canonical: https://cetacean.mazetti.me/monitoring
 ---
 
 # Monitoring

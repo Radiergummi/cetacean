@@ -187,6 +187,7 @@ jobs:
             ${{ vars.DOCKER_HUB_USERNAME }}/cetacean
           annotations: |
             org.opencontainers.image.description="A real-time observability dashboard for Docker Swarm clusters."
+            org.opencontainers.image.documentation=https://cetacean.mazetti.me
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

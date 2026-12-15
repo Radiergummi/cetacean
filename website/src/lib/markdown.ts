@@ -1,4 +1,5 @@
 import { stringify } from "yaml";
+import { documentedVersion } from "./docs";
 import { generatedPage } from "./pages";
 
 /**
@@ -8,14 +9,22 @@ import { generatedPage } from "./pages";
 const frontmatterPattern = /^---\r?\n[\s\S]*?\r?\n---[^\S\r\n]*(?:\r?\n|$)/;
 
 /**
- * Appends `canonical` to a block the document already has, leaving its own keys
- * and their formatting untouched — re-stringifying would rewrite `tags` out of
- * the flow style the docs write it in.
+ * Appends `canonical` and `version` to a block the document already has, leaving
+ * its own keys and their formatting untouched — re-stringifying would rewrite
+ * `tags` out of the flow style the docs write it in. A doc names its canonical
+ * URL itself for readers of the source; that one has to be this page's.
  */
-function withCanonical(block: string, canonical: string): string {
+function withSiteKeys(block: string, canonical: string, version: string): string {
   const lines = block.trimEnd().split("\n");
+  const own = lines.find((line) => line.startsWith("canonical:"));
 
-  lines.splice(lines.length - 1, 0, `canonical: ${canonical}`);
+  if (own !== undefined && own !== `canonical: ${canonical}`) {
+    throw new Error(`frontmatter says "${own}", but the page is at ${canonical}`);
+  }
+
+  const added = [...(own === undefined ? [`canonical: ${canonical}`] : []), `version: ${version}`];
+
+  lines.splice(lines.length - 1, 0, ...added);
 
   return `${lines.join("\n")}\n`;
 }
@@ -42,17 +51,18 @@ function withCanonical(block: string, canonical: string): string {
  */
 export function markdownResponse(body: string, path: string, site: URL | undefined): Response {
   const canonical = new URL(path, site).href;
+  const version = documentedVersion();
   const trimmed = body.trimStart();
   const own = trimmed.match(frontmatterPattern)?.[0];
 
   let frontmatter: string;
 
   if (own) {
-    frontmatter = withCanonical(own, canonical);
+    frontmatter = withSiteKeys(own, canonical, version);
   } else {
     const { title, description } = generatedPage(path);
 
-    frontmatter = `---\n${stringify({ title, description, canonical })}---\n`;
+    frontmatter = `---\n${stringify({ title, description, canonical, version })}---\n`;
   }
 
   const prose = trimmed.slice(own?.length ?? 0).trimStart();

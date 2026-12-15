@@ -3,6 +3,7 @@ title: API
 description: REST endpoints, SSE streams, query parameters, write operations, and error codes.
 category: guide
 tags: [api, rest, sse, json-ld, openapi]
+canonical: https://cetacean.mazetti.me/api
 ---
 
 # API

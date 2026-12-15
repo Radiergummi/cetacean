@@ -129,7 +129,8 @@ func resolveBypass(opts Options) bool {
 // shows, falling back to the programmatic name; mcpWebsiteURL is the "what is
 // this" link beside it.
 const (
-	mcpInstructions = "Cetacean is a read-mostly observability and operations interface for a Docker Swarm cluster. Resolve a resource's ID or name with the find tool before reading its details or applying a write. Reads (the cetacean:// resources and the get_logs/find tools) are subject to per-resource ACL like everything else; mutating tools are additionally gated by an operations tier, and either kind may be hidden from tools/list or rejected at call time. Prefer the cetacean:// resources for detail and cross-references; use tools to change cluster state. Tool results include structuredContent you can parse directly. Named investigation and remediation sequences over these resources and tools are available via prompts/list."
+	mcpInstructions = "Cetacean is a read-mostly observability and operations interface for a Docker Swarm cluster. Resolve a resource's ID or name with the find tool before reading its details or applying a write. Reads (the cetacean:// resources and the get_logs/find tools) are subject to per-resource ACL like everything else; mutating tools are additionally gated by an operations tier, and either kind may be hidden from tools/list or rejected at call time. Prefer the cetacean:// resources for detail and cross-references; use tools to change cluster state. Tool results include structuredContent you can parse directly. Named investigation and remediation sequences over these resources and tools are available via prompts/list. " +
+		"Reference documentation for Cetacean itself (configuration, the web API, error codes, these tools) is at " + mcpWebsiteURL + ", indexed for agents at " + mcpWebsiteURL + "/llms.txt; read it there rather than in a source checkout."
 
 	mcpDescription = "Read and safely operate a Docker Swarm cluster."
 

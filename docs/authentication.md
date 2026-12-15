@@ -3,6 +3,7 @@ title: Authentication
 description: Configure anonymous, OIDC, Tailscale, mTLS certificate, or trusted proxy header authentication.
 category: guide
 tags: [authentication, oidc, tailscale, mtls, headers, security]
+canonical: https://cetacean.mazetti.me/authentication
 ---
 
 # Authentication

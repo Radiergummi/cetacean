@@ -3,6 +3,7 @@ title: Home
 description: Real-time observability and management dashboard for Docker Swarm mode clusters.
 category: overview
 tags: [docker, swarm, dashboard, observability]
+canonical: https://cetacean.mazetti.me/
 ---
 
 # Cetacean
