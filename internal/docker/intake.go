@@ -20,7 +20,13 @@ type queuedEvent struct {
 // Only the watcher mutates state. The reader can keep draining Docker during
 // disk writes and slow inspects. Overflow invalidates this generation and
 // cancels in-flight Docker reads before Run takes a replacement snapshot.
-func receiveEvents(ctx context.Context, cancel context.CancelCauseFunc, messages <-chan events.Message, failures <-chan error, queue chan<- queuedEvent) error {
+func receiveEvents(
+	ctx context.Context,
+	cancel context.CancelCauseFunc,
+	messages <-chan events.Message,
+	failures <-chan error,
+	queue chan<- queuedEvent,
+) error {
 	defer close(queue)
 	for {
 		select {

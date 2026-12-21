@@ -99,7 +99,9 @@ func TestHealthPartialSync(t *testing.T) {
 	w := httptest.NewRecorder()
 	h.HandleHealth(w, httptest.NewRequest(http.MethodGet, "/-/health", nil))
 	body := w.Body.String()
-	if strings.Contains(body, "0001-") || strings.Contains(body, "lastSyncAt") || !strings.Contains(body, `"tasks":{"state":"unknown"}`) || !strings.Contains(body, `"lastSuccess"`) {
+	if strings.Contains(body, "0001-") || strings.Contains(body, "lastSyncAt") ||
+		!strings.Contains(body, `"tasks":{"state":"unknown"}`) ||
+		!strings.Contains(body, `"lastSuccess"`) {
 		t.Fatal(body)
 	}
 }

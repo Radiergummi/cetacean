@@ -323,7 +323,11 @@ func run(s settings) error {
 	if dataDirReady && (cfg.Snapshot || cfg.Timeline) {
 		clusterDir, err = swarmStorage(context.Background(), cfg.DataDir, dockerClient.SwarmInspect)
 		if err != nil {
-			slog.Warn("running without snapshot or timeline persistence until restart", "error", err)
+			slog.Warn(
+				"running without snapshot or timeline persistence until restart",
+				"error",
+				err,
+			)
 		}
 	}
 	snapshotPath := ""

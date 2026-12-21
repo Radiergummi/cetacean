@@ -12,7 +12,11 @@ import (
 type fakeEngine struct{}
 
 func (fakeEngine) RoundTrip(r *http.Request) (*http.Response, error) {
-	return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(r.URL.RequestURI()))}, nil
+	return &http.Response{
+		StatusCode: 200,
+		Header:     make(http.Header),
+		Body:       io.NopCloser(strings.NewReader(r.URL.RequestURI())),
+	}, nil
 }
 
 func TestObserver(t *testing.T) {

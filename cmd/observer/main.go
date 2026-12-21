@@ -13,7 +13,9 @@ import (
 	"time"
 )
 
-var inventory = regexp.MustCompile(`^/(v[0-9]+\.[0-9]+/)?(_ping|version|events|(nodes|services|tasks|configs|secrets|networks|volumes)(/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)?)$`)
+var inventory = regexp.MustCompile(
+	`^/(v[0-9]+\.[0-9]+/)?(_ping|version|events|(nodes|services|tasks|configs|secrets|networks|volumes)(/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)?)$`,
+)
 
 func observer(transport http.RoundTripper) http.Handler {
 	upstream := &url.URL{Scheme: "http", Host: "docker"}
@@ -27,7 +29,10 @@ func observer(transport http.RoundTripper) http.Handler {
 		},
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if (r.Method != http.MethodGet && r.Method != http.MethodHead) || !inventory.MatchString(r.URL.EscapedPath()) || r.Header.Get("Upgrade") != "" || r.ContentLength != 0 {
+		if (r.Method != http.MethodGet && r.Method != http.MethodHead) ||
+			!inventory.MatchString(r.URL.EscapedPath()) ||
+			r.Header.Get("Upgrade") != "" ||
+			r.ContentLength != 0 {
 			http.Error(w, "outside observer policy", http.StatusForbidden)
 			return
 		}
@@ -43,6 +48,11 @@ func main() {
 		},
 		ResponseHeaderTimeout: 2 * time.Minute,
 	}
-	server := http.Server{Addr: ":2375", Handler: observer(transport), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
+	server := http.Server{
+		Addr:              ":2375",
+		Handler:           observer(transport),
+		ReadHeaderTimeout: 5 * time.Second,
+		IdleTimeout:       time.Minute,
+	}
 	log.Fatal(server.ListenAndServe())
 }

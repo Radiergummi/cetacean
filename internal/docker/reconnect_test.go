@@ -2,10 +2,11 @@ package docker
 
 import (
 	"context"
-	"github.com/radiergummi/cetacean/internal/cache"
 	"testing"
 	"testing/synctest"
 	"time"
+
+	"github.com/radiergummi/cetacean/internal/cache"
 )
 
 func TestReconnectRate(t *testing.T) {

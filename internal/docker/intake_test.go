@@ -2,6 +2,7 @@ package docker
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -25,7 +26,7 @@ func TestBoundedIntake(t *testing.T) {
 			t.Fatal("blocked consumer stalled reader")
 		}
 		input <- events.Message{}
-		if <-done != errOverflow || context.Cause(ctx) != errOverflow {
+		if !errors.Is(<-done, errOverflow) || !errors.Is(context.Cause(ctx), errOverflow) {
 			t.Fatal("overflow did not interrupt the generation")
 		}
 		if time.Since((<-q).received) != time.Second {

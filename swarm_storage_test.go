@@ -13,7 +13,11 @@ import (
 func TestSwarmStorage(t *testing.T) {
 	root := t.TempDir()
 	resolve := func(id string, err error) string {
-		dir, e := swarmStorage(t.Context(), root, func(context.Context) (swarm.Swarm, error) { return swarm.Swarm{ID: id}, err })
+		dir, e := swarmStorage(
+			t.Context(),
+			root,
+			func(context.Context) (swarm.Swarm, error) { return swarm.Swarm{ID: id}, err },
+		)
 		if (e != nil) != (err != nil || id == "") {
 			t.Fatalf("id %q: %v", id, e)
 		}
@@ -43,7 +47,11 @@ func TestSwarmStorage(t *testing.T) {
 func TestManagerRescheduleHistory(t *testing.T) {
 	original := t.TempDir()
 	for i, dir := range []string{original, t.TempDir(), original} {
-		path, err := swarmStorage(t.Context(), dir, func(context.Context) (swarm.Swarm, error) { return swarm.Swarm{ID: "same"}, nil })
+		path, err := swarmStorage(
+			t.Context(),
+			dir,
+			func(context.Context) (swarm.Swarm, error) { return swarm.Swarm{ID: "same"}, nil },
+		)
 		if err != nil {
 			t.Fatal(err)
 		}

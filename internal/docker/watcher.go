@@ -296,7 +296,8 @@ func reconnectDelay(base, lifetime time.Duration) (time.Duration, time.Duration)
 		base = time.Second
 	}
 	// Keep a floor even at the cap so failures cannot spin.
-	return base - rand.N(base/5), min(base*2, maxBackoff)
+	jitter := rand.N(base / 5) //nolint:gosec // Non-security retry jitter.
+	return base - jitter, min(base*2, maxBackoff)
 }
 
 // eventsSince is where a stream subscribed after a sync starts: before the sync
@@ -512,7 +513,7 @@ func (w *Watcher) watchEvents(ctx context.Context, since time.Time, synced bool)
 		stop(nil)
 		w.watching.Store(false)
 		if err := <-finished; err != nil && !errors.Is(err, context.Canceled) {
-			slog.Warn("event stream ended", "error", err)
+			slog.WarnContext(ctx, "event stream ended", "error", err)
 		}
 	}()
 

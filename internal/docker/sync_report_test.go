@@ -37,12 +37,14 @@ func TestResourceSyncRecovery(t *testing.T) {
 				mc.listErrors[kind] = context.DeadlineExceeded
 			}
 			partial := syncAll()
-			if partial.Resources["nodes"].State != "fresh" || !partial.LastComplete.Equal(before.LastComplete) {
+			if partial.Resources["nodes"].State != "fresh" ||
+				!partial.LastComplete.Equal(before.LastComplete) {
 				t.Fatalf("partial sweep: %+v", partial)
 			}
 			for _, kind := range syncedResources[1:] {
 				got := partial.Resources[kind]
-				if got.State != name || got.LastAttempt.IsZero() || !got.LastSuccess.Equal(before.LastComplete) {
+				if got.State != name || got.LastAttempt.IsZero() ||
+					!got.LastSuccess.Equal(before.LastComplete) {
 					t.Fatalf("%s: %+v", kind, got)
 				}
 			}
@@ -58,7 +60,8 @@ func TestResourceSyncRecovery(t *testing.T) {
 			if err := w.reconcileTasks(t.Context(), TaskScope{}); err != nil {
 				t.Fatal(err)
 			}
-			if _, r := w.SyncHealth(); r.Resources["tasks"].State != "fresh" || !r.LastComplete.Equal(before.LastComplete) {
+			if _, r := w.SyncHealth(); r.Resources["tasks"].State != "fresh" ||
+				!r.LastComplete.Equal(before.LastComplete) {
 				t.Fatal("task poll should only refresh tasks")
 			}
 			clear(mc.listErrors)
@@ -67,7 +70,8 @@ func TestResourceSyncRecovery(t *testing.T) {
 				t.Fatal("empty list should be authoritative")
 			}
 			for _, kind := range syncedResources {
-				if recovered.Resources[kind].State != "fresh" || partial.Resources[kind].State == "fresh" && kind != "nodes" {
+				if recovered.Resources[kind].State != "fresh" ||
+					partial.Resources[kind].State == "fresh" && kind != "nodes" {
 					t.Fatalf("bad report for %s", kind)
 				}
 			}
@@ -87,7 +91,8 @@ func TestObservationBoundary(t *testing.T) {
 		t.Fatal("coverage during gap")
 	}
 	w.startWatching(time.Time{})
-	if _, next := w.SyncHealth(); next.WatchingSince == nil || next.WatchingSince == first.WatchingSince {
+	if _, next := w.SyncHealth(); next.WatchingSince == nil ||
+		next.WatchingSince == first.WatchingSince {
 		t.Fatal("coverage spans disconnect")
 	}
 }

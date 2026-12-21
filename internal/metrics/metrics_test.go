@@ -237,7 +237,12 @@ func TestResourceSyncMetrics(t *testing.T) {
 			if family == nil {
 				t.Fatalf("missing %s", name)
 			}
-			if got := findGaugeValue(family, map[string]string{"resource": "tasks"}); got != float64(want) {
+			if got := findGaugeValue(
+				family,
+				map[string]string{"resource": "tasks"},
+			); got != float64(
+				want,
+			) {
 				t.Errorf("%s = %v, want %d", name, got, want)
 			}
 		}

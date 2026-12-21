@@ -215,7 +215,11 @@ func NewHealthResponse(status string, level config.OperationsLevel) HealthRespon
 // withWatcher attaches the cache-freshness report.
 func (h HealthResponse) withWatcher(connected bool, report cache.SyncReport) HealthResponse {
 	lastSync := report.LastComplete
-	watcher := &WatcherHealth{Connected: connected, Resources: report.Resources, WatchingSince: report.WatchingSince}
+	watcher := &WatcherHealth{
+		Connected:     connected,
+		Resources:     report.Resources,
+		WatchingSince: report.WatchingSince,
+	}
 
 	if !lastSync.IsZero() {
 		age := time.Since(lastSync).Seconds()
