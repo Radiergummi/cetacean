@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 /** The watcher block of GET /-/health. Absent when no watcher is attached. */
 interface WatcherHealth {
   connected: boolean;
+  resources?: Record<string, { state: "fresh" | "stale" | "unknown" }>;
   lastSyncAt?: string;
   lastSyncAgeSeconds?: number;
 }
@@ -11,6 +12,8 @@ interface WatcherHealth {
 export interface ClusterFreshness {
   /** Whether Cetacean is still tracking the cluster. */
   tracking: boolean;
+  unknown: string[];
+  stale: string[];
 
   lastSyncAgeSeconds: number | undefined;
 }
@@ -25,9 +28,10 @@ const clusterFreshnessQueryKey = ["cluster-freshness"] as const;
  * A failed or unrecognised response reports `tracking: true`: warn about known
  * staleness, not about a failed poll.
  */
-export function useClusterFreshness(): ClusterFreshness {
+export function useClusterFreshness({ poll = false } = {}): ClusterFreshness {
   const { data } = useQuery({
     queryKey: clusterFreshnessQueryKey,
+    enabled: poll,
     queryFn: async (): Promise<WatcherHealth | null> => {
       const response = await fetch(apiPath("/-/health"), {
         headers: { Accept: "application/json" },
@@ -46,11 +50,17 @@ export function useClusterFreshness(): ClusterFreshness {
   });
 
   if (!data) {
-    return { tracking: true, lastSyncAgeSeconds: undefined };
+    return { tracking: true, unknown: [], stale: [], lastSyncAgeSeconds: undefined };
   }
+
+  const resources = Object.entries(data.resources ?? {});
+  const names = (state: "unknown" | "stale") =>
+    resources.filter(([, entry]) => entry.state === state).map(([name]) => name);
 
   return {
     tracking: data.connected,
+    unknown: names("unknown"),
+    stale: names("stale"),
     lastSyncAgeSeconds: data.lastSyncAgeSeconds,
   };
 }

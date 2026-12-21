@@ -190,9 +190,15 @@ indicator reports:
 | -------------------------------------------- | ----------------------------------------------------------- |
 | `cetacean_watcher_connected`                 | `1` while the Docker event stream is up, `0` while retrying |
 | `cetacean_cache_last_sync_timestamp_seconds` | When the last full sync with Docker succeeded               |
-| `cetacean_cache_sync_failures_total`         | Full syncs that failed                                      |
+| `cetacean_cache_sync_failures_total`         | Sweeps that missed at least one list                        |
 
-Alert on the first, since a frozen dashboard is worse than a missing one:
+A connected stream can coexist with a failed list. Alert on `cetacean_resource_sync_success == 0`
+to identify affected resource types by the `resource` label. The series appears after the first attempt.
+Compare `cetacean_resource_last_attempt_timestamp_seconds` with
+`cetacean_resource_last_success_timestamp_seconds` to see how long verification has failed.
+A last success of zero means no list has been verified since startup.
+
+Alert on stream disconnection too, since a frozen dashboard is worse than a missing one:
 
 ```yaml
 - alert: CetaceanLostDocker

@@ -31,7 +31,7 @@ func (h *Handlers) HandleHealth(w http.ResponseWriter, r *http.Request) {
 	body := NewHealthResponse(status, h.operationsLevel)
 
 	if h.liveness != nil {
-		body = body.withWatcher(h.liveness.Liveness())
+		body = body.withWatcher(h.liveness.SyncHealth())
 	}
 
 	writeJSON(w, body)

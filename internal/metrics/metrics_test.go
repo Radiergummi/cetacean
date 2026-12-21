@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"testing"
+	"time"
 
 	dto "github.com/prometheus/client_model/go"
 )
@@ -212,4 +213,33 @@ func matchLabels(pairs []*dto.LabelPair, expected map[string]string) bool {
 	}
 
 	return true
+}
+
+func TestResourceSyncMetrics(t *testing.T) {
+	for _, step := range []struct{ attempt, success, ok int64 }{
+		{10, 0, 0}, {20, 20, 1}, {30, 20, 0}, {40, 40, 1},
+	} {
+		var success time.Time
+		if step.success != 0 {
+			success = time.Unix(step.success, 0)
+		}
+		RecordResourceSync("tasks", time.Unix(step.attempt, 0), success, step.ok == 1)
+		families, err := Registry.Gather()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for name, want := range map[string]int64{
+			"cetacean_resource_last_attempt_timestamp_seconds": step.attempt,
+			"cetacean_resource_last_success_timestamp_seconds": step.success,
+			"cetacean_resource_sync_success":                   step.ok,
+		} {
+			family := findMetricFamily(families, name)
+			if family == nil {
+				t.Fatalf("missing %s", name)
+			}
+			if got := findGaugeValue(family, map[string]string{"resource": "tasks"}); got != float64(want) {
+				t.Errorf("%s = %v, want %d", name, got, want)
+			}
+		}
+	}
 }

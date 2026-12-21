@@ -14,6 +14,7 @@ import {
 } from "../components/metrics";
 import PageHeader from "../components/PageHeader";
 import RecommendationSummary from "../components/RecommendationSummary";
+import { useClusterFreshness } from "../hooks/useClusterFreshness";
 import { useDebouncedInvalidation } from "../hooks/useDebouncedInvalidation";
 import { isPrometheusReady, useMonitoringStatus } from "../hooks/useMonitoringStatus";
 import { stackResourceCharts } from "../lib/stackQueries";
@@ -55,6 +56,13 @@ export default function ClusterOverview() {
     timelineKeys: [["history"]],
     delay: 2_000,
   });
+
+  const { unknown, stale } = useClusterFreshness();
+  function coverage(...kinds: string[]) {
+    if (kinds.some((kind) => unknown.includes(kind))) return "Unknown";
+    if (kinds.some((kind) => stale.includes(kind))) return "Stale";
+    return undefined;
+  }
 
   const monitoring = useMonitoringStatus();
   const hasPrometheus = isPrometheusReady(monitoring);
@@ -105,6 +113,7 @@ export default function ClusterOverview() {
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <HealthCard
           label="Nodes"
+          coverage={coverage("nodes")}
           primary={`${snapshot.nodesReady}/${snapshot.nodeCount} ready`}
           secondary={
             [
@@ -119,11 +128,13 @@ export default function ClusterOverview() {
         />
         <HealthCard
           label="Managers"
+          coverage={coverage("nodes")}
           to="/nodes"
           {...describeQuorum(snapshot.quorum)}
         />
         <HealthCard
           label="Services"
+          coverage={coverage("services", "tasks")}
           primary={`${snapshot.servicesConverged}/${snapshot.serviceCount} converged`}
           secondary={
             snapshot.servicesDegraded > 0 ? `${snapshot.servicesDegraded} degraded` : "all healthy"
@@ -133,6 +144,7 @@ export default function ClusterOverview() {
         />
         <HealthCard
           label="Failed Tasks"
+          coverage={coverage("tasks")}
           primary={String(tasksFailed)}
           secondary={tasksFailed > 0 ? "needs attention" : "none"}
           status={tasksFailed > 0 ? "red" : "neutral"}
@@ -141,6 +153,7 @@ export default function ClusterOverview() {
         />
         <HealthCard
           label="Tasks"
+          coverage={coverage("tasks", "services")}
           primary={`${tasksRunning} running`}
           secondary={`${snapshot.taskCount} total · ${snapshot.stackCount} stacks`}
           status="neutral"
@@ -228,6 +241,7 @@ export function describeQuorum({ managers, reachable, size, held, canLose }: Man
 }
 
 function HealthCard({
+  coverage,
   label,
   primary,
   secondary,
@@ -235,6 +249,7 @@ function HealthCard({
   delta,
   to,
 }: {
+  coverage: "Unknown" | "Stale" | undefined;
   label: string;
   primary: string;
   secondary: string;
@@ -245,7 +260,7 @@ function HealthCard({
   return (
     <Link
       to={to}
-      data-status={status}
+      data-status={coverage ? "amber" : status}
       className="group block cursor-pointer rounded-lg border bg-card p-5 transition-all hover:border-foreground/20 hover:shadow-sm data-[status=amber]:border-status-warning/30 data-[status=amber]:bg-status-warning/5 data-[status=green]:border-status-ok/30 data-[status=green]:bg-status-ok/5 data-[status=red]:border-status-danger/30 data-[status=red]:bg-status-danger/5"
     >
       <div className="mb-1.5 text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -253,9 +268,9 @@ function HealthCard({
       </div>
       <div className="flex items-center gap-2">
         <span className="text-2xl font-semibold tabular-nums group-data-[status=amber]:text-status-warning group-data-[status=green]:text-status-ok group-data-[status=red]:text-status-danger">
-          {primary}
+          {coverage ?? primary}
         </span>
-        {delta != null && delta !== 0 && (
+        {!coverage && delta != null && delta !== 0 && (
           <span
             data-negative={delta < 0 || undefined}
             className="flex items-center gap-0.5 text-xs font-medium text-status-danger data-negative:text-status-ok"
@@ -265,7 +280,9 @@ function HealthCard({
           </span>
         )}
       </div>
-      <div className="mt-1 text-xs text-muted-foreground">{secondary}</div>
+      <div className="mt-1 text-xs text-muted-foreground">
+        {coverage ? "Open last known data" : secondary}
+      </div>
     </Link>
   );
 }

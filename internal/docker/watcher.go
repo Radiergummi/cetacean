@@ -140,8 +140,9 @@ type Watcher struct {
 	refreshWaiting atomic.Int32
 
 	// Whether the watcher is still tracking the cluster. See Liveness.
-	connected atomic.Bool
-	lastSync  atomic.Int64 // UnixNano; zero until the first sync
+	connected       atomic.Bool
+	report          atomic.Pointer[cache.SyncReport]
+	hasSnapshotData atomic.Bool
 }
 
 // setConnected records reachability for both /-/health and /-/metrics.
@@ -150,19 +151,14 @@ func (w *Watcher) setConnected(connected bool) {
 	metrics.SetWatcherConnected(connected)
 }
 
-// Liveness reports whether the event stream is established, and when a full
-// sync last reached the engine (zero before the first). Safe from any
-// goroutine.
-func (w *Watcher) Liveness() (connected bool, lastSync time.Time) {
-	if nanos := w.lastSync.Load(); nanos != 0 {
-		lastSync = time.Unix(0, nanos)
-	}
-
-	return w.connected.Load(), lastSync
+// Liveness reports stream connectivity and the last complete sweep.
+func (w *Watcher) Liveness() (bool, time.Time) {
+	connected, report := w.SyncHealth()
+	return connected, report.LastComplete
 }
 
 func NewWatcher(client DockerClient, store Store, snapshotPath string) *Watcher {
-	return &Watcher{
+	w := &Watcher{
 		client:       client,
 		store:        store,
 		ready:        make(chan struct{}),
@@ -175,6 +171,8 @@ func NewWatcher(client DockerClient, store Store, snapshotPath string) *Watcher 
 
 		resyncRequests: make(chan chan error),
 	}
+	w.report.Store(initialReport())
+	return w
 }
 
 // SetTaskPollInterval sets how often the event loop re-lists every task, zero
@@ -246,7 +244,7 @@ func (w *Watcher) Ready() <-chan struct{} {
 // nothing newer than the snapshot it was loaded from.
 func (w *Watcher) Run(ctx context.Context) {
 	defer func() {
-		if w.lastSync.Load() != 0 {
+		if w.hasSnapshotData.Load() {
 			w.writeSnapshot()
 		}
 	}()
@@ -346,7 +344,8 @@ func (w *Watcher) syncLocked(ctx context.Context) error {
 	data, err := w.client.FullSync(ctx)
 	if err != nil {
 		slog.ErrorContext(ctx, "full sync failed", "error", err)
-		metrics.RecordSyncFailure()
+		// No lists are committed when the whole sweep is rejected.
+		w.recordSweep(cache.FullSyncData{}, time.Now())
 
 		return err
 	}
@@ -355,12 +354,12 @@ func (w *Watcher) syncLocked(ctx context.Context) error {
 
 	w.store.ReplaceAll(data)
 	metrics.ObserveSyncDuration(done.Sub(start).Seconds())
-	metrics.RecordSyncSuccess(done)
-	w.lastSync.Store(done.UnixNano())
+	w.recordSweep(data, done)
+	w.hasSnapshotData.Store(true)
 
 	snap := w.store.Snapshot()
 	slog.InfoContext(ctx,
-		"full sync complete",
+		"reconciliation finished",
 		"nodes",
 		snap.NodeCount,
 		"services",
@@ -804,7 +803,10 @@ func (w *Watcher) reconcileScopes(ctx context.Context, scopes []TaskScope) {
 // reconcileTasks re-lists a scope's tasks and applies the difference: SetTask
 // announces only a real change, and a cached task the list lacks is gone.
 // Callers run it on the event loop, so nothing else applies meanwhile.
-func (w *Watcher) reconcileTasks(ctx context.Context, scope TaskScope) error {
+func (w *Watcher) reconcileTasks(ctx context.Context, scope TaskScope) (err error) {
+	if scope == (TaskScope{}) {
+		defer func() { w.recordLists(map[string]bool{"tasks": err == nil}, time.Now()) }()
+	}
 	ctx, cancel := context.WithTimeout(ctx, taskListTimeout)
 	defer cancel()
 

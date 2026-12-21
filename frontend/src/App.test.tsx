@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("./components/ConnectionStatus", () => ({ default: () => null }));
+vi.mock("./components/ConnectionStatus", () => ({
+  default: () => null,
+  ResourceSyncWarning: () => null,
+}));
 vi.mock("./components/AtomFeedLink", () => ({ default: () => null }));
 vi.mock("./components/Footer", () => ({ default: () => null }));
 vi.mock("./components/ThemeToggle", () => ({ default: () => null }));

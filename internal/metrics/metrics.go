@@ -102,6 +102,19 @@ var (
 		},
 	)
 
+	resourceLastAttempt = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+		Name: "cetacean_resource_last_attempt_timestamp_seconds",
+		Help: "Unix timestamp of the last completed reconciliation attempt by resource.",
+	}, []string{"resource"})
+	resourceLastSuccess = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+		Name: "cetacean_resource_last_success_timestamp_seconds",
+		Help: "Unix timestamp of the last applied cluster-wide list, zero if unknown.",
+	}, []string{"resource"})
+	resourceSyncOK = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+		Name: "cetacean_resource_sync_success",
+		Help: "Whether the last cluster-wide list was applied (1) or failed (0).",
+	}, []string{"resource"})
+
 	cacheLastSyncTimestampSeconds = prometheus.NewGauge(
 		prometheus.GaugeOpts{
 			Name: "cetacean_cache_last_sync_timestamp_seconds",
@@ -172,6 +185,7 @@ func init() {
 	Registry.MustRegister(cacheResources)
 	Registry.MustRegister(cacheSyncDurationSeconds)
 	Registry.MustRegister(watcherConnected)
+	Registry.MustRegister(resourceLastAttempt, resourceLastSuccess, resourceSyncOK)
 	Registry.MustRegister(cacheLastSyncTimestampSeconds)
 	Registry.MustRegister(cacheSyncFailuresTotal)
 	Registry.MustRegister(cacheMutationsTotal)
@@ -241,12 +255,12 @@ func SetWatcherConnected(connected bool) {
 	watcherConnected.Set(0)
 }
 
-// RecordSyncSuccess stamps the time of a full sync that reached the engine.
+// RecordSyncSuccess stamps the time of a full sync that updated every list.
 func RecordSyncSuccess(at time.Time) {
 	cacheLastSyncTimestampSeconds.Set(float64(at.Unix()))
 }
 
-// RecordSyncFailure counts a full sync that did not reach the engine.
+// RecordSyncFailure counts a full sync that missed at least one list.
 func RecordSyncFailure() {
 	cacheSyncFailuresTotal.Inc()
 }
@@ -277,4 +291,19 @@ func SetRecommendationCounts(critical, warning, info int) {
 // Handler returns an http.Handler that serves metrics from the custom registry.
 func Handler() http.Handler {
 	return promhttp.HandlerFor(Registry, promhttp.HandlerOpts{})
+}
+
+// RecordResourceSync only accepts the fixed resource names from the watcher.
+func RecordResourceSync(name string, attempt, success time.Time, ok bool) {
+	resourceLastAttempt.WithLabelValues(name).Set(float64(attempt.Unix()))
+	var stamp float64
+	if !success.IsZero() {
+		stamp = float64(success.Unix())
+	}
+	resourceLastSuccess.WithLabelValues(name).Set(stamp)
+	var value float64
+	if ok {
+		value = 1
+	}
+	resourceSyncOK.WithLabelValues(name).Set(value)
 }

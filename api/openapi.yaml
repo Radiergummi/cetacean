@@ -168,10 +168,29 @@ paths:
                       connected:
                         type: boolean
                         description: Whether the Docker event stream is established.
+                      resources:
+                        type: object
+                        description: Latest cluster-wide list outcome by resource type, independent of stream connectivity.
+                        additionalProperties:
+                          type: object
+                          required: [state]
+                          properties:
+                            state:
+                              type: string
+                              enum: [unknown, fresh, stale]
+                              description: No verified list yet, last list applied, or last list failed after earlier success.
+                            lastAttempt:
+                              type: string
+                              format: date-time
+                              description: Completion time of the latest attempt, absent before the first attempt.
+                            lastSuccess:
+                              type: string
+                              format: date-time
+                              description: Last applied list, absent until a list succeeds.
                       lastSyncAt:
                         type: string
                         format: date-time
-                        description: When a full sync last reached the engine. Absent before the first one succeeds.
+                        description: When all lists last succeeded in one sweep. Absent until then.
                       lastSyncAgeSeconds:
                         type: number
                         description: Seconds since that sync. Compare against the five-minute re-sync interval.

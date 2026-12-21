@@ -171,7 +171,8 @@ type HealthResponse struct {
 // "ok" while Connected is false: the container healthcheck polls /-/ready, and
 // restarting over an engine outage fixes nothing.
 type WatcherHealth struct {
-	Connected bool `json:"connected"`
+	Resources map[string]cache.ResourceSync `json:"resources"`
+	Connected bool                          `json:"connected"`
 
 	// Absent before the first sync succeeds.
 	LastSyncAt         *time.Time `json:"lastSyncAt,omitempty"`
@@ -211,8 +212,9 @@ func NewHealthResponse(status string, level config.OperationsLevel) HealthRespon
 }
 
 // withWatcher attaches the cache-freshness report.
-func (h HealthResponse) withWatcher(connected bool, lastSync time.Time) HealthResponse {
-	watcher := &WatcherHealth{Connected: connected}
+func (h HealthResponse) withWatcher(connected bool, report cache.SyncReport) HealthResponse {
+	lastSync := report.LastComplete
+	watcher := &WatcherHealth{Connected: connected, Resources: report.Resources}
 
 	if !lastSync.IsZero() {
 		age := time.Since(lastSync).Seconds()

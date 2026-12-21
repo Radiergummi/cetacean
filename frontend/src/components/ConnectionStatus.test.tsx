@@ -1,5 +1,5 @@
 import { ConnectionProvider } from "../hooks/useResourceStream";
-import ConnectionStatus from "./ConnectionStatus";
+import ConnectionStatus, { ResourceSyncWarning } from "./ConnectionStatus";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -146,4 +146,26 @@ describe("ConnectionStatus cluster freshness", () => {
       expect.toSatisfy((milliseconds: number) => milliseconds > 240_000),
     );
   });
+});
+
+it("distinguishes unverified and stale lists while events are live", async () => {
+  stubHealth({
+    connected: true,
+    resources: {
+      tasks: { state: "unknown" },
+      services: { state: "stale" },
+      nodes: { state: "fresh" },
+    },
+  });
+  render(
+    <>
+      <ConnectionStatus />
+      <ResourceSyncWarning />
+    </>,
+    { wrapper: createWrapper(true, null) },
+  );
+  expect(await screen.findByText("Partial")).toBeInTheDocument();
+  expect(screen.getByText(/Unverified lists \(tasks\)/)).toBeInTheDocument();
+  expect(screen.getByText(/Last known data \(services\)/)).toBeInTheDocument();
+  expect(screen.queryByText("Live")).toBeNull();
 });

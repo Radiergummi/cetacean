@@ -8,10 +8,12 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	json "github.com/goccy/go-json"
 
 	"github.com/radiergummi/cetacean/internal/api/problem"
+	"github.com/radiergummi/cetacean/internal/cache"
 )
 
 type cancelledResyncer struct{}
@@ -78,5 +80,26 @@ func TestHandleResyncAnswersAFailedSweepWithProblemDetails(t *testing.T) {
 		if problem.Detail != tc.err.Error() {
 			t.Errorf("%s: detail = %q, want %q", tc.name, problem.Detail, tc.err.Error())
 		}
+	}
+}
+
+type partialHealth struct{}
+
+func (partialHealth) SyncHealth() (bool, cache.SyncReport) {
+	return true, cache.SyncReport{Resources: map[string]cache.ResourceSync{
+		"tasks": {State: "unknown"},
+		"nodes": {State: "fresh", LastAttempt: time.Unix(100, 0), LastSuccess: time.Unix(100, 0)},
+	}}
+}
+
+func TestHealthPartialSync(t *testing.T) {
+	ready := make(chan struct{})
+	close(ready)
+	h := Handlers{ready: ready, liveness: partialHealth{}}
+	w := httptest.NewRecorder()
+	h.HandleHealth(w, httptest.NewRequest(http.MethodGet, "/-/health", nil))
+	body := w.Body.String()
+	if strings.Contains(body, "0001-") || strings.Contains(body, "lastSyncAt") || !strings.Contains(body, `"tasks":{"state":"unknown"}`) || !strings.Contains(body, `"lastSuccess"`) {
+		t.Fatal(body)
 	}
 }

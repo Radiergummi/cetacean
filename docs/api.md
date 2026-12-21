@@ -1158,8 +1158,20 @@ declaring each one.
 
 `GET /-/health` carries `status`, `version`, `commit`, `buildDate`, and the configured `operationsLevel`, and a
 `watcher` object reporting whether Cetacean is still tracking the cluster: `connected` for the Docker event
-stream, and `lastSyncAt` / `lastSyncAgeSeconds` for the last successful read. `/-/metrics` carries the same as
+stream, and `lastSyncAt` / `lastSyncAgeSeconds` for the last sweep that updated every list. `/-/metrics` carries the same as
 `cetacean_watcher_connected`, `cetacean_cache_last_sync_timestamp_seconds` and `cetacean_cache_sync_failures_total`.
+
+`watcher.resources` reports each cluster-wide list separately. For example, `watcher.resources.tasks`
+gives the completion time of the latest attempt (`lastAttempt`) and the last applied list (`lastSuccess`).
+Each timestamp is absent until that event occurs.
+
+| State | Meaning |
+| --- | --- |
+| `unknown` | No verified list since startup. An empty view cannot establish a count of zero. |
+| `fresh` | The latest list succeeded, even if empty. Check its age and stream connectivity separately. |
+| `stale` | The latest attempt failed. Previously observed data may be out of date. |
+
+A cluster-wide task poll updates tasks alone. A service-specific poll cannot verify the entire task list.
 
 ### Writes
 
