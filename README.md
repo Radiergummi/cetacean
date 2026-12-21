@@ -32,7 +32,7 @@ database, no agents on worker nodes, no configuration required.
 ## Quick start
 
 Run on a manager and restrict port 9000 to trusted users. The dashboard allows anonymous access by default.
-Even with `:ro`, the Docker socket permits API writes. For a local read-only setup, see [Compose](compose.observer.yaml).
+Even with `:ro`, the Docker socket permits API writes. See the [read-only example](compose.observer.yaml).
 
 ```bash
 docker run -d --name cetacean \

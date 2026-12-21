@@ -1,25 +1,37 @@
 # On a manager, run docker compose -f compose.observer.yaml up --build
-# and open http://127.0.0.1:9000. Only the proxy mounts the manager socket.
-# Keep its network private. Inventory includes service environment variables
-# and configs. This profile supports inventory and events, without persistence,
-# logs, Swarm inspection, disk usage, shells, or writes.
+# and open http://127.0.0.1:9000. Keep the proxy network private.
+# Reads include service specs, configs and logs. Swarm inspection, disk
+# usage, shells and writes are blocked. Storage needs Swarm inspection.
 services:
-  observer:
-    build: ./cmd/observer
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy@sha256:2cfd6b651b35e7721f16a1c7920e2892ba1d24f534c66395881e3777b6335774
     networks: [engine]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     read_only: true
+    tmpfs:
+      - /tmp
+      - /run
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+    environment:
+      POST: "0"
+      EVENTS: "1"
+      NODES: "1"
+      SERVICES: "1"
+      TASKS: "1"
+      CONFIGS: "1"
+      SECRETS: "1"
+      NETWORKS: "1"
+      VOLUMES: "1"
   cetacean:
     build: .
-    depends_on: [observer]
+    depends_on: [socket-proxy]
     networks: [default, engine]
     ports:
       - "127.0.0.1:9000:9000"
     environment:
-      CETACEAN_DOCKER_HOST: tcp://observer:2375
+      CETACEAN_DOCKER_HOST: tcp://socket-proxy:2375
       CETACEAN_OPERATIONS_LEVEL: "0"
       CETACEAN_SNAPSHOT: "false"
       CETACEAN_TIMELINE: "false"
