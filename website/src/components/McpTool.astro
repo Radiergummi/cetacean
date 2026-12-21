@@ -1,7 +1,7 @@
 ---
 import ReferenceEntry from "./ReferenceEntry.astro";
 import ReferenceFacts from "./ReferenceFacts.astro";
-import {operationsLevels} from "@/lib/docs";
+import { operationsLevels } from "@/lib/docs";
 
 /**
  * One tool on the MCP catalog, in the card the configuration and error
@@ -25,30 +25,30 @@ import {operationsLevels} from "@/lib/docs";
  * introduce rather than the smaller type a settings card uses.
  */
 interface Props {
-    name: string;
-    level: 0 | 1 | 2 | 3;
+  name: string;
+  level: 0 | 1 | 2 | 3;
 }
 
-const {name, level} = Astro.props;
+const { name, level } = Astro.props;
 ---
-<ReferenceEntry
-    id={name}
-    anchor
->
-    <h4 slot="heading" class="code-heading m-0 text-base font-semibold">
-        <code>{name}</code>
-    </h4>
 
-    <slot />
+<ReferenceEntry id={name} anchor>
+  <h4 slot="heading" class="code-heading m-0 text-base font-semibold">
+    <code>{name}</code>
+  </h4>
 
-    <ReferenceFacts slot="facts">
-        <dt class="font-medium">arguments</dt>
-        <dd class="*:first:mt-0 *:last:mb-0"><slot name="arguments" /></dd>
+  <slot />
 
-        <dt class="font-medium">level</dt>
-        <dd>
-            <span class="font-mono tabular-nums slashed-zero">{level}</span>{" "}
-            (<span class="capitalize">{operationsLevels[level]}</span>)
-        </dd>
-    </ReferenceFacts>
+  <ReferenceFacts slot="facts">
+    <dt class="font-medium">arguments</dt>
+    <dd class="*:first:mt-0 *:last:mb-0">
+      <slot name="arguments" />
+    </dd>
+
+    <dt class="font-medium">level</dt>
+    <dd>
+      <span class="font-mono tabular-nums slashed-zero">{level}</span> (
+      <span class="capitalize">{operationsLevels[level]}</span>)
+    </dd>
+  </ReferenceFacts>
 </ReferenceEntry>

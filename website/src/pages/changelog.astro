@@ -13,7 +13,7 @@ const renderer = new marked.Renderer();
 
 renderer.heading = function ({ text, depth }) {
   if (depth === 1) {
-      return "";
+    return "";
   }
 
   const slug = slugify(text);
@@ -27,6 +27,7 @@ renderer.heading = function ({ text, depth }) {
 
 const html = await marked(raw, { renderer });
 ---
+
 <DocsLayout
   title={title}
   description={description}
