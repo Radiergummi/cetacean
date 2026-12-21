@@ -1,0 +1,24 @@
+# Standalone Docker Compose on a manager. Keep the engine network private.
+services:
+  observer:
+    build: ./cmd/observer
+    networks: [engine]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  cetacean:
+    build: .
+    depends_on: [observer]
+    networks: [default, engine]
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      CETACEAN_DOCKER_HOST: tcp://observer:2375
+      CETACEAN_OPERATIONS_LEVEL: "0"
+      CETACEAN_SNAPSHOT: "false"
+      CETACEAN_TIMELINE: "false"
+networks:
+  engine:
+    internal: true
