@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"math/rand/v2"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -263,12 +264,18 @@ func (w *Watcher) Run(ctx context.Context) {
 		if ctx.Err() != nil {
 			return
 		}
+		started := time.Now()
 		w.watchEvents(ctx, since, synced)
-		slog.WarnContext(ctx, "event stream disconnected", "retry_in", backoff)
+		if ctx.Err() != nil {
+			return
+		}
+		delay, next := reconnectDelay(backoff, time.Since(started))
+		backoff = next
+		slog.WarnContext(ctx, "event stream disconnected", "retry_in", delay)
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(backoff):
+		case <-time.After(delay):
 		}
 		slog.InfoContext(ctx, "re-syncing after reconnect")
 		since = eventsSince()
@@ -276,11 +283,17 @@ func (w *Watcher) Run(ctx context.Context) {
 		if synced {
 			w.writeSnapshot()
 			w.startWatching(since)
-			backoff = 1 * time.Second // Reset on success.
-		} else {
-			backoff = min(backoff*2, maxBackoff)
 		}
 	}
+}
+
+// Repeated list successes say nothing about the stability of /events.
+func reconnectDelay(base, lifetime time.Duration) (time.Duration, time.Duration) {
+	if lifetime >= time.Minute {
+		base = time.Second
+	}
+	// Keep a floor even at the cap so failures cannot spin.
+	return base - rand.N(base/5), min(base*2, maxBackoff)
 }
 
 // eventsSince is where a stream subscribed after a sync starts: before the sync
