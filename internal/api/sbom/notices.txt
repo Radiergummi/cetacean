@@ -186,6 +186,7 @@ THE SOFTWARE.
 
 github.com/cenkalti/backoff/v7 v7.0.3
 https://github.com/cenkalti/backoff
+License: MIT
 
 The MIT License (MIT)
 
@@ -3424,7 +3425,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-github.com/klauspost/compress v1.20.5
+github.com/klauspost/compress v1.21.0
 https://github.com/klauspost/compress
 License: Apache-2.0
 
@@ -3736,7 +3737,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-github.com/mark3labs/mcp-go v1.9.0
+github.com/mark3labs/mcp-go v1.10.0
 https://github.com/mark3labs/mcp-go
 License: MIT
 
@@ -10608,7 +10609,7 @@ Some files carry the "BSD" license, noted at the top of each file:
 
 ------------------------------------------------------------------------------
 
-tailscale.com v1.106.4
+tailscale.com v1.106.7
 License: BSD-3-Clause
 
 BSD 3-Clause License
