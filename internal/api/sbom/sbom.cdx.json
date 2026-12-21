@@ -21,7 +21,7 @@
           "content": "72b9d5a8e892e23a9895e1ddf6f68a67e1cab477e59678092223a9369a09b23a"
         }
       ],
-      "purl": "pkg:golang/filippo.io/edwards25519@v1.2.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/filippo.io/edwards25519@v1.2.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -44,7 +44,7 @@
           "content": "7516847e96b6548e791309485bbda13111dd5a8b8979117b4cf62123e0144239"
         }
       ],
-      "purl": "pkg:golang/github.com/BurntSushi/toml@v1.6.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/BurntSushi/toml@v1.6.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/BurntSushi/toml",
@@ -73,7 +73,7 @@
           "content": "ffb26e9b7e9403a574e37b5067f7c4de37fe35ff609ffab15057dded045e332f"
         }
       ],
-      "purl": "pkg:golang/github.com/CycloneDX/cyclonedx-go@v0.12.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/CycloneDX/cyclonedx-go@v0.12.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/CycloneDX/cyclonedx-go",
@@ -102,7 +102,7 @@
           "content": "5656ca2a735f57c6c9cdeaa86b870e2aa3ba6d8af75a0299c4ef19d7afa1b0e3"
         }
       ],
-      "purl": "pkg:golang/github.com/beorn7/perks@v1.0.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/beorn7/perks@v1.0.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/beorn7/perks",
@@ -131,13 +131,22 @@
           "content": "a099570a60e07cd7066158b08a8cf5719d641de6de8cfe0e2df27f82a3105560"
         }
       ],
-      "purl": "pkg:golang/github.com/cenkalti/backoff/v7@v7.0.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v7@v7.0.3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/cenkalti/backoff",
           "type": "vcs"
         }
-      ]
+      ],
+      "evidence": {
+        "licenses": [
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      }
     },
     {
       "bom-ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?type=module",
@@ -151,7 +160,7 @@
           "content": "50bf35e7153d4aab059626f3ba08338d786883b6cbea85fd05b3599cbd9416fb"
         }
       ],
-      "purl": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/cespare/xxhash",
@@ -180,7 +189,7 @@
           "content": "deeec6dbf0b8205e6770dd82816173243c62eabd9870092b1f88ae856f547f0a"
         }
       ],
-      "purl": "pkg:golang/github.com/coder/websocket@v1.8.16?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/coder/websocket@v1.8.16?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/coder/websocket",
@@ -209,7 +218,7 @@
           "content": "b60e7221f225408af162dbbd6a3a98e365b79694b5f57a9dc5141e130606f0f2"
         }
       ],
-      "purl": "pkg:golang/github.com/containerd/errdefs@v1.0.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/containerd/errdefs@v1.0.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/containerd/errdefs",
@@ -238,7 +247,7 @@
           "content": "f48289d3a16fc8d95ec56ebdd035ee40dc76280d9c5095f1d79d57771dd93cf1"
         }
       ],
-      "purl": "pkg:golang/github.com/containerd/errdefs/pkg@v0.3.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/containerd/errdefs/pkg@v0.3.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/containerd/errdefs/pkg",
@@ -267,7 +276,7 @@
           "content": "cbc33beea2f1ca781aaf0805d86c8cf01364b3195cbe87e1e68ff8edc64d03eb"
         }
       ],
-      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.22.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.22.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/coreos/go-oidc",
@@ -296,7 +305,7 @@
           "content": "d788d3e548e86fae19a760f765c52275ac833285e292199837cc41c44b8f28f9"
         }
       ],
-      "purl": "pkg:golang/github.com/creachadair/msync@v0.10.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/creachadair/msync@v0.10.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/creachadair/msync",
@@ -325,7 +334,7 @@
           "content": "d085c2439838fd03071e46ab63387997ebbc4f7b7bdf333942f7eb0f2220c419"
         }
       ],
-      "purl": "pkg:golang/github.com/distribution/reference@v0.6.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/distribution/reference@v0.6.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/distribution/reference",
@@ -354,7 +363,7 @@
           "content": "0c15f4634cc08d96d2ae6d6ecce91daf5a2756084a69fb639525ade0015ec733"
         }
       ],
-      "purl": "pkg:golang/github.com/docker/docker@v28.5.2+incompatible?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/docker/docker@v28.5.2+incompatible?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/docker/docker",
@@ -383,7 +392,7 @@
           "content": "e92b117c975d3f6d9632b0a48f5f71f562a31034c1f9a86c7621987f498ddfd7"
         }
       ],
-      "purl": "pkg:golang/github.com/docker/go-connections@v0.7.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/docker/go-connections@v0.7.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/docker/go-connections",
@@ -412,7 +421,7 @@
           "content": "ebdaf15dc064dbb4af49a6b14ed2e1ffc9657070fcbd81d3ed649d459fe3bebe"
         }
       ],
-      "purl": "pkg:golang/github.com/docker/go-units@v0.5.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/docker/go-units@v0.5.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/docker/go-units",
@@ -441,7 +450,7 @@
           "content": "18ac4a76b9a4eb33dd6143d1e23810824292ba829c651bf445677d9e33456eb7"
         }
       ],
-      "purl": "pkg:golang/github.com/expr-lang/expr@v1.18.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/expr-lang/expr@v1.18.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/expr-lang/expr",
@@ -470,7 +479,7 @@
           "content": "dd8b548f7d99664a99b6ddec659b0296cca6c3f403b957e9361a00df5cde3917"
         }
       ],
-      "purl": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/felixge/httpsnoop",
@@ -499,7 +508,7 @@
           "content": "6f4fd4cc07fdc91e6b85fdd13e6f607f77a104fa5fd2864a223b692abc79f47a"
         }
       ],
-      "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.10.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.10.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/fsnotify/fsnotify",
@@ -528,7 +537,7 @@
           "content": "a100671404e935d63c8091d39dd0c3bf95e5e10a8d6b3e751b92cb10f8678374"
         }
       ],
-      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/fxamacker/cbor",
@@ -557,7 +566,7 @@
           "content": "c0ee87184f20f581345a6d1b0a9631c11cdf438f9f6c928e84beb87b90021822"
         }
       ],
-      "purl": "pkg:golang/github.com/gaissmai/bart@v0.29.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/gaissmai/bart@v0.29.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/gaissmai/bart",
@@ -586,7 +595,7 @@
           "content": "a4a7de4248a0d4d9a02b8849ad96172c46144577e8241eb52daaf0d2e216e206"
         }
       ],
-      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.9?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.9?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/go-jose/go-jose",
@@ -615,7 +624,7 @@
           "content": "5000c41260ca81f5dbb6718967dedb798e572e8f5979c846d67954e0a9d1ae41"
         }
       ],
-      "purl": "pkg:golang/github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/go-json-experiment/json",
@@ -644,7 +653,7 @@
           "content": "b46e3187dc8cb110808a874b553c72ae4cd267dfa8d0bd4a83ff9c3d571b3fff"
         }
       ],
-      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/go-logr/logr",
@@ -673,7 +682,7 @@
           "content": "8525b11e8a93816d92daa19cd0b4c0239eb7299e582984614f730529931b8da8"
         }
       ],
-      "purl": "pkg:golang/github.com/go-logr/stdr@v1.2.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/go-logr/stdr@v1.2.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/go-logr/stdr",
@@ -702,7 +711,7 @@
           "content": "a43fa85a8b808b3e32aeec1722dfe24fe94e31eca1af5693b71cda30ffd18152"
         }
       ],
-      "purl": "pkg:golang/github.com/goccy/go-json@v0.12.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/goccy/go-json@v0.12.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/goccy/go-json",
@@ -731,7 +740,7 @@
           "content": "4d44774e0b525439a38973a0000c9a65b62621e3f70cf9257778e028657c9974"
         }
       ],
-      "purl": "pkg:golang/github.com/godbus/dbus/v5@v5.2.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/godbus/dbus/v5@v5.2.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/godbus/dbus",
@@ -760,7 +769,7 @@
           "content": "7fea16b0c3a634f73c266107559232702ee10684311c7f6934a40e449368cec4"
         }
       ],
-      "purl": "pkg:golang/github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/golang/groupcache",
@@ -789,7 +798,7 @@
           "content": "095a502636200b855bcf17865477ef66bbf572da1808023cbdb974ec57319728"
         }
       ],
-      "purl": "pkg:golang/github.com/google/btree@v1.1.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/google/btree@v1.1.3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/google/btree",
@@ -818,7 +827,7 @@
           "content": "b66ad4a21af0a0b6594bf3f7c7b7b1d16015927124059338ea200b6dcaa8440f"
         }
       ],
-      "purl": "pkg:golang/github.com/google/jsonschema-go@v0.4.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/google/jsonschema-go@v0.4.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/google/jsonschema-go",
@@ -847,7 +856,7 @@
           "content": "348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d"
         }
       ],
-      "purl": "pkg:golang/github.com/google/uuid@v1.6.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/google/uuid",
@@ -876,7 +885,7 @@
           "content": "bf3953cf38b8b472dafc941d204e4b797c3a4845f9115561abf54fa8a1e728e9"
         }
       ],
-      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.34.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.34.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/grpc-ecosystem/grpc-gateway",
@@ -905,7 +914,7 @@
           "content": "dfb202c99a9dca3d25019f0fe03d5dd627771ea6db1b53778816f54dbe2b75c5"
         }
       ],
-      "purl": "pkg:golang/github.com/hdevalence/ed25519consensus@v0.2.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/hdevalence/ed25519consensus@v0.2.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/hdevalence/ed25519consensus",
@@ -934,7 +943,7 @@
           "content": "52f2d49560cda6851d6336f64c29fe32e4d6b5c8d7292cdada7e8205d434c577"
         }
       ],
-      "purl": "pkg:golang/github.com/huin/goupnp@v1.3.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/huin/goupnp@v1.3.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/huin/goupnp",
@@ -963,7 +972,7 @@
           "content": "0dff70f536779e91d3c839f412ff5ed6ece6376a1d997774417f89e464c49fdd"
         }
       ],
-      "purl": "pkg:golang/github.com/jsimonetti/rtnetlink@v1.4.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/jsimonetti/rtnetlink@v1.4.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/jsimonetti/rtnetlink",
@@ -981,18 +990,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/klauspost/compress@v1.20.5?type=module",
+      "bom-ref": "pkg:golang/github.com/klauspost/compress@v1.21.0?type=module",
       "type": "library",
       "name": "github.com/klauspost/compress",
-      "version": "v1.20.5",
+      "version": "v1.21.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ac98f95631f8c50c5b9cba6183a7aa51c0f14450b0d63a4c74363da9796bc12b"
+          "content": "b0693a8f620e55fb72b5fcca4211c5942aa4dbd92736c9f94b8b69e24d2f346c"
         }
       ],
-      "purl": "pkg:golang/github.com/klauspost/compress@v1.20.5?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/klauspost/compress@v1.21.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/klauspost/compress",
@@ -1010,18 +1019,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.9.0?type=module",
+      "bom-ref": "pkg:golang/github.com/mark3labs/mcp-go@v1.10.0?type=module",
       "type": "library",
       "name": "github.com/mark3labs/mcp-go",
-      "version": "v1.9.0",
+      "version": "v1.10.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "72ff2d8f155198bd68f1ee9c67808ef3d1632079656e25819fcf567950e9014d"
+          "content": "7d513a6bff3a4c7792a185a73ad2928719e9451070d9f79c1ce0b7d1aa84b967"
         }
       ],
-      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.9.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mark3labs/mcp-go@v1.10.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/mark3labs/mcp-go",
@@ -1050,7 +1059,7 @@
           "content": "1ca8768ea7bea2675259c43cf27ad3ec8344eb50743577e248f15d80be186cd2"
         }
       ],
-      "purl": "pkg:golang/github.com/mdlayher/netlink@v1.11.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mdlayher/netlink@v1.11.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/mdlayher/netlink",
@@ -1079,7 +1088,7 @@
           "content": "a954443d5c2d50c835ee9c2fbde431a6eaead0f562b0cc62dc51a0a6ca2b3184"
         }
       ],
-      "purl": "pkg:golang/github.com/mdlayher/socket@v0.7.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mdlayher/socket@v0.7.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/mdlayher/socket",
@@ -1108,7 +1117,7 @@
           "content": "8ba6a6a55104178c10145f9b9187f062063e17fb9824392d9af2cf7fba888237"
         }
       ],
-      "purl": "pkg:golang/github.com/mitchellh/go-ps@v1.0.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/mitchellh/go-ps@v1.0.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/mitchellh/go-ps",
@@ -1137,7 +1146,7 @@
           "content": "8cc29f7f7c3a3e06df49aebd19f360fb337f5cb85f5c91a7131dcd97612c14fd"
         }
       ],
-      "purl": "pkg:golang/github.com/moby/docker-image-spec@v1.3.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/moby/docker-image-spec@v1.3.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/moby/docker-image-spec",
@@ -1166,7 +1175,7 @@
           "content": "0b7c3d3ea208d35fceab57359d4026f3c30e1dc402f65e6622548c02964cac70"
         }
       ],
-      "purl": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/munnerz/goautoneg",
@@ -1195,7 +1204,7 @@
           "content": "e5cc1fab776c08f028d036412802c0debe0a11ac63c531f075d8bf2eaab706ba"
         }
       ],
-      "purl": "pkg:golang/github.com/ncruces/go-sqlite3@v0.39.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3@v0.39.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/ncruces/go-sqlite3",
@@ -1224,7 +1233,7 @@
           "content": "dcea54eae99284b32f75c525939b0234382bfcb6f4a78f641de5d713d651bbf4"
         }
       ],
-      "purl": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.8.35500?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3-wasm/v6@v6.8.35500?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/ncruces/go-sqlite3-wasm",
@@ -1253,7 +1262,7 @@
           "content": "7c7d0e2b06bb356be788642dc5d251c4082404ca259e2d818c31da593c6ab7b3"
         }
       ],
-      "purl": "pkg:golang/github.com/ncruces/julianday@v1.0.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/ncruces/julianday@v1.0.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/ncruces/julianday",
@@ -1282,7 +1291,7 @@
           "content": "6a93945ace755b93e586ec86cb3f4509e78120e50303fea75bc3a2ff23a18795"
         }
       ],
-      "purl": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/opencontainers/go-digest",
@@ -1311,7 +1320,7 @@
           "content": "cb47d49457c86613c5d56e77ed738b834fdf731eb3707089c28a02db1240d38d"
         }
       ],
-      "purl": "pkg:golang/github.com/opencontainers/image-spec@v1.1.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/opencontainers/image-spec@v1.1.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/opencontainers/image-spec",
@@ -1340,7 +1349,7 @@
           "content": "753b2198d6c59bf0fed3eb1baf152e75d3ce67963407b739361b6c0649ba2ea2"
         }
       ],
-      "purl": "pkg:golang/github.com/pires/go-proxyproto@v0.15.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/pires/go-proxyproto@v0.15.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/pires/go-proxyproto",
@@ -1369,7 +1378,7 @@
           "content": "14404bc75cd2db5e28c298f2eeab017a2c5b51192e850030acae54c0b193c2de"
         }
       ],
-      "purl": "pkg:golang/github.com/pkg/errors@v0.9.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/pkg/errors@v0.9.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/pkg/errors",
@@ -1398,7 +1407,7 @@
           "content": "703b56d53705b0c8b544973c921c02281e15873c15d3868aa9b62d34e5ee88ad"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.25.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.25.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/prometheus/client_golang",
@@ -1427,7 +1436,7 @@
           "content": "3b48da4d50183714c76089c43c526de48dfeb0df33a81b5530f4c1d6acb1884a"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/prometheus/client_model",
@@ -1456,7 +1465,7 @@
           "content": "b4062c13eb0f2712277030286e6e07e5a4239a8c7d67110822a3db89f7daf06e"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/common@v0.72.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/prometheus/common@v0.72.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/prometheus/common",
@@ -1485,7 +1494,7 @@
           "content": "eaaf7efc92fd20a00f6c2981aeff67e4ee53cb734a9dc895e57ed81b0d2889cb"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/procfs@v0.22.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/prometheus/procfs@v0.22.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/prometheus/procfs",
@@ -1514,7 +1523,7 @@
           "content": "ae52737c37adb15bd3eb5bb3f31d5821c167d766a431fb8fba51ed663b5bec8b"
         }
       ],
-      "purl": "pkg:golang/github.com/safchain/ethtool@v0.7.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/safchain/ethtool@v0.7.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/safchain/ethtool",
@@ -1543,7 +1552,7 @@
           "content": "d44601e48ce365ac2bae710b522efc7fd7cfbb9ec7b978e675d64f8eb96cff6f"
         }
       ],
-      "purl": "pkg:golang/github.com/santhosh-tekuri/jsonschema/v6@v6.0.3?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/santhosh-tekuri/jsonschema/v6@v6.0.3?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/santhosh-tekuri/jsonschema",
@@ -1572,7 +1581,7 @@
           "content": "876c74bb6b2173542e2c77f18be71326fb37d3e6401ce19189cf2ec864c35b16"
         }
       ],
-      "purl": "pkg:golang/github.com/spf13/cast@v1.10.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/spf13/cast@v1.10.0?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/spf13/cast",
@@ -1601,7 +1610,7 @@
           "content": "f61895125a4298acec04a407901a99f0b1b3b7cda22df33c7a0c6be2c7b0f98b"
         }
       ],
-      "purl": "pkg:golang/github.com/tailscale/hujson@v0.0.0-20260727124030-b80ff77dac4f?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/tailscale/hujson@v0.0.0-20260727124030-b80ff77dac4f?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/tailscale/hujson",
@@ -1630,7 +1639,7 @@
           "content": "db885e40fb67151fb27e7b6a848de802ef62dbb9c4a23710e0db8140ea396450"
         }
       ],
-      "purl": "pkg:golang/github.com/tailscale/peercred@v0.0.0-20250107143737-35a0c7bd7edc?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/tailscale/peercred@v0.0.0-20250107143737-35a0c7bd7edc?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/tailscale/peercred",
@@ -1659,7 +1668,7 @@
           "content": "6a1e63b7a667c4cbcd725b7a9010682dc3292cb8cc038e0f4ec9e8bf6cbb8295"
         }
       ],
-      "purl": "pkg:golang/github.com/tailscale/web-client-prebuilt@v0.0.0-20260917222731-e0ed2d0d0fea?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/tailscale/web-client-prebuilt@v0.0.0-20260917222731-e0ed2d0d0fea?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/tailscale/web-client-prebuilt",
@@ -1688,7 +1697,7 @@
           "content": "fb4f4fc17e618b0ed24aa8997d0d7ce88e1efd418b7a6974a1cbb277517ce314"
         }
       ],
-      "purl": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261204003109-5d2f71d36889?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/tailscale/wireguard-go@v0.0.0-20261204003109-5d2f71d36889?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/tailscale/wireguard-go",
@@ -1717,7 +1726,7 @@
           "content": "a8bc08d48ef4f8d8d1154477cecd493d40a06825d2877496eb6b80293d664813"
         }
       ],
-      "purl": "pkg:golang/github.com/x448/float16@v0.8.4?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/x448/float16@v0.8.4?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/x448/float16",
@@ -1746,7 +1755,7 @@
           "content": "11ddceca3f72ae68bdd3cefe35ccee2f9070908738c2f4dbe7320cf9424f1b3e"
         }
       ],
-      "purl": "pkg:golang/github.com/yosida95/uritemplate/v3@v3.0.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/github.com/yosida95/uritemplate/v3@v3.0.2?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/yosida95/uritemplate",
@@ -1775,7 +1784,7 @@
           "content": "12b367ecd5b6b7517d08504b6fd8b23ccc8b45b704774ee5e66fd2b427bd0041"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1798,7 +1807,7 @@
           "content": "2ccbb2080c9f6a54a30f28dd0bae672ba374ce84d3eb7f84feef795f4268bd92"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.70.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.70.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1821,7 +1830,7 @@
           "content": "f81fa9f49d8cb7c8cd1736d075d43306de5d7302338d8655791135a4f69323a6"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1844,7 +1853,7 @@
           "content": "0ae5cb5f427c4eba2467a0b55e6058949810cd5976193b4c718e63136dedfe18"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1867,7 +1876,7 @@
           "content": "554f8b810e59092e0952bf311639120d11d51a0b5b3fcb8a0c6d57890bf01458"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1890,7 +1899,7 @@
           "content": "12777b91f1e34ce4fb9b6690c5ab08797ca4d375641a36bc38bcbfcf5d43ccec"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1913,7 +1922,7 @@
           "content": "727136c47dfdfc0cd92f0b82b3967c7f4cbdda476c92e033db971253eb425e20"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1936,7 +1945,7 @@
           "content": "aa5b03081d311c6d85a7431194f008a0afc8eda30a28924909b2df63b53bb902"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1959,7 +1968,7 @@
           "content": "8877cd68711b184b91f8a6c423d039dcf3b3eb9a2a64de04b7e41c4666b68869"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -1982,7 +1991,7 @@
           "content": "e6bad8b34624ca3e74b1d53f254d31f1eb54f8bb9b5d66fe8040fa4db11d3089"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2005,7 +2014,7 @@
           "content": "4e5fbe24b5027b8b311aef1c4e90f344b777b4ded44b884ec46e58a4a0b391e9"
         }
       ],
-      "purl": "pkg:golang/go4.org/mem@v0.0.0-20240501181205-ae6ca9944745?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go4.org/mem@v0.0.0-20240501181205-ae6ca9944745?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2028,7 +2037,7 @@
           "content": "5c133886f7f0180b6d9248932057de8a075f70bd7121f74a5ea15d8221c6b43b"
         }
       ],
-      "purl": "pkg:golang/go4.org/netipx@v0.0.0-20260823151212-3075585bcbeb?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/go4.org/netipx@v0.0.0-20260823151212-3075585bcbeb?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2051,7 +2060,7 @@
           "content": "f8d3340be57a8a4d56ea0f887e738296e4bfa0c7bdc5172c50f58be504662ea5"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/crypto@v0.61.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.61.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2074,7 +2083,7 @@
           "content": "95fbe3316cafe6ae6826022119f0437fb4b3beef0f3ad812a4ccb65db5e5105b"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261113113407-e3970619a1a4?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261113113407-e3970619a1a4?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2097,7 +2106,7 @@
           "content": "36264af795325a93d221e655b25e47db3f9af2a2246dd82a5b4164940d81a66c"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/net@v0.65.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/net@v0.65.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2120,7 +2129,7 @@
           "content": "b96ed741b72ed5ea22412eee309bcb3a33cc974e1b4db998d557913f1bdbb292"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/oauth2@v0.38.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/oauth2@v0.38.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2143,7 +2152,7 @@
           "content": "7499e27ebd27315f3f4819c1bdda387921869eb7373b8145c7a22abed2dc991b"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sync@v0.25.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/sync@v0.25.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2166,7 +2175,7 @@
           "content": "1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sys@v0.51.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/sys@v0.51.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2189,7 +2198,7 @@
           "content": "a16dca56500d8a3757102e796e0a1a35d51e3f94703e3dd695f73e238d6adfe5"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/term@v0.49.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/term@v0.49.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2212,7 +2221,7 @@
           "content": "72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/text@v0.45.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/text@v0.45.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2235,7 +2244,7 @@
           "content": "bcc6faa6db337103247308914c0b8d354e748289bafbe43fea063684333a5431"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/time@v0.16.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/golang.org/x/time@v0.16.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2258,7 +2267,7 @@
           "content": "8027101f8356c0dcca35264408a03b1c52e63ea3f32e3a62d70767ffd8c7c9b1"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261202194610-22e8acf14972?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261202194610-22e8acf14972?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2281,7 +2290,7 @@
           "content": "f87bc6eadfb53b0afed182ee1e8eaf9e980fd4cbc0aa5a68bcc43640830a36c8"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261202194610-22e8acf14972?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261202194610-22e8acf14972?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2304,7 +2313,7 @@
           "content": "04f0427ee551435aaf0612833aaf6ebd096532f3b9f6b2ac6215e9a7b0ddf2fc"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/grpc@v1.85.0?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/grpc@v1.85.0?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2327,7 +2336,7 @@
           "content": "a4938a0c33b279712b52ba028a11407792d0bb05c14a9567286ae3e68fdfc317"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2350,7 +2359,7 @@
           "content": "7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20"
         }
       ],
-      "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?goarch=amd64&goos=linux&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/go-yaml/yaml",
@@ -2379,7 +2388,7 @@
           "content": "0bca248bcb66550579945eeff5b2eb771bb8ab9435b69c9b98eb503549918874"
         }
       ],
-      "purl": "pkg:golang/gvisor.dev/gvisor@v0.0.0-20261117040555-0303b2605d5e?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/gvisor.dev/gvisor@v0.0.0-20261117040555-0303b2605d5e?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
@@ -2391,18 +2400,18 @@
       }
     },
     {
-      "bom-ref": "pkg:golang/tailscale.com@v1.106.4?type=module",
+      "bom-ref": "pkg:golang/tailscale.com@v1.106.7?type=module",
       "type": "library",
       "name": "tailscale.com",
-      "version": "v1.106.4",
+      "version": "v1.106.7",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a2f545457fb47ed835984b5f880e993be3375395066d099913b33d9a00382fb3"
+          "content": "5051304f6d3ea45ad1cef7c06a8b40dc66e8181dfa6d8135e7a9d96071b8d622"
         }
       ],
-      "purl": "pkg:golang/tailscale.com@v1.106.4?type=module&goos=linux&goarch=amd64",
+      "purl": "pkg:golang/tailscale.com@v1.106.7?goarch=amd64&goos=linux&type=module",
       "evidence": {
         "licenses": [
           {
