@@ -72,14 +72,16 @@ export default function ConnectionStatus() {
   const { connected, lastEventAt } = useConnection();
   const {
     tracking,
+    lastVerified,
     lastSyncAgeSeconds,
     unknown,
     stale: outdated,
   } = useClusterFreshness({ poll: true });
 
   // "Live" over frozen data is the one thing this indicator must not show.
+  const uncertain = connected && tracking === undefined;
   const partial = connected && tracking && (unknown.length > 0 || outdated.length > 0);
-  const stale = connected && (!tracking || partial);
+  const stale = connected && (tracking !== true || partial === true);
   const syncAge = formatSyncAge(lastSyncAgeSeconds);
   const [ago, setAgo] = useState("");
   const [pulsing, setPulsing] = useState(false);
@@ -145,9 +147,13 @@ export default function ConnectionStatus() {
       role="status"
       aria-live="polite"
       title={
-        partial
-          ? "Some Docker lists could not be verified"
-          : statusTitle({ connected, stale, ago, syncAge })
+        uncertain
+          ? lastVerified
+            ? `Cluster freshness unknown · last checked ${new Date(lastVerified).toLocaleString()}`
+            : "Cluster freshness unknown"
+          : partial
+            ? "Some Docker lists could not be verified"
+            : statusTitle({ connected, stale, ago, syncAge })
       }
     >
       <div
@@ -157,11 +163,11 @@ export default function ConnectionStatus() {
         className="size-2 animate-pulse rounded-full bg-status-danger transition-shadow duration-300 data-connected:animate-none data-connected:bg-status-ok data-pulsing:shadow-[0_0_6px_2px_oklch(from_var(--status-ok)_l_c_h/50%)] data-stale:animate-none data-stale:bg-status-warning"
       />
       <span className="hidden text-xs text-muted-foreground sm:inline">
-        {partial ? "Partial" : statusLabel({ connected, stale })}
+        {uncertain ? "Unknown" : partial ? "Partial" : statusLabel({ connected, stale })}
         {connected && !stale && ago ? (
           <span className="hidden min-w-16 tabular-nums xl:inline"> · {ago}</span>
         ) : undefined}
-        {stale && syncAge ? (
+        {stale && !uncertain && syncAge ? (
           <span className="hidden min-w-16 tabular-nums xl:inline"> · {syncAge}</span>
         ) : undefined}
       </span>

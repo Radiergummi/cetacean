@@ -11,7 +11,8 @@ interface WatcherHealth {
 
 export interface ClusterFreshness {
   /** Whether Cetacean is still tracking the cluster. */
-  tracking: boolean;
+  tracking: boolean | undefined;
+  lastVerified: number | undefined;
   unknown: string[];
   stale: string[];
 
@@ -25,32 +26,47 @@ const clusterFreshnessQueryKey = ["cluster-freshness"] as const;
  * Losing the Docker connection does not disconnect the browser, so nothing else
  * distinguishes a live dashboard from a frozen one.
  *
- * A failed or unrecognised response reports `tracking: true`: warn about known
- * staleness, not about a failed poll.
+ * A failed poll retains the last observation but cannot confirm tracking.
  */
 export function useClusterFreshness({ poll = false } = {}): ClusterFreshness {
-  const { data } = useQuery({
+  const { data, isError, dataUpdatedAt, isStale } = useQuery({
     queryKey: clusterFreshnessQueryKey,
     enabled: poll,
-    queryFn: async (): Promise<WatcherHealth | null> => {
+    retry: false,
+    queryFn: async (): Promise<WatcherHealth> => {
       const response = await fetch(apiPath("/-/health"), {
+        signal: AbortSignal.timeout(10_000),
         headers: { Accept: "application/json" },
       });
 
       if (!response.ok) {
-        return null;
+        throw new Error("Health check failed");
       }
 
       const body = (await response.json()) as { watcher?: WatcherHealth };
 
-      return body.watcher ?? null;
+      if (
+        typeof body?.watcher?.connected !== "boolean" ||
+        Object.values(body.watcher.resources ?? {}).some(
+          (entry) => !["fresh", "stale", "unknown"].includes(entry?.state),
+        )
+      ) {
+        throw new Error("Invalid watcher health");
+      }
+      return body.watcher;
     },
     refetchInterval: 30_000,
-    staleTime: 15_000,
+    staleTime: 60_000,
   });
 
   if (!data) {
-    return { tracking: true, unknown: [], stale: [], lastSyncAgeSeconds: undefined };
+    return {
+      tracking: undefined,
+      lastVerified: undefined,
+      unknown: [],
+      stale: [],
+      lastSyncAgeSeconds: undefined,
+    };
   }
 
   const resources = Object.entries(data.resources ?? {});
@@ -58,7 +74,8 @@ export function useClusterFreshness({ poll = false } = {}): ClusterFreshness {
     resources.filter(([, entry]) => entry.state === state).map(([name]) => name);
 
   return {
-    tracking: data.connected,
+    tracking: isError || isStale ? undefined : data.connected,
+    lastVerified: dataUpdatedAt,
     unknown: names("unknown"),
     stale: names("stale"),
     lastSyncAgeSeconds: data.lastSyncAgeSeconds,
