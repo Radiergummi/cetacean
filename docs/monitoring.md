@@ -217,3 +217,10 @@ The same state is available without Prometheus as the body of `GET /-/health`; s
 [prometheus.url]: configuration#prometheus.url
 [recommendations]: recommendations
 [server.self_metrics]: configuration#server.self_metrics
+
+## Swarm storage on upgrade
+
+Cetacean now reads and writes snapshots (including restart counters) and timeline databases under
+`swarm-<Swarm ID>/` in the data directory. Legacy files at the root remain untouched. Plan for a fresh
+history on upgrade. If the manager cannot confirm the Swarm ID at startup, the process runs in memory
+until restarted. Restart Cetacean when changing the target Swarm. OAuth storage remains deployment-wide.

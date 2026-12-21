@@ -319,9 +319,16 @@ func run(s settings) error {
 		}
 	}
 
+	var clusterDir string
+	if dataDirReady && (cfg.Snapshot || cfg.Timeline) {
+		clusterDir, err = swarmStorage(context.Background(), cfg.DataDir, dockerClient.SwarmInspect)
+		if err != nil {
+			slog.Warn("running without snapshot or timeline persistence until restart", "error", err)
+		}
+	}
 	snapshotPath := ""
-	if cfg.Snapshot && dataDirReady {
-		snapshotPath = filepath.Join(cfg.DataDir, "snapshot.json")
+	if cfg.Snapshot && clusterDir != "" {
+		snapshotPath = filepath.Join(clusterDir, "snapshot.json")
 		if err := stateCache.LoadFromDisk(snapshotPath); err != nil {
 			slog.Info("no snapshot loaded", "error", err)
 		} else {
@@ -334,9 +341,9 @@ func run(s settings) error {
 		timelineStore  timeline.Store
 		timelineWriter *timeline.Writer
 	)
-	if cfg.Timeline && dataDirReady {
+	if cfg.Timeline && clusterDir != "" {
 		timelineStore = restoreTimeline(
-			filepath.Join(cfg.DataDir, "cetacean.db"),
+			filepath.Join(clusterDir, "cetacean.db"),
 			stateCache,
 			cfg.HistoryEntries,
 		)
