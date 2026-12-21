@@ -31,17 +31,8 @@ database, no agents on worker nodes, no configuration required.
 
 ## Quick start
 
-The quick start publishes an anonymous dashboard on all interfaces. Restrict access to trusted users.
-A read-only socket mount still permits Docker API writes. The process has manager privileges.
-
-For a local inventory dashboard with an independent Docker API allowlist, run
-`docker compose -f compose.observer.yaml up --build` from this checkout on a manager and open
-`http://127.0.0.1:9000`. Only the observer proxy mounts the socket. Keep its private network isolated.
-The dashboard can read inventory, including service environment variables and config contents, and
-stream events. This profile omits Swarm inspection (which can return join tokens), persistence,
-logs, disk usage, worker shell access and writes. Treat the proxy itself as manager-privileged.
-
-For the full feature set, run on a manager node:
+Run on a manager and restrict port 9000 to trusted users. The dashboard allows anonymous access by default.
+Even with `:ro`, the Docker socket permits API writes. For a local read-only setup, see [Compose](compose.observer.yaml).
 
 ```bash
 docker run -d --name cetacean \

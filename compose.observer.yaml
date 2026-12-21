@@ -1,4 +1,8 @@
-# Standalone Docker Compose on a manager. Keep the engine network private.
+# On a manager, run docker compose -f compose.observer.yaml up --build
+# and open http://127.0.0.1:9000. Only the proxy mounts the manager socket.
+# Keep its network private. Inventory includes service environment variables
+# and configs. This profile supports inventory and events, without persistence,
+# logs, Swarm inspection, disk usage, shells, or writes.
 services:
   observer:
     build: ./cmd/observer

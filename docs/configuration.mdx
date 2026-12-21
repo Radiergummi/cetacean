@@ -528,7 +528,7 @@ Two meta endpoints, exempt from authentication and content negotiation:
 | Endpoint        | Behavior                                                        | Use for                              |
 |-----------------|-----------------------------------------------------------------|--------------------------------------|
 | `GET /-/health` | Always 200 if the process is running                            | Uptime monitoring, restart policies  |
-| `GET /-/ready`  | 200 while tracking with verified node, service and task lists, otherwise 503 | Data readiness |
+| `GET /-/ready`  | 200 while tracking with verified node, service, and task lists, otherwise 503 | Data readiness |
 
 `GET /-/health` also reports the version, the operations level, and whether Cetacean is still tracking the cluster;
 the [API][api] page has the fields.

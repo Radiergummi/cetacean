@@ -190,15 +190,11 @@ indicator reports:
 | -------------------------------------------- | ----------------------------------------------------------- |
 | `cetacean_watcher_connected`                 | `1` while the Docker event stream is up, `0` while retrying |
 | `cetacean_cache_last_sync_timestamp_seconds` | When the last full sync with Docker succeeded               |
-| `cetacean_cache_sync_failures_total`         | Sweeps that missed at least one list                        |
+| `cetacean_cache_sync_failures_total`         | Syncs that missed at least one resource type                                      |
 
-A connected stream can coexist with a failed list. Alert on `cetacean_resource_sync_success == 0`
-to identify affected resource types by the `resource` label. The series appears after the first attempt.
-Compare `cetacean_resource_last_attempt_timestamp_seconds` with
-`cetacean_resource_last_success_timestamp_seconds` to see how long verification has failed.
-A last success of zero means no list has been verified since startup.
+Use `cetacean_resource_sync_success == 0` to find resource types that failed to refresh.
 
-Alert on stream disconnection too, since a frozen dashboard is worse than a missing one:
+Alert on a lost connection, since a frozen dashboard is worse than a missing one:
 
 ```yaml
 - alert: CetaceanLostDocker
@@ -217,23 +213,3 @@ The same state is available without Prometheus as the body of `GET /-/health`; s
 [prometheus.url]: configuration#prometheus.url
 [recommendations]: recommendations
 [server.self_metrics]: configuration#server.self_metrics
-
-## Swarm storage on upgrade
-
-Cetacean now reads and writes snapshots (including restart counters) and timeline databases under
-`swarm-<Swarm ID>/` in the data directory. Legacy files at the root remain untouched. Plan for a fresh
-history on upgrade. If the manager cannot confirm the Swarm ID at startup, the process runs in memory
-until restarted. Restart Cetacean when changing the target Swarm. OAuth storage remains deployment-wide.
-
-## Manager failover and history
-
-`GET /-/health` exposes `watcher.watchingSince` for the current observation interval. History shows
-the same boundary. A restart or reconnect starts a new interval. Earlier events may survive on disk,
-but an empty history cannot establish that no failures occurred. Individual lists can still be stale.
-
-The bundled stack uses a manager-local volume. After rescheduling, Docker rebuilds the live inventory
-and can supply retained tasks. It cannot reconstruct all restart counts, timeline entries or annotations.
-A fresh volume also lacks the deployment's OAuth token store. Returning to an old volume can restore
-older state. Pin one manager for local durability at the cost of availability during manager downtime,
-or use shared storage supporting SQLite locking and atomic rename. Run one writer and use stop-first
-updates. Back up the entire data directory, including OAuth state, with the writer stopped.
