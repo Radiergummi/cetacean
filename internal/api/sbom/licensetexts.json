@@ -300,10 +300,10 @@
   "go:github.com/jsimonetti/rtnetlink@v1.4.2": {
    "license": "1f61baf667aacf74c2d17abcfc0ba6e9"
   },
-  "go:github.com/klauspost/compress@v1.20.5": {
+  "go:github.com/klauspost/compress@v1.21.0": {
    "license": "0d9e582ee4bff57bf1189c9e514e6da7"
   },
-  "go:github.com/mark3labs/mcp-go@v1.9.0": {
+  "go:github.com/mark3labs/mcp-go@v1.10.0": {
    "license": "5e13dbbc1d120fc2a03cecde7c91424a"
   },
   "go:github.com/mdlayher/netlink@v1.11.2": {
@@ -468,7 +468,7 @@
   "go:gvisor.dev/gvisor@v0.0.0-20261117040555-0303b2605d5e": {
    "license": "0fbab5c58efbdf6d31e8085214f2dd82"
   },
-  "go:tailscale.com@v1.106.4": {
+  "go:tailscale.com@v1.106.7": {
    "license": "a7ca6186a7963a0a60740f6047760eec"
   },
   "npm:@ai-sdk/gateway@4.0.163": {
