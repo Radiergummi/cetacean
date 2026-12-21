@@ -224,3 +224,16 @@ Cetacean now reads and writes snapshots (including restart counters) and timelin
 `swarm-<Swarm ID>/` in the data directory. Legacy files at the root remain untouched. Plan for a fresh
 history on upgrade. If the manager cannot confirm the Swarm ID at startup, the process runs in memory
 until restarted. Restart Cetacean when changing the target Swarm. OAuth storage remains deployment-wide.
+
+## Manager failover and history
+
+`GET /-/health` exposes `watcher.watchingSince` for the current observation interval. History shows
+the same boundary. A restart or reconnect starts a new interval. Earlier events may survive on disk,
+but an empty history cannot establish that no failures occurred. Individual lists can still be stale.
+
+The bundled stack uses a manager-local volume. After rescheduling, Docker rebuilds the live inventory
+and can supply retained tasks. It cannot reconstruct all restart counts, timeline entries or annotations.
+A fresh volume also lacks the deployment's OAuth token store. Returning to an old volume can restore
+older state. Pin one manager for local durability at the cost of availability during manager downtime,
+or use shared storage supporting SQLite locking and atomic rename. Run one writer and use stop-first
+updates. Back up the entire data directory, including OAuth state, with the writer stopped.

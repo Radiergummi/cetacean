@@ -1605,7 +1605,7 @@ func TestLivenessStartsDisconnected(t *testing.T) {
 }
 
 // TestLivenessFollowsTheEngine is the point of the signal: with the engine
-// gone, every endpoint keeps answering and readiness keeps passing.
+// gone, the dashboard can still serve cached reads.
 func TestLivenessFollowsTheEngine(t *testing.T) {
 	mc := newMockClient()
 	mc.nodes = []swarm.Node{{ID: "n1"}}

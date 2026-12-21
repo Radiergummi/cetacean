@@ -168,6 +168,10 @@ paths:
                       connected:
                         type: boolean
                         description: Whether the Docker event stream is established.
+                      watchingSince:
+                        type: string
+                        format: date-time
+                        description: Start of this observation interval. Absent between intervals. Earlier history can have gaps.
                       resources:
                         type: object
                         description: Latest cluster-wide list outcome by resource type, independent of stream connectivity.

@@ -12,6 +12,7 @@ type ResourceSync struct {
 
 // SyncReport is published as one immutable generation after reconciliation.
 type SyncReport struct {
-	LastComplete time.Time
-	Resources    map[string]ResourceSync
+	LastComplete  time.Time
+	WatchingSince *time.Time
+	Resources     map[string]ResourceSync
 }

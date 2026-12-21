@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 /** The watcher block of GET /-/health. Absent when no watcher is attached. */
 interface WatcherHealth {
   connected: boolean;
+  watchingSince?: string;
   resources?: Record<string, { state: "fresh" | "stale" | "unknown" }>;
   lastSyncAt?: string;
   lastSyncAgeSeconds?: number;
@@ -11,6 +12,7 @@ interface WatcherHealth {
 
 export interface ClusterFreshness {
   /** Whether Cetacean is still tracking the cluster. */
+  watchingSince?: string | undefined;
   tracking: boolean | undefined;
   lastVerified: number | undefined;
   unknown: string[];
@@ -74,6 +76,7 @@ export function useClusterFreshness({ poll = false } = {}): ClusterFreshness {
     resources.filter(([, entry]) => entry.state === state).map(([name]) => name);
 
   return {
+    watchingSince: !isError && data.connected ? data.watchingSince : undefined,
     tracking: isError || isStale ? undefined : data.connected,
     lastVerified: dataUpdatedAt,
     unknown: names("unknown"),

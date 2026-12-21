@@ -7,6 +7,7 @@ import FetchError from "../components/FetchError";
 import PageHeader from "../components/PageHeader";
 import SegmentedControl from "../components/SegmentedControl";
 import { Button, buttonVariants } from "../components/ui/button";
+import { useClusterFreshness } from "../hooks/useClusterFreshness";
 import { useDebouncedInvalidation } from "../hooks/useDebouncedInvalidation";
 import { useUrlParam } from "../hooks/useUrlParam";
 import { apiPath } from "../lib/basePath";
@@ -49,6 +50,7 @@ function isKindFilter(value: string | null): value is KindFilter {
 }
 
 export default function History() {
+  const { watchingSince } = useClusterFreshness();
   const [search] = useUrlParam("q", "");
   const [requestedType, setType] = useUrlParam("type", "all");
   const [requestedKind, setKind] = useUrlParam("kind", "all");
@@ -113,6 +115,13 @@ export default function History() {
           </div>
         }
       />
+      {watchingSince && (
+        <p className="mb-4 text-sm text-muted-foreground">
+          Current observation began{" "}
+          <time dateTime={watchingSince}>{new Date(watchingSince).toLocaleString()}</time>. Earlier
+          history may be incomplete after a restart or manager change.
+        </p>
+      )}
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SegmentedControl

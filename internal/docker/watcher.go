@@ -142,6 +142,7 @@ type Watcher struct {
 
 	// Whether the watcher is still tracking the cluster. See Liveness.
 	connected       atomic.Bool
+	watchingSince   atomic.Pointer[time.Time]
 	report          atomic.Pointer[cache.SyncReport]
 	hasSnapshotData atomic.Bool
 }
@@ -209,6 +210,8 @@ func (w *Watcher) startWatching(streamSince time.Time) {
 		w.onWatching(streamSince)
 	}
 
+	now := time.Now()
+	w.watchingSince.Store(&now)
 	w.watching.Store(true)
 }
 

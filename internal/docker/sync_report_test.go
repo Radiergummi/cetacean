@@ -3,6 +3,7 @@ package docker
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/docker/docker/api/types/swarm"
 	"github.com/radiergummi/cetacean/internal/cache"
@@ -71,5 +72,22 @@ func TestResourceSyncRecovery(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestObservationBoundary(t *testing.T) {
+	w := NewWatcher(newMockClient(), cache.New(nil), "")
+	w.startWatching(time.Time{})
+	_, first := w.SyncHealth()
+	if first.WatchingSince == nil {
+		t.Fatal("missing coverage start")
+	}
+	w.watching.Store(false)
+	if _, gap := w.SyncHealth(); gap.WatchingSince != nil {
+		t.Fatal("coverage during gap")
+	}
+	w.startWatching(time.Time{})
+	if _, next := w.SyncHealth(); next.WatchingSince == nil || next.WatchingSince == first.WatchingSince {
+		t.Fatal("coverage spans disconnect")
 	}
 }

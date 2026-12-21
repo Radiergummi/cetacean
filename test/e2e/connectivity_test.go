@@ -195,7 +195,7 @@ func awaitConnected(t *testing.T, proc *sut.Process, want bool, within time.Dura
 
 // TestHealthReportsALostDockerConnection is the case an observability tool
 // cannot afford to fail: with the engine gone, every endpoint keeps answering
-// and readiness keeps passing, so nothing else says the state is stale.
+// and readiness fails while the process remains live.
 func TestHealthReportsALostDockerConnection(t *testing.T) {
 	env := harness.Up(t)
 	env.SwarmInit(t)

@@ -18,7 +18,11 @@ func initialReport() *cache.SyncReport {
 
 // SyncHealth never waits behind Docker I/O. Callers must not mutate the report.
 func (w *Watcher) SyncHealth() (bool, cache.SyncReport) {
-	return w.connected.Load(), *w.report.Load()
+	report := *w.report.Load()
+	if w.Watching() {
+		report.WatchingSince = w.watchingSince.Load()
+	}
+	return w.connected.Load(), report
 }
 
 // syncMu serializes writers, including unscoped task polls. Individual
