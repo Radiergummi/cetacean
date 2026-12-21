@@ -168,7 +168,7 @@ type HealthResponse struct {
 }
 
 // WatcherHealth is the cache-freshness half of GET /-/health. Status stays
-// "ok" while Connected is false: the container healthcheck polls /-/ready, and
+// "ok" while Connected is false: the container healthcheck polls /-/health, and
 // restarting over an engine outage fixes nothing.
 type WatcherHealth struct {
 	Resources map[string]cache.ResourceSync `json:"resources"`

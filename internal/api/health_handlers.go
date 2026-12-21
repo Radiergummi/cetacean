@@ -38,7 +38,17 @@ func (h *Handlers) HandleHealth(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handlers) HandleReady(w http.ResponseWriter, r *http.Request) {
-	if !h.isReady() {
+	ready := h.isReady()
+	if ready && h.liveness != nil {
+		connected, report := h.liveness.SyncHealth()
+		ready = connected
+		for _, kind := range []string{"nodes", "services", "tasks"} {
+			if report.Resources[kind].State != "fresh" {
+				ready = false
+			}
+		}
+	}
+	if !ready {
 		writeJSONStatus(w, http.StatusServiceUnavailable, map[string]string{"status": "not_ready"})
 		return
 	}

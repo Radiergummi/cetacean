@@ -40,11 +40,11 @@ func TestHealthcheckURL(t *testing.T) {
 		tls              bool
 		want             string
 	}{
-		{":9000", "", false, "http://localhost:9000/-/ready"},
-		{"0.0.0.0:9000", "", false, "http://localhost:9000/-/ready"},
-		{"[::]:9000", "/cetacean", false, "http://localhost:9000/cetacean/-/ready"},
-		{"127.0.0.1:9000", "", true, "https://127.0.0.1:9000/-/ready"},
-		{"[::1]:9000", "", false, "http://[::1]:9000/-/ready"},
+		{":9000", "", false, "http://localhost:9000/-/health"},
+		{"0.0.0.0:9000", "", false, "http://localhost:9000/-/health"},
+		{"[::]:9000", "/cetacean", false, "http://localhost:9000/cetacean/-/health"},
+		{"127.0.0.1:9000", "", true, "https://127.0.0.1:9000/-/health"},
+		{"[::1]:9000", "", false, "http://[::1]:9000/-/health"},
 	}
 	for _, tc := range cases {
 		got, err := healthcheckURL(tc.listen, tc.basePath, tc.tls)
@@ -71,7 +71,7 @@ func TestRunHealthcheckReadsTheConfigFile(t *testing.T) {
 
 	server := httptest.NewUnstartedServer(
 		http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if r.URL.Path != "/cetacean/-/ready" {
+			if r.URL.Path != "/cetacean/-/health" {
 				http.NotFound(w, r)
 				return
 			}
@@ -128,7 +128,7 @@ func TestProbeReadyIgnoresTheProxyEnvironment(t *testing.T) {
 	})
 	cmd.Env = append(cmd.Env,
 		"HTTP_PROXY="+proxy.URL,
-		"CETACEAN_TEST_PROBE_TARGET=http://0.0.0.0:"+port+"/-/ready",
+		"CETACEAN_TEST_PROBE_TARGET=http://0.0.0.0:"+port+"/-/health",
 	)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Errorf("probe went through the proxy: %v\n%s", err, out)
@@ -139,7 +139,7 @@ func TestProbeReadyOverTLS(t *testing.T) {
 	server := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
 	t.Cleanup(server.Close)
 
-	if err := probeReady(server.URL+"/-/ready", true); err != nil {
+	if err := probeReady(server.URL+"/-/health", true); err != nil {
 		t.Errorf("probe over TLS: %v", err)
 	}
 }
@@ -152,7 +152,7 @@ func TestProbeReadyInCertMode(t *testing.T) {
 	server.StartTLS()
 	t.Cleanup(server.Close)
 
-	if err := probeReady(server.URL+"/-/ready", true); err != nil {
+	if err := probeReady(server.URL+"/-/health", true); err != nil {
 		t.Errorf("probe in cert mode: %v", err)
 	}
 }

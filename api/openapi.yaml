@@ -162,7 +162,7 @@ paths:
                     description: |
                       Whether the cache behind every other endpoint is still being kept current.
                       When the Docker connection fails, Cetacean keeps serving the state it last
-                      read and readiness keeps passing — this is what says the data has stopped
+                      read and readiness returns 503 — this is what says the data has stopped
                       moving. Absent when no watcher is attached.
                     properties:
                       connected:
@@ -211,8 +211,8 @@ paths:
       tags: [Meta]
       summary: Readiness check
       description: |
-        Returns 200 after the first sync that reaches the swarm — startup,
-        reconnect or periodic — 503 until then.
+        Returns 200 after initial sync while tracking with verified nodes, services and tasks.
+        Returns 503 during startup, disconnection or a failed core list. Cached reads stay available after startup.
       security: []
       responses:
         "200":
@@ -226,7 +226,7 @@ paths:
                     type: string
                     example: ready
         "503":
-          description: Not ready (no sync has reached the swarm yet)
+          description: Core data unavailable or tracking interrupted
           content:
             application/json:
               schema:

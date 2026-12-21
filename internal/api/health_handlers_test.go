@@ -103,3 +103,40 @@ func TestHealthPartialSync(t *testing.T) {
 		t.Fatal(body)
 	}
 }
+
+type readinessProbe struct {
+	connected bool
+	tasks     string
+}
+
+func (p *readinessProbe) SyncHealth() (bool, cache.SyncReport) {
+	return p.connected, cache.SyncReport{Resources: map[string]cache.ResourceSync{
+		"nodes": {State: "fresh"}, "services": {State: "fresh"}, "tasks": {State: p.tasks},
+	}}
+}
+
+func TestReadinessRecovery(t *testing.T) {
+	ch := make(chan struct{})
+	p := &readinessProbe{true, "fresh"}
+	h := Handlers{ready: ch, liveness: p}
+	check := func(want int) {
+		t.Helper()
+		for path, handler := range map[string]http.HandlerFunc{"/-/ready": h.HandleReady, "/-/health": h.HandleHealth} {
+			w := httptest.NewRecorder()
+			handler(w, httptest.NewRequest(http.MethodGet, path, nil))
+			if path == "/-/health" && w.Code != 200 || path == "/-/ready" && w.Code != want {
+				t.Fatalf("%s: %d", path, w.Code)
+			}
+		}
+	}
+	check(503)
+	close(ch)
+	check(200)
+	p.tasks = "unknown"
+	check(503)
+	p.tasks = "fresh"
+	p.connected = false
+	check(503)
+	p.connected = true
+	check(200)
+}

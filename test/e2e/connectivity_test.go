@@ -234,8 +234,8 @@ func TestHealthReportsALostDockerConnection(t *testing.T) {
 		awaitConnected(t, proc, false, 60*time.Second)
 	})
 
-	t.Run("the cache is still served, and readiness still passes", func(t *testing.T) {
-		// Deliberate: the container healthcheck polls /-/ready, and restarting
+	t.Run("the cache is still served, and readiness fails", func(t *testing.T) {
+		// Deliberate: the container healthcheck polls /-/health, and restarting
 		// over an engine outage fixes nothing.
 		response, err := proc.Client().Get(proc.BaseURL + "/-/ready") //nolint:noctx // test probe
 		if err != nil {
@@ -244,8 +244,8 @@ func TestHealthReportsALostDockerConnection(t *testing.T) {
 
 		defer response.Body.Close()
 
-		if response.StatusCode != http.StatusOK {
-			t.Errorf("GET /-/ready = %d while the engine is down, want 200", response.StatusCode)
+		if response.StatusCode != http.StatusServiceUnavailable {
+			t.Errorf("GET /-/ready = %d while the engine is down, want 503", response.StatusCode)
 		}
 
 		if got := countServices(t, proc); got != servicesBefore {

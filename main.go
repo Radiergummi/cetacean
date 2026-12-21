@@ -935,7 +935,7 @@ const timelineGrace = 2 * time.Second
 // the task a start-first update replaces, to let go of the timeline.
 const timelineHeldWait = 15 * time.Second
 
-// runHealthcheck probes the server's readiness with the configuration the
+// runHealthcheck probes the server's liveness with the configuration the
 // server itself would load, so a listen address, base path or TLS set in any
 // source is the one probed.
 func runHealthcheck(flags *config.Flags) int {
@@ -981,7 +981,7 @@ func healthcheckURL(listenAddr, basePath string, tlsEnabled bool) (string, error
 	target := url.URL{
 		Scheme: scheme,
 		Host:   net.JoinHostPort(host, port),
-		Path:   basePath + "/-/ready",
+		Path:   basePath + "/-/health",
 	}
 
 	return target.String(), nil
