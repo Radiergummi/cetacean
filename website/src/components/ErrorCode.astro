@@ -21,11 +21,8 @@ interface Props {
 
 const { code, title, status, suggestion } = Astro.props;
 ---
-<ReferenceEntry
-    id={code}
-    class="text-sm"
-    anchor
->
+
+<ReferenceEntry id={code} class="text-sm" anchor>
   <Fragment slot="heading">
     <code>{code}</code>
     <span class="text-sm font-medium text-muted-foreground">{title}</span>

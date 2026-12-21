@@ -14,9 +14,15 @@ interface Props {
 
 const { title, description, slug, lastModified, alternate } = Astro.props;
 ---
+
 <html lang="en">
   <head>
-    <Head title={title} description={description} lastModified={lastModified} alternate={alternate} />
+    <Head
+      title={title}
+      description={description}
+      lastModified={lastModified}
+      alternate={alternate}
+    />
     <slot name="head" />
   </head>
 

@@ -2,13 +2,13 @@
 import Heading from "@/components/Heading.astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import ErrorCode from "../../components/ErrorCode.astro";
-import {errorDomains, errorsInDomain} from "@/lib/errors.ts";
-import {generatedPage} from "@/lib/pages.ts";
+import { errorDomains, errorsInDomain } from "@/lib/errors.ts";
+import { generatedPage } from "@/lib/pages.ts";
 
-const {description, markdown, title} = generatedPage("/api/errors");
+const { description, markdown, title } = generatedPage("/api/errors");
 const domains = errorDomains.map((domain) => ({
-    ...domain,
-    errors: errorsInDomain(domain.prefix),
+  ...domain,
+  errors: errorsInDomain(domain.prefix),
 }));
 
 /**
@@ -16,51 +16,47 @@ const domains = errorDomains.map((domain) => ({
  * most pages on the site, and the codes are already grouped and alphabetical
  * within a group, so the domain is the only thing left to navigate by.
  */
-const headings = domains.map(({label, prefix}) => ({
-    depth: 2,
-    slug: prefix,
-    text: `${prefix}: ${label}`,
+const headings = domains.map(({ label, prefix }) => ({
+  depth: 2,
+  slug: prefix,
+  text: `${prefix}: ${label}`,
 }));
 ---
+
 <DocsLayout
-    title={title}
-    description={description}
-    slug="api/errors"
-    headings={headings}
-    markdownUrl={markdown}
+  title={title}
+  description={description}
+  slug="api/errors"
+  headings={headings}
+  markdownUrl={markdown}
 >
-    <p>
-        A domain-specific error carries a stable code as the last path segment of the
-        <code>type</code> field in its
-        <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem document —
-        <code>"type": "/api/errors/SVC001"</code> is the entry below. Generic HTTP errors
-        use <code>about:blank</code> and have no code.
-    </p>
-    <p>
-        A running Cetacean serves the same catalog at <code>GET /api/errors</code>, and one
-        entry at <code>GET /api/errors/{"{code}"}</code>. This page is generated from the
-        same source, so the two cannot disagree.
-    </p>
+  <p>
+    A domain-specific error carries a stable code as the last path segment of the
+    <code>type</code> field in its
+    <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem document —
+    <code>"type": "/api/errors/SVC001"</code> is the entry below. Generic HTTP errors use{" "}
+    <code>about:blank</code> and have no code.
+  </p>
+  <p>
+    A running Cetacean serves the same catalog at <code>GET /api/errors</code>, and one entry at{" "}
+    <code>GET /api/errors/{"{code}"}</code>. This page is generated from the same source, so the two
+    cannot disagree.
+  </p>
 
-    {domains.map(({errors, label, prefix}) => (
-        <>
-            <Heading level="2" id={prefix} anchor>
-                <span class="px-1.5 py-1 rounded-md me-2.5 bg-primary text-primary-foreground">
-                    {prefix}
-                </span>
-                <span>{label}</span>
-            </Heading>
+  {domains.map(({ errors, label, prefix }) => (
+    <>
+      <Heading level="2" id={prefix} anchor>
+        <span class="px-1.5 py-1 rounded-md me-2.5 bg-primary text-primary-foreground">
+          {prefix}
+        </span>
+        <span>{label}</span>
+      </Heading>
 
-            {errors.map(({code, description, status, suggestion, title}) => (
-                <ErrorCode
-                    code={code}
-                    title={title}
-                    status={status}
-                    suggestion={suggestion}
-                >
-                    {description}
-                </ErrorCode>
-            ))}
-        </>
-    ))}
+      {errors.map(({ code, description, status, suggestion, title }) => (
+        <ErrorCode code={code} title={title} status={status} suggestion={suggestion}>
+          {description}
+        </ErrorCode>
+      ))}
+    </>
+  ))}
 </DocsLayout>

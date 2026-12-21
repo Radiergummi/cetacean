@@ -59,19 +59,26 @@ const jsonLd: Record<string, unknown> = isHome
       ...(lastModified && { dateModified: lastModified.toISOString() }),
     };
 
-const breadcrumbLd = !isHome ? {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: siteName, item: Astro.site?.href },
-    { "@type": "ListItem", position: 2, name: title },
-  ],
-} : null;
+const breadcrumbLd = !isHome
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: siteName, item: Astro.site?.href },
+        { "@type": "ListItem", position: 2, name: title },
+      ],
+    }
+  : null;
 
-const ldScripts = [jsonLd, breadcrumbLd].filter(Boolean).map(
-  (ld) => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`
-).join("\n");
+const ldScripts = [jsonLd, breadcrumbLd]
+  .filter(Boolean)
+  .map(
+    (ld) =>
+      `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+  )
+  .join("\n");
 ---
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
@@ -85,7 +92,12 @@ const ldScripts = [jsonLd, breadcrumbLd].filter(Boolean).map(
     href={alternateUrl}
   />
 )}
-<link rel="alternate" type="application/atom+xml" title="Cetacean Releases" href="/changelog.atom" />
+<link
+  rel="alternate"
+  type="application/atom+xml"
+  title="Cetacean Releases"
+  href="/changelog.atom"
+/>
 
 <meta property="og:type" content={isHome ? "website" : "article"} />
 <meta property="og:title" content={title} />
@@ -102,9 +114,11 @@ const ldScripts = [jsonLd, breadcrumbLd].filter(Boolean).map(
 
 <ClientRouter />
 <script is:inline>
-  (function() {
+  (function () {
     const theme = localStorage.getItem("theme") || "system";
-    const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const dark =
+      theme === "dark" ||
+      (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     if (dark) document.documentElement.classList.add("dark");
   })();
 </script>

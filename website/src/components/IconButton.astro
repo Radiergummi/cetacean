@@ -1,5 +1,5 @@
 ---
-import type {HTMLAttributes} from "astro/types";
+import type { HTMLAttributes } from "astro/types";
 
 /**
  * The ghost control the header, the theme toggle and a diagram's toolbar share:
@@ -16,18 +16,19 @@ import type {HTMLAttributes} from "astro/types";
  */
 type Props = Omit<HTMLAttributes<"a">, "type"> & Pick<HTMLAttributes<"button">, "disabled">;
 
-const {href, class: className, ...rest} = Astro.props;
+const { href, class: className, ...rest } = Astro.props;
 
 const Tag = href ? "a" : "button";
-const tagProps = href ? {href} : {type: "button" as const};
+const tagProps = href ? { href } : { type: "button" as const };
 ---
+
 <Tag
-    class:list={[
-        "cursor-pointer text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
-        className,
-    ]}
-    {...tagProps}
-    {...rest}
+  class:list={[
+    "cursor-pointer text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+    className,
+  ]}
+  {...tagProps}
+  {...rest}
 >
-    <slot />
+  <slot />
 </Tag>

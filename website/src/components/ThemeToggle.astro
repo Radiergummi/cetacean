@@ -24,7 +24,8 @@ import IconButton from "./IconButton.astro";
     window.__getTheme = () => localStorage.getItem("theme") || "system";
 
     window.__applyTheme = (theme) => {
-      const dark = theme === "dark" ||
+      const dark =
+        theme === "dark" ||
         (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.classList.toggle("dark", dark);
     };
@@ -33,19 +34,18 @@ import IconButton from "./IconButton.astro";
 
     const themeLabels = { light: "Light theme", dark: "Dark theme", system: "System theme" };
 
-    window.__updateThemeUI = function(theme) {
+    window.__updateThemeUI = function (theme) {
       const toggle = document.getElementById("theme-toggle");
       toggle.dataset.theme = theme;
       toggle.setAttribute("aria-label", "Toggle theme, current: " + themeLabels[theme]);
     };
 
-    window.matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", () => {
-        if (window.__getTheme() === "system") {
-          window.__applyTheme("system");
-          window.__updateThemeUI("system");
-        }
-      });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (window.__getTheme() === "system") {
+        window.__applyTheme("system");
+        window.__updateThemeUI("system");
+      }
+    });
 
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#theme-toggle")) return;

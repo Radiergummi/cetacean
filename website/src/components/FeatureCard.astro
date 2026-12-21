@@ -2,27 +2,30 @@
 import { ChevronRight } from "@lucide/astro";
 
 interface Props {
-    href: string;
-    icon: string;
-    title: string;
+  href: string;
+  icon: string;
+  title: string;
 }
 
-const {href, icon, title} = Astro.props;
+const { href, icon, title } = Astro.props;
 ---
+
 <li class="contents">
-    <a href={href} class="group flex flex-col rounded-2xl bg-accent p-6 gap-3">
-        <h2 class="text-xl font-medium">
-            <span class="me-2">{icon}</span>
-            {title}
-        </h2>
+  <a href={href} class="group flex flex-col rounded-2xl bg-accent p-6 gap-3">
+    <h2 class="text-xl font-medium">
+      <span class="me-2">{icon}</span>
+      {title}
+    </h2>
 
-        <p class="text-base text-muted-foreground">
-            <slot />
-        </p>
+    <p class="text-base text-muted-foreground">
+      <slot />
+    </p>
 
-        <span class="mt-auto self-end text-accent-foreground font-medium text-sm flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1">
-            <span class="opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">Read more</span>
-            <ChevronRight class="size-4 opacity-50 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-        </span>
-    </a>
+    <span class="mt-auto self-end text-accent-foreground font-medium text-sm flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1">
+      <span class="opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        Read more
+      </span>
+      <ChevronRight class="size-4 opacity-50 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+    </span>
+  </a>
 </li>

@@ -1,13 +1,13 @@
 ---
 import AnchorLink from "./AnchorLink.astro";
-import type {HTMLAttributes} from "astro/types";
+import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"section"> {
-    id: string;
-    anchor?: boolean;
+  id: string;
+  anchor?: boolean;
 }
 
-const {id, class: className, anchor = false, ...rest} = Astro.props;
+const { id, class: className, anchor = false, ...rest } = Astro.props;
 
 /**
  * The card every reference on the site is drawn in. It lives here rather than at
@@ -15,8 +15,9 @@ const {id, class: className, anchor = false, ...rest} = Astro.props;
  * its negative margins have to be the padding, and two numbers that must agree
  * cannot be stated in different files.
  */
-const cardClass = "group mt-2 rounded-lg border px-4 py-3.5 " +
-    "target:border-active target:ring-1 target:ring-active";
+const cardClass =
+  "group mt-2 rounded-lg border px-4 py-3.5 " +
+  "target:border-active target:ring-1 target:ring-active";
 
 /**
  * Rendered rather than probed with `Astro.slots.has`, which only reports whether
@@ -27,23 +28,24 @@ const description = (await Astro.slots.render("default")).trim();
 
 const facts = Astro.slots.has("facts") ? (await Astro.slots.render("facts")).trim() : "";
 ---
+
 <section {...rest} id={id} class:list={[cardClass, className]}>
-    <header class="mb-1.5 flex items-center gap-2 code-heading">
-        <slot name="heading" />
-        {anchor && <AnchorLink id={id} class="ms-auto" />}
-    </header>
+  <header class="mb-1.5 flex items-center gap-2 code-heading">
+    <slot name="heading" />
+    {anchor && <AnchorLink id={id} class="ms-auto" />}
+  </header>
 
-    {description && (
-        <div
-            class="mb-3 leading-relaxed [&>:first-child]:mt-0 [&>:last-child]:mb-0"
-            set:html={description}
-        />
-    )}
+  {description && (
+    <div
+      class="mb-3 leading-relaxed [&>:first-child]:mt-0 [&>:last-child]:mb-0"
+      set:html={description}
+    />
+  )}
 
-    {facts && (
-        <footer
-            class="-mx-4 -mb-3.5 rounded-b-inner border-t bg-muted px-4 py-2 text-sm text-muted-foreground"
-            set:html={facts}
-        />
-    )}
+  {facts && (
+    <footer
+      class="-mx-4 -mb-3.5 rounded-b-inner border-t bg-muted px-4 py-2 text-sm text-muted-foreground"
+      set:html={facts}
+    />
+  )}
 </section>

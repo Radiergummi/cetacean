@@ -9,16 +9,19 @@
  * on exactly that.
  */
 interface Props {
-    names: string[];
+  names: string[];
 }
 
-const {names} = Astro.props;
+const { names } = Astro.props;
 ---
+
 <ul class="flex flex-wrap gap-x-1 gap-y-1.5 m-0">
-    {names.map((name, index) => (
-        <li class="contents">
-            {index > 0 && ", "}
-            <a href={`/api/schema#${name}`}><code>{name}</code></a>
-        </li>
-    ))}
+  {names.map((name, index) => (
+    <li class="contents">
+      {index > 0 && ", "}
+      <a href={`/api/schema#${name}`}>
+        <code>{name}</code>
+      </a>
+    </li>
+  ))}
 </ul>
