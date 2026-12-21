@@ -471,16 +471,16 @@
   "go:tailscale.com@v1.106.7": {
    "license": "a7ca6186a7963a0a60740f6047760eec"
   },
-  "npm:@ai-sdk/gateway@4.0.163": {
+  "npm:@ai-sdk/gateway@4.0.167": {
    "license": "b4f9adb7c568904834d0dd6cc98d16c3"
   },
-  "npm:@ai-sdk/provider-utils@5.0.88": {
+  "npm:@ai-sdk/provider-utils@5.0.92": {
    "license": "b4f9adb7c568904834d0dd6cc98d16c3"
   },
   "npm:@ai-sdk/provider@4.0.40": {
    "license": "b4f9adb7c568904834d0dd6cc98d16c3"
   },
-  "npm:@ai-sdk/vue@4.0.191": {
+  "npm:@ai-sdk/vue@4.0.195": {
    "license": "b4f9adb7c568904834d0dd6cc98d16c3"
   },
   "npm:@babel/helper-string-parser@7.29.11": {
@@ -538,9 +538,6 @@
    "license": "05c6130cda97e7600ca91427a41e8a06"
   },
   "npm:@codemirror/streamparser@6.0.0": {
-   "license": "05c6130cda97e7600ca91427a41e8a06"
-  },
-  "npm:@codemirror/view@6.43.15": {
    "license": "05c6130cda97e7600ca91427a41e8a06"
   },
   "npm:@codemirror/view@6.44.3": {
@@ -627,43 +624,43 @@
   "npm:@marijn/find-cluster-break@1.0.4": {
    "license": "9360b00fdd091f05c783b568bdd46c67"
   },
-  "npm:@modelcontextprotocol/client@2.5.0": {
+  "npm:@modelcontextprotocol/client@2.6.0": {
    "license": "0382b0057770ca05e9c350a50aa3b1c1"
   },
-  "npm:@modelcontextprotocol/core@2.5.0": {
+  "npm:@modelcontextprotocol/core@2.6.0": {
    "license": "0382b0057770ca05e9c350a50aa3b1c1"
   },
-  "npm:@modelcontextprotocol/ext-apps@2.0.4": {
+  "npm:@modelcontextprotocol/ext-apps@2.2.0": {
    "license": "0382b0057770ca05e9c350a50aa3b1c1"
   },
   "npm:@opentelemetry/api@1.9.0": {
    "license": "c71d239df91726fc519c6eb72d318ec6"
   },
-  "npm:@rolldown/pluginutils@1.0.1": {
+  "npm:@rolldown/pluginutils@1.1.2": {
    "license": "e1919b3b98b8bf6c1b99fcc60a0ed460"
   },
-  "npm:@scalar/agent-chat@0.12.66": {
+  "npm:@scalar/agent-chat@0.12.68": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/api-client@3.32.0": {
+  "npm:@scalar/api-client@3.33.0": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/api-reference@1.88.0": {
+  "npm:@scalar/api-reference@1.88.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/asyncapi-to-markdown@0.2.22": {
+  "npm:@scalar/asyncapi-to-markdown@0.2.24": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/asyncapi-upgrader@0.1.28": {
+  "npm:@scalar/asyncapi-upgrader@0.1.30": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/blocks@0.13.0": {
+  "npm:@scalar/blocks@0.14.0": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/components@0.38.2": {
+  "npm:@scalar/components@0.38.4": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/helpers@0.21.2": {
+  "npm:@scalar/helpers@0.21.4": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
   "npm:@scalar/highlight@0.9.1": {
@@ -672,58 +669,58 @@
   "npm:@scalar/icons@0.7.13": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/json-magic@0.24.4": {
+  "npm:@scalar/json-magic@0.24.6": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/localization@0.2.20": {
+  "npm:@scalar/localization@0.2.22": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/markdown@0.2.1": {
+  "npm:@scalar/markdown@0.2.3": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/oas-utils@0.20.35": {
+  "npm:@scalar/oas-utils@0.20.37": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/openapi-to-markdown@1.8.0": {
+  "npm:@scalar/openapi-to-markdown@1.8.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
   "npm:@scalar/openapi-types@0.9.10": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/openapi-upgrader@0.5.7": {
+  "npm:@scalar/openapi-upgrader@0.5.9": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/schemas@0.24.0": {
+  "npm:@scalar/schemas@0.24.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/sidebar@0.13.10": {
+  "npm:@scalar/sidebar@0.13.12": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/snippetz@0.12.0": {
+  "npm:@scalar/snippetz@0.12.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/themes@0.23.0": {
+  "npm:@scalar/themes@0.24.0": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
   "npm:@scalar/typebox@0.1.4": {
    "license": "a62f9f2edd97ed0d92f0ef93584dd109"
   },
-  "npm:@scalar/types@0.36.0": {
+  "npm:@scalar/types@0.36.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
   "npm:@scalar/use-codemirror@0.14.22": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/use-hooks@0.5.4": {
+  "npm:@scalar/use-hooks@0.5.6": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/use-toasts@0.11.0": {
+  "npm:@scalar/use-toasts@0.11.2": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/validation@0.6.9": {
+  "npm:@scalar/validation@0.6.11": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
-  "npm:@scalar/workspace-store@0.80.0": {
+  "npm:@scalar/workspace-store@0.81.1": {
    "license": "380cd0a6ad700e1f821f2a509f0dd9ff"
   },
   "npm:@standard-schema/spec@1.1.0": {
@@ -732,19 +729,19 @@
   "npm:@swc/helpers@0.5.23": {
    "license": "d96eba1f1881334d50ffc144276dfa98"
   },
-  "npm:@tanstack/query-core@5.108.7": {
+  "npm:@tanstack/query-core@5.108.8": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
-  "npm:@tanstack/react-query@5.108.7": {
+  "npm:@tanstack/react-query@5.108.8": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
-  "npm:@tanstack/react-virtual@3.14.34": {
+  "npm:@tanstack/react-virtual@3.15.3": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
   "npm:@tanstack/virtual-core@3.17.11": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
-  "npm:@tanstack/virtual-core@3.20.0": {
+  "npm:@tanstack/virtual-core@3.22.1": {
    "license": "a405ee70c632bb938acb7ac5f210e814"
   },
   "npm:@tanstack/vue-virtual@3.13.39": {
@@ -801,55 +798,28 @@
   "npm:@vercel/oidc@3.2.0": {
    "license": "b070d77bfb2c52a1dd6996de0ce5f64c"
   },
-  "npm:@vue/compiler-core@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
   "npm:@vue/compiler-core@3.5.47": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
-  "npm:@vue/compiler-dom@3.5.46": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
   "npm:@vue/compiler-dom@3.5.47": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
-  "npm:@vue/compiler-sfc@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
   "npm:@vue/compiler-sfc@3.5.47": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
-  "npm:@vue/compiler-ssr@3.5.46": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
   "npm:@vue/compiler-ssr@3.5.47": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
-  "npm:@vue/reactivity@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
   "npm:@vue/reactivity@3.5.47": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
-  "npm:@vue/runtime-core@3.5.46": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
   "npm:@vue/runtime-core@3.5.47": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
-  "npm:@vue/runtime-dom@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
   "npm:@vue/runtime-dom@3.5.47": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
-  "npm:@vue/server-renderer@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
   "npm:@vue/server-renderer@3.5.47": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
-  },
-  "npm:@vue/shared@3.5.46": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
   "npm:@vue/shared@3.5.47": {
@@ -882,7 +852,7 @@
   "npm:@xyflow/system@1.0.2": {
    "license": "023119ac20fb1c8c9930abe0bcd19698"
   },
-  "npm:ai@7.1.1": {
+  "npm:ai@7.1.5": {
    "license": "b4f9adb7c568904834d0dd6cc98d16c3"
   },
   "npm:aria-hidden@1.2.6": {
@@ -1077,7 +1047,7 @@
   "npm:highlight.js@11.11.2": {
    "license": "6c081431591d9df696c82dc598fe1423"
   },
-  "npm:highlight.js@11.12.0": {
+  "npm:highlight.js@11.13.0": {
    "license": "6c081431591d9df696c82dc598fe1423"
   },
   "npm:hookable@6.1.1": {
@@ -1113,7 +1083,7 @@
   "npm:lowlight@3.3.0": {
    "license": "dd1081884a92952802f4803110a6bb54"
   },
-  "npm:lucide-react@1.91.0": {
+  "npm:lucide-react@1.94.0": {
    "license": "b495047bd93a9b06913511076f504dab"
   },
   "npm:luxon@3.7.2": {
@@ -1302,7 +1272,7 @@
   "npm:radix-vue@1.9.17": {
    "license": "7c674c98a280d4f5e51a8f174b461482"
   },
-  "npm:react-chartjs-2@6.0.0": {
+  "npm:react-chartjs-2@6.0.1": {
    "license": "8b9beea70bdbdd0e02b7a749c2f00b3f"
   },
   "npm:react-compiler-runtime@1.0.0": {
@@ -1311,10 +1281,10 @@
   "npm:react-dom@19.3.1": {
    "license": "da6d3703ed11cbe42bd212c725957c98"
   },
-  "npm:react-router-dom@7.18.7": {
+  "npm:react-router-dom@7.18.8": {
    "license": "77c9ee6a9c5d5782fb0c50b50d101189"
   },
-  "npm:react-router@7.18.7": {
+  "npm:react-router@7.18.8": {
    "license": "77c9ee6a9c5d5782fb0c50b50d101189"
   },
   "npm:react@19.3.1": {
@@ -1365,7 +1335,7 @@
   "npm:set-cookie-parser@2.7.2": {
    "license": "c5c6c5183a789d122f267c405f685037"
   },
-  "npm:set-cookie-parser@4.0.0": {
+  "npm:set-cookie-parser@4.1.0": {
    "license": "c5c6c5183a789d122f267c405f685037"
   },
   "npm:shebang-command@2.0.0": {
@@ -1404,9 +1374,6 @@
   "npm:tagged-tag@1.0.0": {
    "license": "5c932d88256b4ab958f64a856fa48e8b"
   },
-  "npm:tailwind-merge@3.7.1": {
-   "license": "d4c70c7ce38cea8778f0aed3fc0bef0a"
-  },
   "npm:tailwind-merge@3.7.3": {
    "license": "d4c70c7ce38cea8778f0aed3fc0bef0a"
   },
@@ -1428,7 +1395,7 @@
   "npm:tslib@2.8.1": {
    "license": "0e8d2550baea17eb3072c4f919b36fbf"
   },
-  "npm:tw-animate-css@1.4.0": {
+  "npm:tw-animate-css@1.5.0": {
    "license": "039184dfa0a822397b3f45a435b5b1e5"
   },
   "npm:type-fest@5.10.0": {
@@ -1479,11 +1446,8 @@
   "npm:vue-demi@0.14.10": {
    "license": "25b0ff5a880f9304341ba3ea38842972"
   },
-  "npm:vue-sonner@2.0.9": {
+  "npm:vue-sonner@2.1.0": {
    "license": "c94aa6106139c6d717569e4ec983187f"
-  },
-  "npm:vue@3.5.46": {
-   "license": "1bb85cc9b13b81ef41c81c51866172fc"
   },
   "npm:vue@3.5.47": {
    "license": "1bb85cc9b13b81ef41c81c51866172fc"
