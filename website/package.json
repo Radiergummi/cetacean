@@ -27,15 +27,15 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/geist": "^5.3.1",
-    "@lucide/astro": "^1.90.0",
-    "@scalar/api-reference": "^1.88.0",
+    "@lucide/astro": "^1.94.0",
+    "@scalar/api-reference": "^1.88.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/fontkit": "^2.0.9",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "astro": "^7.5.0",
-    "fontkit": "^3.0.0",
-    "marked": "^18.4.1",
+    "astro": "^7.5.2",
+    "fontkit": "^3.1.1",
+    "marked": "^18.4.2",
     "pagefind": "^1.6.0",
     "pele": "^1.13.0",
     "sirv": "^3.0.2",
@@ -45,14 +45,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/unist": "^3.0.3",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
     "vfile": "^6.0.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
