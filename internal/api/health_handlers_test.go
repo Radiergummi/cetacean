@@ -8,10 +8,12 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	json "github.com/goccy/go-json"
 
 	"github.com/radiergummi/cetacean/internal/api/problem"
+	"github.com/radiergummi/cetacean/internal/cache"
 )
 
 type cancelledResyncer struct{}
@@ -79,4 +81,64 @@ func TestHandleResyncAnswersAFailedSweepWithProblemDetails(t *testing.T) {
 			t.Errorf("%s: detail = %q, want %q", tc.name, problem.Detail, tc.err.Error())
 		}
 	}
+}
+
+type partialHealth struct{}
+
+func (partialHealth) SyncHealth() (bool, cache.SyncReport) {
+	return true, cache.SyncReport{Resources: map[string]cache.ResourceSync{
+		"tasks": {State: "unknown"},
+		"nodes": {State: "fresh", LastAttempt: time.Unix(100, 0), LastSuccess: time.Unix(100, 0)},
+	}}
+}
+
+func TestHealthPartialSync(t *testing.T) {
+	ready := make(chan struct{})
+	close(ready)
+	h := Handlers{ready: ready, liveness: partialHealth{}}
+	w := httptest.NewRecorder()
+	h.HandleHealth(w, httptest.NewRequest(http.MethodGet, "/-/health", nil))
+	body := w.Body.String()
+	if strings.Contains(body, "0001-") || strings.Contains(body, "lastSyncAt") ||
+		!strings.Contains(body, `"tasks":{"state":"unknown"}`) ||
+		!strings.Contains(body, `"lastSuccess"`) {
+		t.Fatal(body)
+	}
+}
+
+type readinessProbe struct {
+	connected bool
+	tasks     string
+}
+
+func (p *readinessProbe) SyncHealth() (bool, cache.SyncReport) {
+	return p.connected, cache.SyncReport{Resources: map[string]cache.ResourceSync{
+		"nodes": {State: "fresh"}, "services": {State: "fresh"}, "tasks": {State: p.tasks},
+	}}
+}
+
+func TestReadinessRecovery(t *testing.T) {
+	ch := make(chan struct{})
+	p := &readinessProbe{true, "fresh"}
+	h := Handlers{ready: ch, liveness: p}
+	check := func(want int) {
+		t.Helper()
+		for path, handler := range map[string]http.HandlerFunc{"/-/ready": h.HandleReady, "/-/health": h.HandleHealth} {
+			w := httptest.NewRecorder()
+			handler(w, httptest.NewRequest(http.MethodGet, path, nil))
+			if path == "/-/health" && w.Code != 200 || path == "/-/ready" && w.Code != want {
+				t.Fatalf("%s: %d", path, w.Code)
+			}
+		}
+	}
+	check(503)
+	close(ch)
+	check(200)
+	p.tasks = "unknown"
+	check(503)
+	p.tasks = "fresh"
+	p.connected = false
+	check(503)
+	p.connected = true
+	check(200)
 }

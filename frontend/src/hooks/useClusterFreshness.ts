@@ -4,13 +4,19 @@ import { useQuery } from "@tanstack/react-query";
 /** The watcher block of GET /-/health. Absent when no watcher is attached. */
 interface WatcherHealth {
   connected: boolean;
+  watchingSince?: string;
+  resources?: Record<string, { state: "fresh" | "stale" | "unknown" }>;
   lastSyncAt?: string;
   lastSyncAgeSeconds?: number;
 }
 
 export interface ClusterFreshness {
   /** Whether Cetacean is still tracking the cluster. */
-  tracking: boolean;
+  watchingSince?: string | undefined;
+  tracking: boolean | undefined;
+  lastVerified: number | undefined;
+  unknown: string[];
+  stale: string[];
 
   lastSyncAgeSeconds: number | undefined;
 }
@@ -22,35 +28,59 @@ const clusterFreshnessQueryKey = ["cluster-freshness"] as const;
  * Losing the Docker connection does not disconnect the browser, so nothing else
  * distinguishes a live dashboard from a frozen one.
  *
- * A failed or unrecognised response reports `tracking: true`: warn about known
- * staleness, not about a failed poll.
+ * A failed poll retains the last observation but cannot confirm tracking.
  */
-export function useClusterFreshness(): ClusterFreshness {
-  const { data } = useQuery({
+export function useClusterFreshness({ poll = false } = {}): ClusterFreshness {
+  const { data, isError, dataUpdatedAt, isStale } = useQuery({
     queryKey: clusterFreshnessQueryKey,
-    queryFn: async (): Promise<WatcherHealth | null> => {
+    enabled: poll,
+    retry: false,
+    queryFn: async (): Promise<WatcherHealth> => {
       const response = await fetch(apiPath("/-/health"), {
+        signal: AbortSignal.timeout(10_000),
         headers: { Accept: "application/json" },
       });
 
       if (!response.ok) {
-        return null;
+        throw new Error("Health check failed");
       }
 
       const body = (await response.json()) as { watcher?: WatcherHealth };
 
-      return body.watcher ?? null;
+      if (
+        typeof body?.watcher?.connected !== "boolean" ||
+        Object.values(body.watcher.resources ?? {}).some(
+          (entry) => !["fresh", "stale", "unknown"].includes(entry?.state),
+        )
+      ) {
+        throw new Error("Invalid watcher health");
+      }
+      return body.watcher;
     },
     refetchInterval: 30_000,
-    staleTime: 15_000,
+    staleTime: 60_000,
   });
 
   if (!data) {
-    return { tracking: true, lastSyncAgeSeconds: undefined };
+    return {
+      tracking: undefined,
+      lastVerified: undefined,
+      unknown: [],
+      stale: [],
+      lastSyncAgeSeconds: undefined,
+    };
   }
 
+  const resources = Object.entries(data.resources ?? {});
+  const names = (state: "unknown" | "stale") =>
+    resources.filter(([, entry]) => entry.state === state).map(([name]) => name);
+
   return {
-    tracking: data.connected,
+    watchingSince: !isError && data.connected ? data.watchingSince : undefined,
+    tracking: isError || isStale ? undefined : data.connected,
+    lastVerified: dataUpdatedAt,
+    unknown: names("unknown"),
+    stale: names("stale"),
     lastSyncAgeSeconds: data.lastSyncAgeSeconds,
   };
 }

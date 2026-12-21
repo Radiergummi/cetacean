@@ -190,9 +190,11 @@ indicator reports:
 | -------------------------------------------- | ----------------------------------------------------------- |
 | `cetacean_watcher_connected`                 | `1` while the Docker event stream is up, `0` while retrying |
 | `cetacean_cache_last_sync_timestamp_seconds` | When the last full sync with Docker succeeded               |
-| `cetacean_cache_sync_failures_total`         | Full syncs that failed                                      |
+| `cetacean_cache_sync_failures_total`         | Syncs that missed at least one resource type                                      |
 
-Alert on the first, since a frozen dashboard is worse than a missing one:
+Use `cetacean_resource_sync_success == 0` to find resource types that failed to refresh.
+
+Alert on a lost connection, since a frozen dashboard is worse than a missing one:
 
 ```yaml
 - alert: CetaceanLostDocker

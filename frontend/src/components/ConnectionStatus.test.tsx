@@ -1,5 +1,5 @@
 import { ConnectionProvider } from "../hooks/useResourceStream";
-import ConnectionStatus from "./ConnectionStatus";
+import ConnectionStatus, { ResourceSyncWarning } from "./ConnectionStatus";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -44,22 +44,22 @@ function createWrapper(connected: boolean, lastEventAt: number | null) {
 }
 
 describe("ConnectionStatus", () => {
-  it("shows 'Live' when connected", () => {
+  it("shows 'Live' when connected", async () => {
     stubHealth({ connected: true });
     render(<ConnectionStatus />, { wrapper: createWrapper(true, null) });
-    expect(screen.getByText("Live")).toBeInTheDocument();
+    expect(await screen.findByText("Live")).toBeInTheDocument();
   });
 
-  it("shows 'Reconnecting' when disconnected", () => {
+  it("shows 'Reconnecting' when disconnected", async () => {
     stubHealth({ connected: true });
     render(<ConnectionStatus />, { wrapper: createWrapper(false, null) });
     expect(screen.getByText("Reconnecting")).toBeInTheDocument();
   });
 
-  it("shows 'Live' when reconnected", () => {
+  it("shows 'Live' when reconnected", async () => {
     stubHealth({ connected: true });
     render(<ConnectionStatus />, { wrapper: createWrapper(true, Date.now()) });
-    expect(screen.getByText("Live")).toBeInTheDocument();
+    expect(await screen.findByText("Live")).toBeInTheDocument();
   });
 });
 
@@ -105,13 +105,13 @@ describe("ConnectionStatus cluster freshness", () => {
     expect(screen.queryByText("Stale")).not.toBeInTheDocument();
   });
 
-  it("stays 'Live' against a server that reports no watcher at all", async () => {
+  it("shows unknown against a server that reports no watcher at all", async () => {
     stubHealth(null);
 
     render(<ConnectionStatus />, { wrapper: createWrapper(true, null) });
 
     await waitFor(() => {
-      expect(screen.getByText("Live")).toBeInTheDocument();
+      expect(screen.getByText("Unknown")).toBeInTheDocument();
     });
   });
 
@@ -147,3 +147,51 @@ describe("ConnectionStatus cluster freshness", () => {
     );
   });
 });
+
+it("distinguishes unverified and stale lists while events are live", async () => {
+  stubHealth({
+    connected: true,
+    resources: {
+      tasks: { state: "unknown" },
+      services: { state: "stale" },
+      nodes: { state: "fresh" },
+    },
+  });
+  render(
+    <>
+      <ConnectionStatus />
+      <ResourceSyncWarning />
+    </>,
+    { wrapper: createWrapper(true, null) },
+  );
+  expect(await screen.findByText("Partial")).toBeInTheDocument();
+  expect(screen.getByText(/Unverified lists \(tasks\)/)).toBeInTheDocument();
+  expect(screen.getByText(/Last known data \(services\)/)).toBeInTheDocument();
+  expect(screen.queryByText("Live")).toBeNull();
+});
+
+it.each([new Response("", { status: 503 }), new Response('{"watcher":{"connected":"yes"}}')])(
+  "retains the last verification on poll errors",
+  async (response) => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(
+      ["cluster-freshness"],
+      { connected: true },
+      { updatedAt: Date.now() - 120_000 },
+    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+    render(
+      <QueryClientProvider client={client}>
+        <ConnectionProvider value={{ connected: true, lastEventAt: null }}>
+          <ConnectionStatus />
+        </ConnectionProvider>
+      </QueryClientProvider>,
+    );
+    await waitFor(() => expect(client.getQueryState(["cluster-freshness"])?.status).toBe("error"));
+    expect(screen.getByText("Unknown")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveAttribute(
+      "title",
+      expect.stringContaining("last checked"),
+    );
+  },
+);

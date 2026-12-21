@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- The dashboard, `/-/health`, and Prometheus report which Docker lists were last verified. History shows when the current observation interval began.
+- `compose.observer.yaml` runs a local read-only dashboard with `tecnativa/docker-socket-proxy`.
 - The MCP `get_logs` tool takes `wait`, blocking until a matching line is logged, so an agent can wait for a job or deploy in one call
 - The History page links to the annotations list, carrying its tag filter
 - The MCP server's instructions point agents at the documentation site and its `llms.txt`
@@ -17,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
 ### Changed
+- Snapshots and timeline databases now live in `swarm-<id>/` under the data directory. **Upgrades start with fresh history.** Cetacean keeps old files but can't verify which Swarm they belong to.
+- `/-/ready` returns 503 when tracking stops or a core list fails. The image health check probes `/-/health` so a Docker outage alone doesn't trigger a restart.
+- Cetacean buffers Docker events during slow reads and retries less often when the event stream repeatedly disconnects.
 - `POST /tasks/{id}/exec` answers `503` while Cetacean shuts down
 - The exec terminal refuses a WebSocket upgrade sending `Sec-Fetch-Site: none`, or any cross-site `Sec-Fetch-Site` with no `Origin`
 - A `PATCH` with an unsupported `Content-Type` answers `415` even when its precondition fails, and `404` first when the resource it names is gone

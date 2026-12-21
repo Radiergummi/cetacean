@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"math/rand/v2"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -140,8 +141,10 @@ type Watcher struct {
 	refreshWaiting atomic.Int32
 
 	// Whether the watcher is still tracking the cluster. See Liveness.
-	connected atomic.Bool
-	lastSync  atomic.Int64 // UnixNano; zero until the first sync
+	connected       atomic.Bool
+	watchingSince   atomic.Pointer[time.Time]
+	report          atomic.Pointer[cache.SyncReport]
+	hasSnapshotData atomic.Bool
 }
 
 // setConnected records reachability for both /-/health and /-/metrics.
@@ -150,19 +153,14 @@ func (w *Watcher) setConnected(connected bool) {
 	metrics.SetWatcherConnected(connected)
 }
 
-// Liveness reports whether the event stream is established, and when a full
-// sync last reached the engine (zero before the first). Safe from any
-// goroutine.
-func (w *Watcher) Liveness() (connected bool, lastSync time.Time) {
-	if nanos := w.lastSync.Load(); nanos != 0 {
-		lastSync = time.Unix(0, nanos)
-	}
-
-	return w.connected.Load(), lastSync
+// Liveness reports stream connectivity and the last complete sweep.
+func (w *Watcher) Liveness() (bool, time.Time) {
+	connected, report := w.SyncHealth()
+	return connected, report.LastComplete
 }
 
 func NewWatcher(client DockerClient, store Store, snapshotPath string) *Watcher {
-	return &Watcher{
+	w := &Watcher{
 		client:       client,
 		store:        store,
 		ready:        make(chan struct{}),
@@ -175,6 +173,8 @@ func NewWatcher(client DockerClient, store Store, snapshotPath string) *Watcher 
 
 		resyncRequests: make(chan chan error),
 	}
+	w.report.Store(initialReport())
+	return w
 }
 
 // SetTaskPollInterval sets how often the event loop re-lists every task, zero
@@ -210,6 +210,8 @@ func (w *Watcher) startWatching(streamSince time.Time) {
 		w.onWatching(streamSince)
 	}
 
+	now := time.Now()
+	w.watchingSince.Store(&now)
 	w.watching.Store(true)
 }
 
@@ -246,7 +248,7 @@ func (w *Watcher) Ready() <-chan struct{} {
 // nothing newer than the snapshot it was loaded from.
 func (w *Watcher) Run(ctx context.Context) {
 	defer func() {
-		if w.lastSync.Load() != 0 {
+		if w.hasSnapshotData.Load() {
 			w.writeSnapshot()
 		}
 	}()
@@ -265,12 +267,18 @@ func (w *Watcher) Run(ctx context.Context) {
 		if ctx.Err() != nil {
 			return
 		}
+		started := time.Now()
 		w.watchEvents(ctx, since, synced)
-		slog.WarnContext(ctx, "event stream disconnected", "retry_in", backoff)
+		if ctx.Err() != nil {
+			return
+		}
+		delay, next := reconnectDelay(backoff, time.Since(started))
+		backoff = next
+		slog.WarnContext(ctx, "event stream disconnected", "retry_in", delay)
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(backoff):
+		case <-time.After(delay):
 		}
 		slog.InfoContext(ctx, "re-syncing after reconnect")
 		since = eventsSince()
@@ -278,11 +286,18 @@ func (w *Watcher) Run(ctx context.Context) {
 		if synced {
 			w.writeSnapshot()
 			w.startWatching(since)
-			backoff = 1 * time.Second // Reset on success.
-		} else {
-			backoff = min(backoff*2, maxBackoff)
 		}
 	}
+}
+
+// Repeated list successes say nothing about the stability of /events.
+func reconnectDelay(base, lifetime time.Duration) (time.Duration, time.Duration) {
+	if lifetime >= time.Minute {
+		base = time.Second
+	}
+	// Keep a floor even at the cap so failures cannot spin.
+	jitter := rand.N(base / 5) //nolint:gosec // Non-security retry jitter.
+	return base - jitter, min(base*2, maxBackoff)
 }
 
 // eventsSince is where a stream subscribed after a sync starts: before the sync
@@ -346,7 +361,8 @@ func (w *Watcher) syncLocked(ctx context.Context) error {
 	data, err := w.client.FullSync(ctx)
 	if err != nil {
 		slog.ErrorContext(ctx, "full sync failed", "error", err)
-		metrics.RecordSyncFailure()
+		// No lists are committed when the whole sweep is rejected.
+		w.recordSweep(cache.FullSyncData{}, time.Now())
 
 		return err
 	}
@@ -355,12 +371,12 @@ func (w *Watcher) syncLocked(ctx context.Context) error {
 
 	w.store.ReplaceAll(data)
 	metrics.ObserveSyncDuration(done.Sub(start).Seconds())
-	metrics.RecordSyncSuccess(done)
-	w.lastSync.Store(done.UnixNano())
+	w.recordSweep(data, done)
+	w.hasSnapshotData.Store(true)
 
 	snap := w.store.Snapshot()
 	slog.InfoContext(ctx,
-		"full sync complete",
+		"reconciliation finished",
 		"nodes",
 		snap.NodeCount,
 		"services",
@@ -488,7 +504,18 @@ func isContainerDeath(action events.Action) bool {
 }
 
 func (w *Watcher) watchEvents(ctx context.Context, since time.Time, synced bool) {
+	ctx, stop := context.WithCancelCause(ctx)
 	msgCh, errCh := w.client.Events(ctx, since)
+	queue := make(chan queuedEvent, eventBufferSize)
+	finished := make(chan error, 1)
+	go func() { finished <- receiveEvents(ctx, stop, msgCh, errCh, queue) }()
+	defer func() {
+		stop(nil)
+		w.watching.Store(false)
+		if err := <-finished; err != nil && !errors.Is(err, context.Canceled) {
+			slog.WarnContext(ctx, "event stream ended", "error", err)
+		}
+	}()
 
 	w.loopRunning.Store(true)
 	defer w.loopRunning.Store(false)
@@ -578,34 +605,36 @@ func (w *Watcher) watchEvents(ctx context.Context, since time.Time, synced bool)
 			if timer != nil {
 				timer.Stop()
 			}
-			if len(pending) > 0 {
+			if len(pending) > 0 && !errors.Is(context.Cause(ctx), errOverflow) {
 				flushCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 				w.processBatch(flushCtx, pending)
 				cancel()
 			}
 			return
-		case err := <-errCh:
-			w.watching.Store(false)
-			if err != nil {
-				slog.WarnContext(ctx, "event stream error", "error", err)
+		case item, ok := <-queue:
+			if !ok {
+				w.watching.Store(false)
+				if !errors.Is(context.Cause(ctx), errOverflow) {
+					flushPending()
+				}
+				return
 			}
-			if timer != nil {
-				timer.Stop()
+			if errors.Is(context.Cause(ctx), errOverflow) {
+				return
 			}
-			// Flush pending events with a fresh context — the parent ctx
-			// may already be cancelled if shutdown raced with the stream error.
-			if len(pending) > 0 {
-				flushCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-				w.processBatch(flushCtx, pending)
-				cancel()
+			msg := item.message
+			if lag := time.Since(item.received); lag > time.Second && len(queue) == 0 {
+				slog.WarnContext(ctx, "event intake lag", "delay", lag)
 			}
-			return
-		case msg := <-msgCh:
 			key, action := w.eventKeyFromMsg(msg)
 			if key.id == "" {
 				continue // unrecognized event, skip
 			}
 			pending[key] = pending[key].then(action)
+			if len(pending) >= eventBufferSize {
+				flushPending()
+				continue
+			}
 			if timerC == nil {
 				if timer == nil {
 					timer = time.NewTimer(debounceWindow)
@@ -804,7 +833,10 @@ func (w *Watcher) reconcileScopes(ctx context.Context, scopes []TaskScope) {
 // reconcileTasks re-lists a scope's tasks and applies the difference: SetTask
 // announces only a real change, and a cached task the list lacks is gone.
 // Callers run it on the event loop, so nothing else applies meanwhile.
-func (w *Watcher) reconcileTasks(ctx context.Context, scope TaskScope) error {
+func (w *Watcher) reconcileTasks(ctx context.Context, scope TaskScope) (err error) {
+	if scope == (TaskScope{}) {
+		defer func() { w.recordLists(map[string]bool{"tasks": err == nil}, time.Now()) }()
+	}
 	ctx, cancel := context.WithTimeout(ctx, taskListTimeout)
 	defer cancel()
 

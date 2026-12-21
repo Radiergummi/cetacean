@@ -1156,10 +1156,9 @@ addresses](dashboard#network-addresses) explains the figure.
 an `href`, for an `http` or `https` URL, or a `text`, for any other value. A stack's links also name the `services`
 declaring each one.
 
-`GET /-/health` carries `status`, `version`, `commit`, `buildDate`, and the configured `operationsLevel`, and a
-`watcher` object reporting whether Cetacean is still tracking the cluster: `connected` for the Docker event
-stream, and `lastSyncAt` / `lastSyncAgeSeconds` for the last successful read. `/-/metrics` carries the same as
-`cetacean_watcher_connected`, `cetacean_cache_last_sync_timestamp_seconds` and `cetacean_cache_sync_failures_total`.
+`GET /-/health` reports the server version, operations level, and Docker connection status.
+Check `watcher.resources.tasks.state` before treating an empty task list as zero tasks.
+Only `fresh` confirms the latest read succeeded.
 
 ### Writes
 

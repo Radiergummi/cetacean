@@ -46,12 +46,42 @@ function statusTitle({
   return `Connected${ago ? ` · last event ${ago}` : ""}`;
 }
 
+export function ResourceSyncWarning() {
+  const { unknown, stale } = useClusterFreshness();
+
+  if (!unknown.length && !stale.length) {
+    return null;
+  }
+
+  return (
+    <div
+      role="status"
+      className="mb-4 border-l-2 border-status-warning px-3 py-1 text-sm"
+    >
+      {unknown.length > 0 && (
+        <p>Unverified lists ({unknown.join(", ")}). Empty results may be incomplete.</p>
+      )}
+      {stale.length > 0 && (
+        <p>Last known data ({stale.join(", ")}). Counts and health checks may be outdated.</p>
+      )}
+    </div>
+  );
+}
+
 export default function ConnectionStatus() {
   const { connected, lastEventAt } = useConnection();
-  const { tracking, lastSyncAgeSeconds } = useClusterFreshness();
+  const {
+    tracking,
+    lastVerified,
+    lastSyncAgeSeconds,
+    unknown,
+    stale: outdated,
+  } = useClusterFreshness({ poll: true });
 
   // "Live" over frozen data is the one thing this indicator must not show.
-  const stale = connected && !tracking;
+  const uncertain = connected && tracking === undefined;
+  const partial = connected && tracking && (unknown.length > 0 || outdated.length > 0);
+  const stale = connected && (tracking !== true || partial === true);
   const syncAge = formatSyncAge(lastSyncAgeSeconds);
   const [ago, setAgo] = useState("");
   const [pulsing, setPulsing] = useState(false);
@@ -116,7 +146,15 @@ export default function ConnectionStatus() {
       className="flex items-center gap-1.5"
       role="status"
       aria-live="polite"
-      title={statusTitle({ connected, stale, ago, syncAge })}
+      title={
+        uncertain
+          ? lastVerified
+            ? `Cluster freshness unknown · last checked ${new Date(lastVerified).toLocaleString()}`
+            : "Cluster freshness unknown"
+          : partial
+            ? "Some Docker lists could not be verified"
+            : statusTitle({ connected, stale, ago, syncAge })
+      }
     >
       <div
         data-connected={(connected && !stale) || undefined}
@@ -125,11 +163,11 @@ export default function ConnectionStatus() {
         className="size-2 animate-pulse rounded-full bg-status-danger transition-shadow duration-300 data-connected:animate-none data-connected:bg-status-ok data-pulsing:shadow-[0_0_6px_2px_oklch(from_var(--status-ok)_l_c_h/50%)] data-stale:animate-none data-stale:bg-status-warning"
       />
       <span className="hidden text-xs text-muted-foreground sm:inline">
-        {statusLabel({ connected, stale })}
+        {uncertain ? "Unknown" : partial ? "Partial" : statusLabel({ connected, stale })}
         {connected && !stale && ago ? (
           <span className="hidden min-w-16 tabular-nums xl:inline"> · {ago}</span>
         ) : undefined}
-        {stale && syncAge ? (
+        {stale && !uncertain && syncAge ? (
           <span className="hidden min-w-16 tabular-nums xl:inline"> · {syncAge}</span>
         ) : undefined}
       </span>

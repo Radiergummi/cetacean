@@ -562,7 +562,11 @@ func TestSnapshotSurvivesARestart(t *testing.T) {
 	// the file cannot be there before the service is.
 	awaitCached(t, first, "/services/"+serviceID(t, first, service))
 
-	snapshot := filepath.Join(dataDir, "snapshot.json")
+	cluster, err := env.Docker.SwarmInspect(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot := filepath.Join(dataDir, "swarm-"+cluster.ID, "snapshot.json")
 	awaitFile(t, snapshot)
 
 	// The saved state has to describe the cluster, not merely exist.
@@ -638,7 +642,11 @@ func TestSnapshotIsNotWrittenWhenDisabled(t *testing.T) {
 	// Wait for the sync that would have written it.
 	awaitReady(t, proc)
 
-	if _, err := os.Stat(filepath.Join(dataDir, "snapshot.json")); err == nil {
+	cluster, err := env.Docker.SwarmInspect(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dataDir, "swarm-"+cluster.ID, "snapshot.json")); err == nil {
 		t.Error("a snapshot was written with persistence disabled")
 	} else if !os.IsNotExist(err) {
 		t.Errorf("stat the snapshot: %v", err)

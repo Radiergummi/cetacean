@@ -8,7 +8,6 @@ import (
 	"net/url"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/radiergummi/cetacean/internal/api/problem"
 	"github.com/radiergummi/cetacean/internal/api/sse"
@@ -36,9 +35,9 @@ type ResourceRefresher interface {
 }
 
 // LivenessReporter answers whether the cache is still being kept current.
-// Backed by the watcher's Liveness method, decoupled like Resyncer.
+// Backed by the watcher's SyncHealth method, decoupled like Resyncer.
 type LivenessReporter interface {
-	Liveness() (connected bool, lastSync time.Time)
+	SyncHealth() (bool, cache.SyncReport)
 }
 
 // RouterConfig holds all dependencies and options for NewRouter.

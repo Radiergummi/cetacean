@@ -1,7 +1,7 @@
 import { MockEventSource, createTestQueryClient, createWrapper } from "../test/mocks";
 import ClusterOverview, { describeQuorum } from "./ClusterOverview";
 import { QueryClient } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 // Mock EventSource
@@ -104,6 +104,23 @@ describe("ClusterOverview", () => {
     expect(screen.getByText("47 total · 8 stacks")).toBeInTheDocument();
     expect(screen.getByText("3/3 reachable")).toBeInTheDocument();
     expect(screen.getByText("tolerates 1 manager failure")).toBeInTheDocument();
+
+    act(() => {
+      testQueryClient.setQueryData(["cluster-freshness"], {
+        connected: true,
+        resources: { tasks: { state: "unknown" } },
+      });
+    });
+    await waitFor(() => expect(screen.getAllByText("Unknown")).toHaveLength(3));
+    expect(screen.queryByText("all healthy")).toBeNull();
+    expect(screen.getByText("3/3 ready")).toBeInTheDocument();
+    act(() => {
+      testQueryClient.setQueryData(["cluster-freshness"], {
+        connected: true,
+        resources: { tasks: { state: "fresh" } },
+      });
+    });
+    expect(await screen.findByText("39 running")).toBeInTheDocument();
   });
 });
 

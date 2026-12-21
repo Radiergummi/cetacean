@@ -144,7 +144,7 @@ naming it. So does a value a setting can't parse: an on-off setting takes `true`
 </ConfigParam>
 
 <ConfigParam name="storage.data_dir" flag="-data-dir" env="CETACEAN_DATA_DIR" default="./data">
-  Directory holding `snapshot.json`, `cetacean.db` when [`storage.timeline`][storage.timeline] is on, and, when the [authorization server][oauth.enabled] is enabled, `oauth-tokens.json`. The token file is written regardless of [`storage.snapshot`][storage.snapshot]. Must be writable by the Cetacean process; mount it as a volume in Docker.
+  Directory holding `swarm-<id>/snapshot.json`, `swarm-<id>/cetacean.db` when [`storage.timeline`][storage.timeline] is on, and, when the [authorization server][oauth.enabled] is enabled, `oauth-tokens.json`. The token file is written regardless of [`storage.snapshot`][storage.snapshot]. Must be writable by the Cetacean process; mount it as a volume in Docker.
 </ConfigParam>
 
 <ConfigParam name="tls.cert" flag="-tls-cert" env="CETACEAN_TLS_CERT">
@@ -491,12 +491,12 @@ starting point and uncomment what you need.
 
 ```
 cetacean                  Start the server
-cetacean healthcheck      Exit 0 if ready, 1 otherwise (for Docker HEALTHCHECK)
+cetacean healthcheck      Exit 0 if live, 1 otherwise (for Docker HEALTHCHECK)
 ```
 
 ## Snapshots
 
-Cetacean writes all cached swarm state to `${data_dir}/snapshot.json` after every sync. On startup
+Cetacean writes all cached swarm state to `${data_dir}/swarm-<id>/snapshot.json` after every sync. On startup
 it loads the snapshot to serve stale-but-fast data while the live sync catches up, in every
 representation: JSON, CSV, MCP, and the dashboard alike. Without a snapshot, reads of cluster
 state answer `503` until the first sync, and `/-/ready` answers `503` until then either way.
@@ -506,7 +506,7 @@ Snapshot writes are atomic, so a crash mid-write can't corrupt the file.
 
 Cetacean records every change Docker reports, newest last, up to
 [`storage.history_entries`][storage.history_entries]. With [`storage.timeline`][storage.timeline]
-on, it commits the history to `${data_dir}/cetacean.db` once a second and restores it on startup,
+on, it commits the history to `${data_dir}/swarm-<id>/cetacean.db` once a second and restores it on startup,
 so a restart keeps the record; a crash loses what was recorded since the last write. The database
 is SQLite and belongs to one process. A Cetacean that finds it held waits up to 15 seconds, the
 time a replaced task takes to stop, then logs a warning and keeps its history in memory only. A
@@ -528,12 +528,12 @@ Two meta endpoints, exempt from authentication and content negotiation:
 | Endpoint        | Behavior                                                        | Use for                              |
 |-----------------|-----------------------------------------------------------------|--------------------------------------|
 | `GET /-/health` | Always 200 if the process is running                            | Uptime monitoring, restart policies  |
-| `GET /-/ready`  | 200 after the first sync that reaches the swarm; 503 until then | Load balancers, Docker health checks |
+| `GET /-/ready`  | 200 while tracking with verified node, service, and task lists, otherwise 503 | Data readiness |
 
 `GET /-/health` also reports the version, the operations level, and whether Cetacean is still tracking the cluster;
 the [API][api] page has the fields.
 
-The `cetacean healthcheck` subcommand probes `/-/ready` and is what the built-in Docker
+The `cetacean healthcheck` subcommand probes `/-/health` and is what the built-in Docker
 `HEALTHCHECK` runs. It loads its configuration the way the server does, so it probes the
 configured listen address, base path, and TLS setting. Docker runs it as a separate process
 without the service's command-line flags, though: set anything it must honor in the environment,

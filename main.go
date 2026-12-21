@@ -319,9 +319,20 @@ func run(s settings) error {
 		}
 	}
 
+	var clusterDir string
+	if dataDirReady && (cfg.Snapshot || cfg.Timeline) {
+		clusterDir, err = swarmStorage(context.Background(), cfg.DataDir, dockerClient.SwarmInspect)
+		if err != nil {
+			slog.Warn(
+				"running without snapshot or timeline persistence until restart",
+				"error",
+				err,
+			)
+		}
+	}
 	snapshotPath := ""
-	if cfg.Snapshot && dataDirReady {
-		snapshotPath = filepath.Join(cfg.DataDir, "snapshot.json")
+	if cfg.Snapshot && clusterDir != "" {
+		snapshotPath = filepath.Join(clusterDir, "snapshot.json")
 		if err := stateCache.LoadFromDisk(snapshotPath); err != nil {
 			slog.Info("no snapshot loaded", "error", err)
 		} else {
@@ -334,9 +345,9 @@ func run(s settings) error {
 		timelineStore  timeline.Store
 		timelineWriter *timeline.Writer
 	)
-	if cfg.Timeline && dataDirReady {
+	if cfg.Timeline && clusterDir != "" {
 		timelineStore = restoreTimeline(
-			filepath.Join(cfg.DataDir, "cetacean.db"),
+			filepath.Join(clusterDir, "cetacean.db"),
 			stateCache,
 			cfg.HistoryEntries,
 		)
@@ -928,7 +939,7 @@ const timelineGrace = 2 * time.Second
 // the task a start-first update replaces, to let go of the timeline.
 const timelineHeldWait = 15 * time.Second
 
-// runHealthcheck probes the server's readiness with the configuration the
+// runHealthcheck probes the server's liveness with the configuration the
 // server itself would load, so a listen address, base path or TLS set in any
 // source is the one probed.
 func runHealthcheck(flags *config.Flags) int {
@@ -974,7 +985,7 @@ func healthcheckURL(listenAddr, basePath string, tlsEnabled bool) (string, error
 	target := url.URL{
 		Scheme: scheme,
 		Host:   net.JoinHostPort(host, port),
-		Path:   basePath + "/-/ready",
+		Path:   basePath + "/-/health",
 	}
 
 	return target.String(), nil

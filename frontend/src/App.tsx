@@ -1,6 +1,6 @@
 import { AddAnnotationDialog } from "./components/annotations/AddAnnotationButton";
 import AtomFeedLink from "./components/AtomFeedLink";
-import ConnectionStatus from "./components/ConnectionStatus";
+import ConnectionStatus, { ResourceSyncWarning } from "./components/ConnectionStatus";
 import { ConnectionTracker } from "./components/ConnectionTracker";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
@@ -187,6 +187,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         id="main-content"
         className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8"
       >
+        <ResourceSyncWarning />
         <ErrorBoundary>{children}</ErrorBoundary>
       </main>
       <Footer />

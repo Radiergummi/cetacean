@@ -11,6 +11,9 @@ cetacean_prometheus_request_duration_seconds{}
 cetacean_prometheus_requests_total{status}
 cetacean_recommendations_check_duration_seconds{checker}
 cetacean_recommendations_total{severity}
+cetacean_resource_last_attempt_timestamp_seconds{resource}
+cetacean_resource_last_success_timestamp_seconds{resource}
+cetacean_resource_sync_success{resource}
 cetacean_sse_client_events_dropped_total{}
 cetacean_sse_connections_active{}
 cetacean_sse_events_broadcast_total{}
