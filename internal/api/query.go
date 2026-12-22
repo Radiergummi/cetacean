@@ -23,8 +23,8 @@ var errMalformedQuery = errors.New(
 // listQuery reads the query parameter. One that is all whitespace is no query.
 func listQuery(r *http.Request) (string, error) {
 	for pair := range strings.SplitSeq(r.URL.RawQuery, "&") {
-		name, _, _ := strings.Cut(pair, "=")
-		if name != "query" {
+		raw, _, _ := strings.Cut(pair, "=")
+		if name, err := url.QueryUnescape(raw); err != nil || name != "query" {
 			continue
 		}
 

@@ -381,6 +381,8 @@ func TestQueryRefusesAMalformedURL(t *testing.T) {
 	for raw, want := range map[string]int{
 		"query=state:bogus;x":            http.StatusBadRequest,
 		"query=%zz":                      http.StatusBadRequest,
+		"%71uery=state:failed%zz":        http.StatusBadRequest,
+		"query=x&%71uery=%zz":            http.StatusBadRequest,
 		"limit=5&query=staet:failed;":    http.StatusBadRequest,
 		"query=error:%22a%3Bb%22":        http.StatusOK,
 		"search=a;b&query=state:running": http.StatusOK, // search keeps its behaviour
