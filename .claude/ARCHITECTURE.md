@@ -36,7 +36,8 @@ liability — it is the only part of the previous version of this file that rott
 | `prometheus/`, `prom/` | Query client and proxy; `prom/` is the three result types alone |
 | `recommendations/` | The checkers and the engine that schedules them |
 | `attestations/` | BuildKit provenance, SBOMs and the Dockerfile layer join, fetched on demand by digest and cached; knows OCI, SLSA and SPDX, not Swarm |
-| `filter/`, `integrations/`, `metrics/`, `version/` | expr-lang filtering, third-party label detection, our own instrumentation, build stamps |
+| `query/` | The AIP-160 filter language behind `?query=`, a leaf that knows nothing of Docker; each list's field set lives in `cluster/`. `testdata/cases.json` is a contract with the dashboard's parser |
+| `filter/`, `integrations/`, `metrics/`, `version/` | expr-lang filtering for the deprecated `?filter=`, third-party label detection, our own instrumentation, build stamps |
 | `spec/` | The requirement registry: what each cited specification requires, the tests claiming it, the mutants they must kill |
 | `contract/` | Tests only: invariants every route, MCP tool and resource type must hold, looped over inventories derived from the router, MCP server and OpenAPI spec |
 
