@@ -374,14 +374,14 @@ What an operator means depends on the field's type:
 
 | Type | `:` | `=` and `!=` | `<` `<=` `>` `>=` |
 |---|---|---|---|
-| text | contains; `*` means not empty | equal; `*` at either end is a wildcard | refused |
+| text | contains; an unquoted `*` at either end is a wildcard, and `*` alone means not empty | equal; `*` at either end is a wildcard | refused |
 | keyword, one of a fixed set | equal | equal | refused |
 | number | equal | equal | compared |
 | time | refused | equal | compared |
 | boolean, `true` or `false` | equal | equal | refused |
 | list | has this member; `*` means not empty | refused | refused |
 | map | has this key; `*` means not empty | refused; compare one entry instead | refused |
-| reference | the name contains it, or the ID is equal; `*` means not empty | the name or ID is equal | refused |
+| reference | the name matches as text does, or the ID is equal; `*` alone means not empty | the name or ID is equal | refused |
 
 A number is a whole number. A time is a date such as `2026-11-01`, read as midnight UTC, or a quoted
 [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) timestamp.
@@ -460,7 +460,8 @@ leaves a choice, or Cetacean makes a different one:
 - Numbers have no fraction or exponent, and no field is a duration.
 - No function is defined.
 - `:*` means present on text, lists, maps, and references only; other fields always have a value.
-- `:` reads `*` as a wildcard nowhere else, so `name:web*` looks for the asterisk; write `name = web*`.
+- `:` takes wildcards too: `name:web*` starts with `web`, as `name = web*` does. In quotes, `name:"web*"` looks for the
+  asterisk, while `=` reads a wildcard there as well. A bare word takes none.
 - A key an item doesn't have isn't an error, and no comparison with it matches, not even `!=`.
 - One condition takes one value: write `state:failed OR state:rejected`, not `state:(failed OR rejected)`.
 

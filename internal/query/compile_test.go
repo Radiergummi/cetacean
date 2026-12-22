@@ -93,6 +93,11 @@ func TestOperators(t *testing.T) {
 		{`name = "*b-f*"`, web, api},
 		{`name = "front*"`, item{name: "frontend"}, web},
 		{`name = "*web"`, item{name: "myweb"}, web},
+		{"name:web*", web, item{name: "myweb"}},
+		{"name:*end", web, item{name: "endless"}},
+		{"name:*b-f*", web, api},
+		{`name:"web*"`, item{name: "a web* b"}, web},
+		{`name:"*"`, item{name: "a*b"}, web},
 		{"name != api", web, api},
 		{`name != "web*"`, api, web},
 
@@ -131,6 +136,9 @@ func TestOperators(t *testing.T) {
 		{"label:*", shop, none},
 		{"label.beta:*", flag, shop},
 		{"label.com.docker.stack.namespace:SHO", shop, none},
+		{"label.com.docker.stack.namespace:s*", shop, item{
+			labels: map[string]string{"com.docker.stack.namespace": "myshop"},
+		}},
 		{"label.com.docker.stack.namespace = shop", shop, flag},
 		{"label.com.docker.stack.namespace = \"s*\"", shop, flag},
 		{"label.com.docker.stack.namespace != other", shop, flag},
@@ -139,6 +147,7 @@ func TestOperators(t *testing.T) {
 		}, shop},
 
 		{"service:front", web, api},
+		{"service:web*", web, item{name: "myweb"}},
 		{"service:id-failed", failed, running},
 		{"service = web-frontend", web, api},
 		{"service = id-failed", failed, running},

@@ -190,7 +190,7 @@ func (f Field[T]) allows(n *Node) bool {
 // testEqual reads OpNe as OpEq; test negates it.
 func (f Field[T]) testEqual(n *Node) (func(Value) bool, error) {
 	arg := strings.ToLower(n.Arg.Text)
-	present := n.Op == OpHas && arg == "*"
+	present := n.Op == OpHas && arg == "*" && !n.Arg.Quoted
 
 	switch f.Kind {
 	case Keyword:
@@ -245,7 +245,7 @@ func (f Field[T]) testEqual(n *Node) (func(Value) bool, error) {
 			return func(v Value) bool { return v.text != "" || v.id != "" }, nil
 		}
 
-		name := textTest(n.Op, arg)
+		name := textTest(n)
 
 		return func(v Value) bool {
 			return v.text != "" && name(v.text) || strings.ToLower(v.id) == arg
@@ -256,7 +256,7 @@ func (f Field[T]) testEqual(n *Node) (func(Value) bool, error) {
 			return func(v Value) bool { return v.text != "" }, nil
 		}
 
-		name := textTest(n.Op, arg)
+		name := textTest(n)
 
 		return func(v Value) bool { return name(v.text) }, nil
 	}
@@ -281,7 +281,7 @@ func mapTest(n *Node, arg string, present bool) func(Value) bool {
 		return func(v Value) bool { return hasKey(v.entries, key) }
 	}
 
-	value := textTest(n.Op, arg)
+	value := textTest(n)
 
 	return func(v Value) bool { return anyEntry(v.entries, key, value) }
 }
@@ -312,14 +312,18 @@ func hasKey(entries map[string]string, key string) bool {
 	return anyEntry(entries, key, func(string) bool { return true })
 }
 
-// textTest compares text to want, already lower-cased. A has test looks for
-// it anywhere; an equality test reads a "*" at either end as a wildcard.
-func textTest(op Op, want string) func(string) bool {
+// textTest compares text to the restriction's value, reading a "*" at either
+// end as a wildcard. A has test looks for a value without one anywhere, and
+// takes a quoted "*" literally; an equality test does not, as in AIP-160.
+func textTest(n *Node) func(string) bool {
+	want := strings.ToLower(n.Arg.Text)
 	compare := func(s string) bool { return s == want }
 
-	if op == OpHas {
+	if n.Op == OpHas {
 		compare = func(s string) bool { return strings.Contains(s, want) }
-	} else {
+	}
+
+	if n.Op != OpHas || !n.Arg.Quoted {
 		rest, open := strings.CutPrefix(want, "*")
 		rest, openEnd := strings.CutSuffix(rest, "*")
 
