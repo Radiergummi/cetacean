@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/radiergummi/cetacean/internal/api/problem"
@@ -14,8 +15,24 @@ import (
 // conditions without a word.
 var errRepeatedQuery = errors.New("query given more than once")
 
+// errMalformedQuery refuses a query net/url drops, which would list everything.
+var errMalformedQuery = errors.New(
+	`query is not valid in a URL; percent-encode it, ";" as %3B and "%" as %25`,
+)
+
 // listQuery reads the query parameter. One that is all whitespace is no query.
 func listQuery(r *http.Request) (string, error) {
+	for pair := range strings.SplitSeq(r.URL.RawQuery, "&") {
+		name, _, _ := strings.Cut(pair, "=")
+		if name != "query" {
+			continue
+		}
+
+		if _, err := url.ParseQuery(pair); err != nil {
+			return "", errMalformedQuery
+		}
+	}
+
 	values := r.URL.Query()["query"]
 
 	switch len(values) {

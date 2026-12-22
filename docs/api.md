@@ -432,7 +432,7 @@ A query that can't be read is refused with `400`, never answered with an empty l
 | Code | When |
 |---|---|
 | [`FLT001`](api/errors#FLT001) | It holds more than 1,000 characters, 50 conditions, or 10 levels of parentheses |
-| [`FLT002`](api/errors#FLT002) | It doesn't parse, names a field the list doesn't have, uses an operator or a value the field's type doesn't take, calls a function, or `query` is given twice |
+| [`FLT002`](api/errors#FLT002) | It doesn't parse, names a field the list doesn't have, uses an operator or a value the field's type doesn't take, calls a function, or `query` is given twice or isn't percent-encoded |
 | [`FLT004`](api/errors#FLT004) | It takes too long to evaluate over the whole list |
 
 The problem says where: `parameter` names the parameter, and `offset` and `length` the characters at fault, counted
@@ -459,6 +459,8 @@ leaves a choice, or Cetacean makes a different one:
 - Keyword values match in any case.
 - Numbers have no fraction or exponent, and no field is a duration.
 - No function is defined.
+- `:*` means present on text, lists, maps, and references only; other fields always have a value.
+- `:` reads `*` as a wildcard nowhere else, so `name:web*` looks for the asterisk; write `name = web*`.
 - A key an item doesn't have isn't an error, and no comparison with it matches, not even `!=`.
 - One condition takes one value: write `state:failed OR state:rejected`, not `state:(failed OR rejected)`.
 

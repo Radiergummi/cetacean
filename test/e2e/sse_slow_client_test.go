@@ -138,8 +138,8 @@ func TestAStalledClientDoesNotStarveTheOthers(t *testing.T) {
 		name := fmt.Sprintf("slow-client-probe-%03d", i)
 
 		response, err := env.Docker.ConfigCreate(ctx, swarm.ConfigSpec{
-			Name: name,
-			Data: []byte("probe\n"),
+			Annotations: swarm.Annotations{Name: name},
+			Data:        []byte("probe\n"),
 		})
 		if err != nil {
 			t.Fatalf("ConfigCreate %s: %v", name, err)

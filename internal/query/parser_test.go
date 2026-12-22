@@ -13,6 +13,7 @@ type parseCase struct {
 	Query       string `json:"query"`
 	Tree        string `json:"tree"`
 	ErrorOffset *int   `json:"errorOffset"`
+	ErrorKind   string `json:"errorKind"` // "limit", or a syntax error when absent
 }
 
 func loadCases(tb testing.TB) []parseCase {
@@ -48,7 +49,12 @@ func TestParseCases(t *testing.T) {
 				return
 			}
 
-			failure := wantError(t, err, ErrSyntax)
+			kind := ErrSyntax
+			if tt.ErrorKind == "limit" {
+				kind = ErrLimit
+			}
+
+			failure := wantError(t, err, kind)
 			if failure.Offset != *tt.ErrorOffset {
 				t.Errorf("Parse(%q) failed at %d (%s), want %d",
 					tt.Query, failure.Offset, failure.Message, *tt.ErrorOffset)

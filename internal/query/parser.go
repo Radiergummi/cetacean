@@ -79,6 +79,18 @@ func (p *parser) atOperator(name string) bool {
 	return tok.kind == tokText && tok.text == name && !p.adjacent()
 }
 
+// operator takes AND or OR, which the grammar sets between spaces.
+func (p *parser) operator() error {
+	tok := p.peek()
+	if !tok.spaced {
+		return syntaxError(tok, tok.text+" needs a space before it")
+	}
+
+	p.next++
+
+	return nil
+}
+
 func syntaxError(tok token, message string) error {
 	return &Error{Offset: tok.pos, Length: tok.end - tok.pos, Message: message}
 }
@@ -114,7 +126,9 @@ func (p *parser) expression() (*Node, error) {
 		factors = append(factors, factor)
 
 		if p.atOperator("AND") {
-			p.next++
+			if err := p.operator(); err != nil {
+				return nil, err
+			}
 
 			continue
 		}
@@ -172,11 +186,9 @@ func (p *parser) factor() (*Node, error) {
 			return join(OpOr, terms), nil
 		}
 
-		if !p.peek().spaced {
-			return nil, syntaxError(p.peek(), "OR needs a space before it")
+		if err := p.operator(); err != nil {
+			return nil, err
 		}
-
-		p.next++
 	}
 }
 
@@ -238,7 +250,7 @@ func (p *parser) minus() error {
 	}
 
 	if !p.adjacent() {
-		return syntaxError(token{pos: tok.pos, end: tok.pos},
+		return syntaxError(token{pos: tok.pos - 1, end: tok.pos},
 			`"-" needs a condition right after it; quote "-" to search for it`)
 	}
 

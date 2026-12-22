@@ -21,6 +21,7 @@ import (
 	"github.com/radiergummi/cetacean/internal/auth"
 	"github.com/radiergummi/cetacean/internal/cache"
 	"github.com/radiergummi/cetacean/internal/cluster"
+	"github.com/radiergummi/cetacean/internal/query"
 )
 
 // queryCache holds a kept and a dropped item of every listed type.
@@ -340,6 +341,73 @@ func TestQueryBudget(t *testing.T) {
 
 	if w.Code != http.StatusBadRequest || !strings.Contains(w.Body.String(), "FLT004") {
 		t.Errorf("status = %d, want 400 FLT004: %s", w.Code, w.Body)
+	}
+}
+
+// The budget runs out partway, after the first look at the clock.
+func TestQueryBudgetIsCheckedAlongTheWay(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+
+	matched := 0
+	set := query.NewSet(nil, query.Field[int]{
+		Name: "n", Kind: query.Number,
+		Get: func(n int) query.Value {
+			matched++
+			if matched == 10 {
+				cancel()
+			}
+
+			return query.NumberValue(int64(n))
+		},
+	})
+
+	r := httptest.NewRequestWithContext(ctx, http.MethodGet, "/", nil)
+	w := httptest.NewRecorder()
+
+	if _, ok := queryFilter(make([]int, 5000), "n=0", set, w, r); ok {
+		t.Error("the filter ran to the end")
+	}
+
+	if matched > queryCheckInterval || !strings.Contains(w.Body.String(), "FLT004") {
+		t.Errorf("stopped after %d items with %s", matched, w.Body)
+	}
+}
+
+// Go drops a pair it cannot read, which would list everything instead.
+func TestQueryRefusesAMalformedURL(t *testing.T) {
+	router := newTestRouterWithCache(t, queryCache())
+
+	for raw, want := range map[string]int{
+		"query=state:bogus;x":            http.StatusBadRequest,
+		"query=%zz":                      http.StatusBadRequest,
+		"limit=5&query=staet:failed;":    http.StatusBadRequest,
+		"query=error:%22a%3Bb%22":        http.StatusOK,
+		"search=a;b&query=state:running": http.StatusOK, // search keeps its behaviour
+		"filter=a;b":                     http.StatusOK,
+	} {
+		r := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/tasks", nil)
+		r.URL.RawQuery = raw
+		r.Header.Set("Accept", "application/json")
+
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, r)
+
+		if w.Code != want {
+			t.Errorf("%s: status = %d, want %d: %s", raw, w.Code, want, w.Body)
+		}
+
+		if want == http.StatusBadRequest && (!strings.Contains(w.Body.String(), "FLT002") ||
+			!strings.Contains(w.Body.String(), "%3B")) {
+			t.Errorf("%s: %s", raw, w.Body)
+		}
+	}
+}
+
+func TestListFeedTakesAnEmptyQuery(t *testing.T) {
+	w := getQuery(t, newTestRouterWithCache(t, queryCache()), "/services.atom", "query", " ")
+	if w.Code != http.StatusOK {
+		t.Errorf("status = %d, want 200 as for a list: %s", w.Code, w.Body)
 	}
 }
 

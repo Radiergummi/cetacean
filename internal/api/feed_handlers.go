@@ -62,7 +62,7 @@ func (h *Handlers) feedListHandler(
 			return
 		}
 
-		if r.URL.Query().Has("query") {
+		if input, err := listQuery(r); input != "" || err != nil {
 			problem.Write(w, r, "API016", "feeds do not take query yet")
 			return
 		}
