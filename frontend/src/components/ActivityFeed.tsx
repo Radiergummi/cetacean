@@ -2,7 +2,7 @@ import type { HistoryEntry } from "../api/types";
 import { activityRows, attribution, runSignature } from "../lib/activity";
 import { formatDateTime, formatDuration } from "../lib/format";
 import { resourcePath } from "../lib/searchConstants";
-import { describeGap } from "../lib/timeline";
+import { changeHeadline, describeGap } from "../lib/timeline";
 import NoteCard from "./annotations/NoteCard";
 import { isClusterWide } from "./metrics/chartMarkers";
 import ResourceName from "./ResourceName";
@@ -125,7 +125,8 @@ function ChangeRun({
 }) {
   const [open, setOpen] = useState(false);
   const runId = useId();
-  const [{ action, actor, name, recovered, resourceId, timestamp, type }] = entries;
+  const [first] = entries;
+  const { action, actor, name, recovered, resourceId, timestamp, type } = first;
   const path = resourcePath(type, resourceId, name);
 
   return (
@@ -172,7 +173,7 @@ function ChangeRun({
               />
             </button>
           ) : (
-            <span className="text-muted-foreground">{action}d</span>
+            <span className="text-muted-foreground">{changeWords(first)}</span>
           )}
           {actor && (
             <span
@@ -216,7 +217,7 @@ function ChangeRun({
                 ) : (
                   <TimeAgo date={entry.timestamp} />
                 )}{" "}
-                {entry.action}d
+                {changeWords(entry)}
               </li>
             );
           })}
@@ -224,6 +225,16 @@ function ChangeRun({
       )}
     </>
   );
+}
+
+/**
+ * A change's headline as it reads after a name or a time: "failed: non-zero
+ * exit (1)", "updated".
+ */
+function changeWords(entry: HistoryEntry): string {
+  const headline = changeHeadline(entry);
+
+  return headline.charAt(0).toLowerCase() + headline.slice(1);
 }
 
 /**

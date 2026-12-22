@@ -66,6 +66,30 @@ describe("ActivityFeed", () => {
     expect(screen.getByText("service")).toBeInTheDocument();
   });
 
+  it("says what an update moved, not only that something did", () => {
+    render(
+      <MemoryRouter>
+        <ActivityFeed
+          entries={[
+            {
+              id: 3,
+              kind: "change",
+              timestamp: "2026-11-01T14:00:00Z",
+              type: "task",
+              action: "update",
+              resourceId: "task1",
+              name: "web.1",
+              transitions: [{ field: "state", from: "running", to: "failed" }],
+              error: "task: non-zero exit (1)",
+            },
+          ]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("failed: non-zero exit (1)")).toBeInTheDocument();
+  });
+
   it("names who made a change through Cetacean", () => {
     const entries: HistoryEntry[] = [
       {

@@ -1,6 +1,14 @@
+import wordingCases from "../../../internal/api/testdata/change-wording.json";
 import type { HistoryEntry } from "../api/types";
 import { formatDateTime } from "./format";
-import { describeAnnotationTime, describeChange, describeGap, timelineItems } from "./timeline";
+import {
+  changeHeadline,
+  describeAnnotationTime,
+  describeChange,
+  describeGap,
+  timelineItems,
+  transitionHeadline,
+} from "./timeline";
 import { describe, expect, it } from "vitest";
 
 const entry = (overrides: Partial<HistoryEntry>): HistoryEntry => ({
@@ -115,6 +123,46 @@ describe("describeChange", () => {
 
   it("says only what happened for a change made elsewhere", () => {
     expect(describeChange(entry({ action: "remove" }))).toBe("Removed");
+  });
+});
+
+describe("transitionHeadline", () => {
+  // The feeds word the same entries in Go, from the same file.
+  it.each(wordingCases as { name: string; entry: HistoryEntry; headline: string }[])(
+    "$name",
+    ({ entry: worded, headline }) => {
+      expect(transitionHeadline(worded)).toBe(headline);
+    },
+  );
+});
+
+describe("changeHeadline", () => {
+  const failed = entry({
+    type: "task",
+    transitions: [{ field: "state", from: "running", to: "failed" }],
+    error: "task: non-zero exit (1)",
+  });
+
+  it("words an update from what it moved", () => {
+    expect(changeHeadline(failed)).toBe("Failed: non-zero exit (1)");
+  });
+
+  it("words anything else from its action", () => {
+    expect(
+      changeHeadline(
+        entry({ type: "task", action: "create", transitions: [{ field: "state", to: "new" }] }),
+      ),
+    ).toBe("Created");
+    expect(changeHeadline(entry({}))).toBe("Updated");
+  });
+
+  it("keeps the attribution", () => {
+    expect(
+      describeChange({
+        ...failed,
+        actor: { subject: "u1", name: "alice", provider: "oidc", transport: "mcp" },
+      }),
+    ).toBe("Failed: non-zero exit (1) by alice via MCP");
   });
 });
 

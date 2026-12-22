@@ -145,3 +145,16 @@ describe("demo annotation IDs", () => {
     expect(ids(dataset.services.slice(0, -1))).toEqual(ids(dataset.services));
   });
 });
+
+describe("demoHistory", () => {
+  it("holds a failure, a drain and a rollback", () => {
+    const reached = (field: string, to: string) =>
+      entries.find(({ transitions }) =>
+        transitions?.some((moved) => moved.field === field && moved.to === to),
+      );
+
+    expect(reached("state", "failed")?.error).toBeTruthy();
+    expect(reached("availability", "drain")).toBeDefined();
+    expect(reached("update_state", "rollback_completed")).toBeDefined();
+  });
+});

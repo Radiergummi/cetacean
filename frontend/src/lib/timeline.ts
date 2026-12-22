@@ -74,14 +74,104 @@ export function timelineItems(entries: HistoryEntry[], type: string): TimelineIt
   return items;
 }
 
+/** Which transition words an entry that carries several. */
+const wordingOrder = ["state", "update_state", "availability", "replicas", "image"];
+
+const taskStateWording: Record<string, string> = {
+  failed: "Failed",
+  rejected: "Rejected",
+  orphaned: "Orphaned",
+  running: "Started",
+  complete: "Completed",
+  shutdown: "Shut down",
+};
+
+const nodeStateWording: Record<string, string> = {
+  down: "Went down",
+  ready: "Came up",
+  disconnected: "Disconnected",
+  unknown: "State unknown",
+};
+
+const updateStateWording: Record<string, string> = {
+  updating: "Update started",
+  paused: "Update paused",
+  completed: "Update completed",
+  rollback_started: "Rollback started",
+  rollback_paused: "Rollback paused",
+  rollback_completed: "Rolled back",
+};
+
+const availabilityWording: Record<string, string> = {
+  drain: "Drained",
+  pause: "Paused",
+  active: "Activated",
+};
+
+/**
+ * A value's wording, or the value itself made readable when this version
+ * has none: a later Docker may name a state these tables lack.
+ */
+function worded(wording: Record<string, string>, value: string): string {
+  const readable = value.replaceAll("_", " ");
+
+  return wording[value] ?? readable.charAt(0).toUpperCase() + readable.slice(1);
+}
+
+/**
+ * An update worded from the most telling value it moved, followed by
+ * Docker's error where a task failed: "Failed: non-zero exit (1)". Empty for
+ * an entry worded from its action: any other action, and an update that
+ * moved nothing. The feeds word the same entries in
+ * `internal/api/change_wording.go`; both are held to
+ * `internal/api/testdata/change-wording.json`.
+ */
+export function transitionHeadline({ action, error, transitions, type }: HistoryEntry): string {
+  if (action !== "update") {
+    return "";
+  }
+
+  for (const field of wordingOrder) {
+    const moved = transitions?.find((transition) => transition.field === field);
+
+    if (!moved) {
+      continue;
+    }
+
+    let title = "Image changed";
+
+    if (field === "state") {
+      title = worded(type === "node" ? nodeStateWording : taskStateWording, moved.to);
+    } else if (field === "update_state") {
+      title = worded(updateStateWording, moved.to);
+    } else if (field === "availability") {
+      title = worded(availabilityWording, moved.to);
+    } else if (field === "replicas") {
+      title = moved.from ? `Scaled from ${moved.from} to ${moved.to}` : `Scaled to ${moved.to}`;
+    }
+
+    return error ? `${title}: ${error.replace(/^task: /, "")}` : title;
+  }
+
+  return "";
+}
+
+/**
+ * What a change did: what it moved when it says so, and otherwise its
+ * action, "Updated".
+ */
+export function changeHeadline(entry: HistoryEntry): string {
+  return transitionHeadline(entry) || (pastTense[entry.action] ?? entry.action);
+}
+
 /**
  * What a change did and, when it was made through Cetacean, who made it:
  * "Updated by alice via MCP".
  */
-export function describeChange({ action, actor }: HistoryEntry): string {
-  const verb = pastTense[action] ?? action;
+export function describeChange(entry: HistoryEntry): string {
+  const headline = changeHeadline(entry);
 
-  return actor ? `${verb} ${attribution(actor)}` : verb;
+  return entry.actor ? `${headline} ${attribution(entry.actor)}` : headline;
 }
 
 /**

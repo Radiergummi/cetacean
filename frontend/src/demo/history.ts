@@ -157,6 +157,8 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
     });
   }
 
+  const last = dataset.services.length - 1;
+
   dataset.services.forEach(({ ID, Spec }, index) => {
     const offsets = [35 + index * 7, 4 * 60 + index * 11, 30 * 60 + index * 13];
 
@@ -173,9 +175,32 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
               actor: alice,
             }
           : {}),
+        // The last service's deploy failed a task and was rolled back.
+        ...(index === last && position === 1
+          ? {
+              transitions: [
+                { field: "update_state", from: "rollback_started", to: "rollback_completed" },
+              ],
+            }
+          : {}),
       });
     });
   });
+
+  const failing = dataset.tasks.find(({ ServiceID }) => ServiceID === dataset.services[last]?.ID);
+
+  if (failing) {
+    entries.push({
+      kind: "change",
+      timestamp: new Date(now - (4 * 60 + last * 11 + 3) * minute).toISOString(),
+      type: "task",
+      action: "update",
+      resourceId: failing.ID,
+      name: `${dataset.services[last]?.Spec.Name}.${failing.Slot ?? 1}`,
+      transitions: [{ field: "state", from: "running", to: "failed" }],
+      error: "task: non-zero exit (1)",
+    });
+  }
 
   dataset.nodes.forEach(({ ID, Description }, index) => {
     entries.push({
@@ -185,6 +210,10 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
       action: "update",
       resourceId: ID,
       name: Description.Hostname ?? ID,
+      // A worker was drained; the one manager stays as it is.
+      ...(index === 1
+        ? { transitions: [{ field: "availability", from: "active", to: "drain" }] }
+        : {}),
     });
   });
 
