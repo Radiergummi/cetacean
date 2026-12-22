@@ -395,3 +395,17 @@ func TestSecretStreamHearsItsSiblingsUse(t *testing.T) {
 		t.Errorf("db_v3's stream matched none of %+v", events)
 	}
 }
+
+func TestQueryFindsOlderVersions(t *testing.T) {
+	_, searched := listVersions(t, "/configs?search=app")
+	_, queried := listVersions(t, "/configs?query=name:app")
+
+	if len(queried.Items) < 2 || len(queried.Items) != len(searched.Items) {
+		t.Errorf("query lists %d versions, search %d", len(queried.Items), len(searched.Items))
+	}
+
+	_, all := listVersions(t, "/configs")
+	if _, blank := listVersions(t, "/configs?query=%20"); len(blank.Items) != len(all.Items) {
+		t.Errorf("a blank query lists %d, want %d as without one", len(blank.Items), len(all.Items))
+	}
+}

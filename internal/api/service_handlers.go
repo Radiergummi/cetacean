@@ -54,6 +54,7 @@ func (h *Handlers) HandleListServices(w http.ResponseWriter, r *http.Request) {
 		aclName:      func(s swarm.Service) string { return s.Spec.Name },
 		searchName:   func(s swarm.Service) string { return s.Spec.Name },
 		filterEnv:    filter.Services,
+		fields:       cluster.ServiceFields(h.cache),
 		sortKeys: map[string]func(swarm.Service) string{
 			"name": func(s swarm.Service) string { return s.Spec.Name },
 			"mode": filter.ServiceMode,

@@ -18,6 +18,7 @@ var portList = listSpec[cache.PublishedPort]{
 	aclName:      cluster.PortACLName,
 	searchName:   func(p cache.PublishedPort) string { return p.ServiceName },
 	filterEnv:    filter.Ports,
+	fields:       cluster.PortFields(),
 	sortKeys: map[string]func(cache.PublishedPort) string{
 		// Padded, as sort keys compare as strings and ports go up to 65535.
 		"published": func(p cache.PublishedPort) string { return fmt.Sprintf("%05d", p.PublishedPort) },

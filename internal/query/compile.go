@@ -38,7 +38,7 @@ func (p Predicate[T]) Match(item T) bool {
 // Compile parses input and checks it against set. An empty input compiles to a
 // predicate that matches everything.
 func Compile[T any](input string, set Set[T]) (Predicate[T], error) {
-	node, err := Parse(input)
+	node, err := parsed.parse(input)
 	if err != nil || node == nil {
 		return Predicate[T]{}, err
 	}
@@ -431,25 +431,34 @@ func (s Set[T]) nearest(name string) string {
 	return best
 }
 
+// editDistance counts a swap of two neighbours as one edit, being the commonest
+// slip of the fingers.
 func editDistance(a, b []rune) int {
+	var before []int
+
 	row := make([]int, len(b)+1)
 	for j := range row {
 		row[j] = j
 	}
 
-	for i, x := range a {
-		diagonal := row[0]
-		row[0] = i + 1
+	for i := range a {
+		next := make([]int, len(b)+1)
+		next[0] = i + 1
 
-		for j, y := range b {
-			cost := diagonal
-			if x != y {
-				cost++
+		for j := range b {
+			cost := 1
+			if a[i] == b[j] {
+				cost = 0
 			}
 
-			diagonal = row[j+1]
-			row[j+1] = min(cost, row[j]+1, diagonal+1)
+			next[j+1] = min(row[j]+cost, row[j+1]+1, next[j]+1)
+
+			if i > 0 && j > 0 && a[i] == b[j-1] && a[i-1] == b[j] {
+				next[j+1] = min(next[j+1], before[j-1]+1)
+			}
 		}
+
+		before, row = row, next
 	}
 
 	return row[len(b)]

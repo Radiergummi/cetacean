@@ -204,7 +204,7 @@ formats don't serve: a person pasting the cluster into a spreadsheet.
 
 ```bash
 curl -o services.csv http://localhost:9000/services.csv
-curl -H 'Accept: text/csv' 'http://localhost:9000/tasks?filter=state == "failed"'
+curl -H 'Accept: text/csv' 'http://localhost:9000/tasks?query=state:failed'
 ```
 
 Responses carry `Content-Type: text/csv; charset=utf-8; header=present` and an
@@ -248,7 +248,7 @@ Docker object is what the JSON representation is for.
 
 ### Pagination differs
 
-`search`, `filter`, `sort` and [authorization][authorization] filtering apply exactly as they do to the JSON. Paging
+`query`, `search`, `filter`, `sort` and [authorization][authorization] filtering apply exactly as they do to the JSON. Paging
 does not: a CSV request that names no page renders **every** row, where the JSON would return the first 50. An export
 truncated at a default carries nothing inside the file to say it was truncated, and the `Link` header that says so for
 JSON isn't something a downloaded file keeps.
@@ -328,6 +328,137 @@ as `status`; the other platforms are unaffected.
 `sbom` and `dockerfile` take a `platform` parameter, such as `linux/arm64`, needed when there is more than one
 platform to choose from. Their errors are [`ATT001`](api/errors#ATT001) to [`ATT008`](api/errors#ATT008).
 
+## Filtering
+
+Every resource list takes `query`, written in the filter syntax of Google's APIs,
+[AIP-160](https://google.aip.dev/160). The JSON and the [CSV](#spreadsheets) read it the same way.
+
+```text
+stack:webshop -state:running                      tasks in webshop that aren't running
+(state:failed OR state:rejected) exit_code>0      failed or rejected, with a non-zero exit
+image:"nginx:1.25" web                            the image holds "nginx:1.25", the name holds "web"
+```
+
+```http tab
+GET /tasks?query=stack:webshop+-state:running HTTP/1.1
+
+GET /nodes?query=role:manager+state:ready HTTP/1.1
+
+GET /stacks?query=services%3E5 HTTP/1.1
+```
+
+```bash tab
+curl -G http://localhost:9000/tasks --data-urlencode 'query=stack:webshop -state:running'
+curl -G http://localhost:9000/nodes --data-urlencode 'query=role:manager state:ready'
+curl -G http://localhost:9000/stacks --data-urlencode 'query=services>5'
+```
+
+A query sees only what your [grants][authorization] let you read. A list's [feeds](#feeds) don't take `query` yet and
+refuse it with `400` ([`API016`](api/errors#API016)).
+
+### Writing a query
+
+- **Conditions** are a field, an operator and a value: `state:failed`, `exit_code > 0`. Spaces around the operator
+  are optional.
+- **Bare words** search the text that names a resource. Every one must match, and a quoted string is one phrase.
+- **AND, OR and NOT** are upper case; in lower case they're words. Conditions next to each other must all
+  hold, as with `AND`, and `-` in front of one negates it like `NOT`.
+- **OR binds tighter than AND**: `a b OR c` means `a AND (b OR c)`. Parentheses make either reading plain.
+- **Quotes**, single or double, go around a value holding a space, a colon, or any of `. ( ) , = < > !`. A dotted
+  value such as `1.25` needs none. A backslash inside quotes makes the next character literal.
+- **Case is ignored** in every comparison of text, including a field's fixed values.
+
+### Operators
+
+What an operator means depends on the field's type:
+
+| Type | `:` | `=` and `!=` | `<` `<=` `>` `>=` |
+|---|---|---|---|
+| text | contains; `*` means not empty | equal; `*` at either end is a wildcard | refused |
+| keyword, one of a fixed set | equal | equal | refused |
+| number | equal | equal | compared |
+| time | refused | equal | compared |
+| boolean, `true` or `false` | equal | equal | refused |
+| list | has this member; `*` means not empty | refused | refused |
+| map | has this key; `*` means not empty | refused; compare one entry instead | refused |
+| reference | the name contains it, or the ID is equal; `*` means not empty | the name or ID is equal | refused |
+
+A number is a whole number. A time is a date such as `2026-11-01`, read as midnight UTC, or a quoted
+[RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) timestamp.
+
+`label` is a map, and everything after its first dot is the key, so a Docker label needs no quotes:
+
+| Query | Matches |
+|---|---|
+| `label:traefik.enable` | the label is set |
+| `label.traefik.enable:*` | the same |
+| `label.traefik.enable = true` | its value is `true` |
+| `label.traefik.http.routers.web.rule:example` | its value contains `example` |
+| `label.tier != front` | the label is set to something else |
+| `-label.tier = front` | the label is set to something else, or not set |
+
+### Fields
+
+| List | Fields |
+|---|---|
+| Nodes | `id`, `name`, `state`, `role`, `availability`, `label` |
+| Services | `id`, `name`, `image`, `mode`, `stack`, `state`, `label` |
+| Tasks | `id`, `name`, `state`, `desired_state`, `image`, `exit_code`, `error`, `service`, `node`, `slot`, `stack`, `label`, `active` |
+| Stacks | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` |
+| Configs, secrets | `id`, `name`, `stack`, `label`, `created`, `updated` |
+| Networks | `id`, `name`, `driver`, `scope`, `stack`, `label` |
+| Volumes | `name`, `driver`, `scope`, `stack`, `label` |
+| Ports | `published`, `target`, `protocol`, `mode`, `service`, `stack`, `nodes` |
+
+- `state` on a service is the state the dashboard shows: `running`, `flapping`, `pending`, `failed`, `updating` or
+  `completed`.
+- `service` and `node` are references, so `service:web` and the full ID both work. A service or node you can't
+  read matches by ID only.
+- `name` on a task is `<service>.<slot>`, and `label` its container labels.
+- `exit_code` is `0` until the task ends, so `exit_code>0` selects the tasks that exited with an error.
+- `active` is false for a task that is meant to be shut down and has ended.
+- A stack's fields other than `name` are counts, as is `nodes` on a port.
+
+A bare word matches the name on every list: the hostname for a node, `<service>.<slot>` for a task, and the service
+publishing it for a port.
+
+### Refused queries
+
+A query that can't be read is refused with `400`, never answered with an empty list:
+
+| Code | When |
+|---|---|
+| [`FLT001`](api/errors#FLT001) | It holds more than 1,000 characters, 50 conditions, or 10 levels of parentheses |
+| [`FLT002`](api/errors#FLT002) | It doesn't parse, names a field the list doesn't have, uses an operator or a value the field's type doesn't take, calls a function, or `query` is given twice |
+| [`FLT004`](api/errors#FLT004) | It takes too long to evaluate over the whole list |
+
+The problem says where: `parameter` names the parameter, and `offset` and `length` the characters at fault, counted
+in Unicode code points from 0.
+
+```json
+{
+  "type": "/api/errors/FLT002",
+  "title": "Invalid Filter Expression",
+  "status": 400,
+  "detail": "no field \"staet\" here; did you mean \"state\"?",
+  "parameter": "query",
+  "offset": 0,
+  "length": 5
+}
+```
+
+### Differences from AIP-160
+
+The [grammar](https://google.aip.dev/assets/misc/ebnf-filtering.txt) is AIP-160's, unchanged. Where the standard
+leaves a choice, or Cetacean makes a different one:
+
+- Text can't be ordered with `<` or `>`.
+- Keyword values match in any case.
+- Numbers have no fraction or exponent, and no field is a duration.
+- No function is defined.
+- A key an item doesn't have isn't an error, and no comparison with it matches, not even `!=`.
+- One condition takes one value: write `state:failed OR state:rejected`, not `state:(failed OR rejected)`.
+
 ## Pagination
 
 List endpoints page by query parameter or by HTTP `Range` header.
@@ -340,6 +471,7 @@ List endpoints page by query parameter or by HTTP `Range` header.
 | `offset`  | int    | 0       | Starting position                                             |
 | `sort`    | string | none    | Sort field, varies by resource                                |
 | `dir`     | string | `asc`   | Sort direction: `asc` or `desc`                               |
+| `query`   | string | none    | A [filter](#filtering), max 1,000 characters                  |
 | `search`  | string | none    | Case-insensitive substring match on name                      |
 | `filter`  | string | none    | [expr-lang](https://expr-lang.org/) expression, max 512 chars |
 
@@ -353,13 +485,13 @@ GET /services?limit=10&offset=20 HTTP/1.1
 
 GET /nodes?sort=hostname&dir=desc HTTP/1.1
 
-GET /configs?search=nginx HTTP/1.1
+GET /configs?query=nginx HTTP/1.1
 ```
 
 ```bash tab
 curl "http://localhost:9000/services?limit=10&offset=20"
 curl "http://localhost:9000/nodes?sort=hostname&dir=desc"
-curl "http://localhost:9000/configs?search=nginx"
+curl "http://localhost:9000/configs?query=nginx"
 ```
 
 ### Range header pagination
@@ -1130,7 +1262,7 @@ whenever there is nothing to report, including when [`server.image_check`](confi
 `GET /configs` and `GET /secrets` list, by default, the newest version of each group of
 [versions](dashboard#versions) and every older one a service's current spec still uses; `?versions=all` lists
 every version, and `?versionsOf={id}` only those grouped with that ID, newest first unless `sort` orders them
-otherwise. A `search` or `filter` matches every version, and a CSV export holds every version with `version of`,
+otherwise. A `query`, `search` or `filter` matches every version, and a CSV export holds every version with `version of`,
 `newest` and `used by` columns, both unless `?versions=newest` says otherwise; a config or secret with no other
 version is its own newest. Any other `versions` value answers `400`
 ([`API016`](api/errors#API016)). The total, the pagination links and the ETag follow what is listed.

@@ -10,10 +10,11 @@ import (
 	"github.com/radiergummi/cetacean/internal/auth"
 	"github.com/radiergummi/cetacean/internal/cluster"
 	"github.com/radiergummi/cetacean/internal/filter"
+	"github.com/radiergummi/cetacean/internal/query"
 )
 
 // listSpec describes a resource list endpoint. The generic helpers handleList
-// and prepareList use it to drive the standard filter → search → expr-filter →
+// and prepareList use it to drive the standard filter → search → query → expr-filter →
 // sort → paginate → respond pipeline.
 type listSpec[T any] struct {
 	resourceType string                                        // for setAllowList / Allow header
@@ -21,6 +22,7 @@ type listSpec[T any] struct {
 	list         func() []T                                    // cache list method
 	aclName      func(T) string                                // maps item → its ACL name; resourceType supplies the type
 	searchName   func(T) string                                // nil = no search support
+	fields       query.Set[T]                                  // cluster.NodeFields(), …; what ?query= may name
 	filterEnv    filter.Env[T]                                 // filter.Nodes, filter.Tasks, …
 	sortKeys     map[string]func(T) string                     // sort field accessors
 	extraSorts   []string                                      // sort keys the handler applies itself
@@ -165,9 +167,9 @@ func writeListPage[T, U any](
 	)
 }
 
-// prepareList runs steps 1–7 of the list pipeline (allow header, cache fetch,
-// ACL filter, optional prepare, search, expr filter, pagination parse, sort)
-// and returns the sorted items plus pagination params. Returns false if an
+// prepareList runs steps 1–8 of the list pipeline (allow header, cache fetch,
+// ACL filter, optional prepare, search, query, expr filter, pagination parse,
+// sort) and returns the sorted items plus pagination params. Returns false if an
 // error response was already written.
 func prepareList[T any](
 	h *Handlers,
@@ -206,7 +208,17 @@ func prepareList[T any](
 		items = searchFilter(items, r.URL.Query().Get("search"), spec.searchName)
 	}
 
+	input, err := listQuery(r)
+	if err != nil {
+		writeQueryError(w, r, err)
+		return nil, versions, PageParams{}, false
+	}
+
 	var ok bool
+	if items, ok = queryFilter(items, input, spec.fields, w, r); !ok {
+		return nil, versions, PageParams{}, false
+	}
+
 	if items, ok = exprFilter(items, r.URL.Query().Get("filter"), spec.filterEnv, w, r); !ok {
 		return nil, versions, PageParams{}, false
 	}

@@ -30,6 +30,7 @@ func (h *Handlers) HandleListStacks(w http.ResponseWriter, r *http.Request) {
 		aclName:      func(s cache.Stack) string { return s.Name },
 		searchName:   func(s cache.Stack) string { return s.Name },
 		filterEnv:    filter.Stacks,
+		fields:       cluster.StackFields(),
 		sortKeys: map[string]func(cache.Stack) string{
 			"name": func(s cache.Stack) string { return s.Name },
 		},

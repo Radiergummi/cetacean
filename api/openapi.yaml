@@ -2502,6 +2502,7 @@ paths:
       tags: [Nodes]
       summary: List nodes
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -3113,6 +3114,7 @@ paths:
       tags: [Services]
       summary: List services
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -5001,6 +5003,7 @@ paths:
         Tasks are returned as EnrichedTask objects with ServiceName and
         NodeHostname populated from cache cross-references.
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
@@ -5975,6 +5978,7 @@ paths:
         the service publishing it, so a caller sees the ports of the services
         they may read. `search` matches the service name.
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -6048,6 +6052,7 @@ paths:
       summary: List stacks
       description: Stacks derived from the com.docker.stack.namespace label.
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -6329,6 +6334,7 @@ paths:
       tags: [Configs]
       summary: List configs
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -6677,6 +6683,7 @@ paths:
       summary: List secrets
       description: Secret data is always redacted (cleared before response).
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -7085,6 +7092,7 @@ paths:
       tags: [Networks]
       summary: List networks
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -7269,6 +7277,7 @@ paths:
       tags: [Volumes]
       summary: List volumes
       parameters:
+        - $ref: "#/components/parameters/query"
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/filter"
         - $ref: "#/components/parameters/limit"
@@ -8004,6 +8013,19 @@ components:
           type: string
       example: [3f9c2a71-5d0e-4b8a-9c1f-7e2d6a4b8c90]
 
+    query:
+      name: query
+      in: query
+      description: |
+        An [AIP-160](https://google.aip.dev/160) filter: `field:value` conditions and bare
+        words, combined with `AND`, `OR`, `NOT` and parentheses. `GET /api/filters` lists
+        the fields of each resource type. A query that can't be read is refused with
+        `FLT001`, `FLT002` or `FLT004`.
+      schema:
+        type: string
+        maxLength: 1000
+      example: stack:webshop -state:running
+
     search:
       name: search
       in: query
@@ -8266,6 +8288,25 @@ components:
                 detail: "unexpected token at position 14: expected identifier"
                 instance: /services
                 requestId: req_a1b2c3d4e5f6
+            invalidQuery:
+              summary: Invalid query (FLT002)
+              value:
+                "@context":
+                  - /api/context.jsonld
+                  - type: { "@id": "urn:ietf:rfc:9457#type", "@type": "@id" }
+                    title: urn:ietf:rfc:9457#title
+                    status: urn:ietf:rfc:9457#status
+                    detail: urn:ietf:rfc:9457#detail
+                    instance: { "@id": "urn:ietf:rfc:9457#instance", "@type": "@id" }
+                type: /api/errors/FLT002
+                title: Invalid Filter Expression
+                status: 400
+                detail: 'no field "staet" here; did you mean "state"?'
+                instance: /tasks
+                requestId: req_a1b2c3d4e5f6
+                parameter: query
+                offset: 0
+                length: 5
             invalidJSON:
               summary: Invalid JSON in request body (API008)
               value:
@@ -8926,6 +8967,17 @@ components:
         requestId:
           type: string
           description: Correlation ID for this request
+        parameter:
+          type: string
+          description: The query parameter at fault, on a refused `query`
+        offset:
+          type: integer
+          minimum: 0
+          description: Where in the parameter the problem starts, in Unicode code points
+        length:
+          type: integer
+          minimum: 1
+          description: How many code points the problem covers; absent at the end of the value
       example:
         "@context":
           - /api/context.jsonld

@@ -18,10 +18,15 @@ type versionedSpec[T any] struct {
 func versionSelection(r *http.Request) (cluster.VersionSelection, error) {
 	query := r.URL.Query()
 
+	// A repeated query is prepareList's to refuse.
+	input, _ := listQuery(r)
+
 	sel, err := cluster.ParseVersionSelection(
 		query.Get("versions"),
 		query.Get("versionsOf"),
-		cluster.Narrowing{Search: query.Get("search"), Filter: query.Get("filter")},
+		cluster.Narrowing{
+			Search: query.Get("search"), Query: input, Filter: query.Get("filter"),
+		},
 	)
 	if err == nil && ContentTypeFromContext(r.Context()) == ContentTypeCSV &&
 		query.Get("versions") == "" {

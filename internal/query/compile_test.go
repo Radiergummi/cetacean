@@ -262,6 +262,20 @@ func TestNoSuggestionForAFarName(t *testing.T) {
 	}
 }
 
+// Both names are two substitutions away; only one of them is a swap.
+func TestTheSuggestionPrefersASwap(t *testing.T) {
+	text := func(name string) Field[string] {
+		return Field[string]{Name: name, Get: TextValue}
+	}
+
+	_, err := Compile("staet:x", NewSet(nil, text("stack"), text("state")))
+
+	failure := wantError(t, err, ErrUnknownField)
+	if !strings.Contains(failure.Message, `did you mean "state"`) {
+		t.Errorf("message = %q", failure.Message)
+	}
+}
+
 func TestThreeValued(t *testing.T) {
 	gap := item{name: "web", gap: true}
 

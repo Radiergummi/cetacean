@@ -31,6 +31,11 @@ type Detail struct {
 	Detail    string     `json:"detail,omitempty"`
 	Instance  string     `json:"instance,omitempty"`
 	RequestID string     `json:"requestId,omitempty"`
+
+	// The query parameter at fault, and the code points of it to look at.
+	Parameter string `json:"parameter,omitempty"`
+	Offset    *int   `json:"offset,omitempty"`
+	Length    int    `json:"length,omitempty"`
 }
 
 // contextRef is the shared context's URL. It serialises as that URL

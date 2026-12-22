@@ -37,6 +37,7 @@ func (h *Handlers) HandleListVolumes(w http.ResponseWriter, r *http.Request) {
 		aclName:      func(v volume.Volume) string { return v.Name },
 		searchName:   func(v volume.Volume) string { return v.Name },
 		filterEnv:    filter.Volumes,
+		fields:       cluster.VolumeFields(),
 		sortKeys: map[string]func(volume.Volume) string{
 			"name":   func(v volume.Volume) string { return v.Name },
 			"driver": func(v volume.Volume) string { return v.Driver },

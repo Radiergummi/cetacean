@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `?query=` filters every resource list, as JSON and CSV, by field and by text, such as `stack:webshop -state:running`; a refused query says which characters are wrong
 - The dashboard, `/-/health`, and Prometheus report which Docker lists were last verified. History shows when the current observation interval began.
 - `compose.observer.yaml` runs a local read-only dashboard with `tecnativa/docker-socket-proxy`.
 - The MCP `get_logs` tool takes `wait`, blocking until a matching line is logged, so an agent can wait for a job or deploy in one call
