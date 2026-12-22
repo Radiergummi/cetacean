@@ -66,7 +66,7 @@ func TestHistoryCSVCarriesAnAnnotationsTextAndTags(t *testing.T) {
 	}
 
 	records := csvRecords(t, w.Body.String())
-	if got := records[1][12:15]; !slices.Equal(
+	if got := records[1][11:14]; !slices.Equal(
 		got,
 		[]string{"'=1+1", "deploy,rollback", "cluster"},
 	) {

@@ -105,7 +105,7 @@ func csvColumnsFor(resourceType string) []csvColumn {
 func csvTableForHistory(entries []cache.HistoryEntry) csvTable {
 	table := csvTable{
 		header: []string{
-			"timestamp", "type", "action", "name", "id", "summary",
+			"timestamp", "type", "action", "name", "id",
 			"actor", "provider", "client", "transport", "kind", "until",
 			"text", "tags", "resources", "recovered", "recoveredFrom",
 		},
@@ -145,7 +145,6 @@ func csvTableForHistory(entries []cache.HistoryEntry) csvTable {
 			entry.Action,
 			entry.Name,
 			id,
-			entry.Summary,
 			actor.DisplayName(),
 			actor.Provider,
 			actor.Client,

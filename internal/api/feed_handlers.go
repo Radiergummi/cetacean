@@ -507,10 +507,6 @@ func historyEntryHTML(e cache.HistoryEntry, href string) string {
 	b.WriteString(" <strong>")
 	b.WriteString(html.EscapeString(e.Name))
 	b.WriteString("</strong>")
-	if e.Summary != "" && e.Summary != e.Action+" "+e.Name {
-		b.WriteString(": ")
-		b.WriteString(html.EscapeString(e.Summary))
-	}
 	if e.Actor != nil {
 		b.WriteString(" by ")
 		b.WriteString(html.EscapeString(e.Actor.DisplayName()))

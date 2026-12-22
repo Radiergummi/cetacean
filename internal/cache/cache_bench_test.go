@@ -415,7 +415,6 @@ func BenchmarkHistoryAppend(b *testing.B) {
 		Action:     "update",
 		ResourceID: "svc-1",
 		Name:       "mystack_web",
-		Summary:    "service updated",
 		Timestamp:  time.Now(),
 	}
 	for b.Loop() {

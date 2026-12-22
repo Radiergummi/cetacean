@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log/slog"
 	"net/url"
 	"os"
 	"path"
@@ -15,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	json "github.com/goccy/go-json"
 	"github.com/ncruces/go-sqlite3"
 	_ "github.com/ncruces/go-sqlite3/driver" // registers "sqlite3"
 	"github.com/ncruces/go-sqlite3/vfs"
@@ -178,7 +180,7 @@ func (s *SQLite) Restore(
 	limit int,
 ) (entries []cache.HistoryEntry, last uint64, err error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT id, kind, at, until,
-			type, action, resource_id, name, summary,
+			type, action, resource_id, name, detail,
 			service, stack, service_id, slot, node_id, service_name, recovered, recovered_from,
 			actor_subject, actor_name, actor_provider, actor_client, actor_transport
 		FROM timeline WHERE `+ringKinds+` ORDER BY id DESC LIMIT ?`, limit)
@@ -187,12 +189,14 @@ func (s *SQLite) Restore(
 	}
 	defer rows.Close() //nolint:errcheck // rows.Err is checked
 
+	unreadable := false
+
 	for rows.Next() {
 		var (
 			e                                               cache.HistoryEntry
 			at                                              int64
 			until                                           sql.NullInt64
-			typ, action, resourceID, name, summary          sql.NullString
+			typ, action, resourceID, name, detail           sql.NullString
 			service, stack, serviceID, nodeID, serviceName  sql.NullString
 			slot, recoveredFrom                             sql.NullInt64
 			recovered                                       sql.NullBool
@@ -201,7 +205,7 @@ func (s *SQLite) Restore(
 
 		if err := rows.Scan(
 			&e.ID, &e.Kind, &at, &until,
-			&typ, &action, &resourceID, &name, &summary,
+			&typ, &action, &resourceID, &name, &detail,
 			&service, &stack, &serviceID, &slot, &nodeID, &serviceName, &recovered, &recoveredFrom,
 			&subject, &actorName, &provider, &client, &transport,
 		); err != nil {
@@ -217,7 +221,14 @@ func (s *SQLite) Restore(
 		e.Action = action.String
 		e.ResourceID = resourceID.String
 		e.Name = name.String
-		e.Summary = summary.String
+
+		// One odd row must not fail the restore, which would cost the whole history.
+		if err := readDetail(detail, &e); err != nil && !unreadable {
+			unreadable = true
+			slog.WarnContext(ctx, "a history entry's detail is unreadable; restoring without it",
+				"id", e.ID, "error", err)
+		}
+
 		e.Service = service.String
 		e.Stack = stack.String
 		e.ServiceID = serviceID.String
@@ -375,7 +386,7 @@ func insert(ctx context.Context, tx *sql.Tx, entries []cache.HistoryEntry) (int6
 	}
 
 	stmt, err := tx.PrepareContext(ctx, `INSERT INTO timeline (
-			id, kind, at, until, type, action, resource_id, name, summary,
+			id, kind, at, until, type, action, resource_id, name, detail,
 			service, stack, service_id, slot, node_id, service_name, recovered, recovered_from,
 			actor_subject, actor_name, actor_provider, actor_client, actor_transport
 		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -405,10 +416,15 @@ func insert(ctx context.Context, tx *sql.Tx, entries []cache.HistoryEntry) (int6
 			recoveredFrom = sql.NullInt64{Int64: e.RecoveredFrom.UnixNano(), Valid: true}
 		}
 
+		detail, err := writeDetail(e)
+		if err != nil {
+			return 0, err
+		}
+
 		result, err := stmt.ExecContext(
 			ctx,
 			e.ID, e.Kind, e.Timestamp.UnixNano(), until,
-			string(e.Type), e.Action, e.ResourceID, e.Name, e.Summary,
+			string(e.Type), e.Action, e.ResourceID, e.Name, detail,
 			e.Service, e.Stack, e.ServiceID, e.Slot, e.NodeID, e.ServiceName,
 			e.Recovered, recoveredFrom,
 			subject, name, provider, client, transport,
@@ -430,6 +446,44 @@ func insert(ctx context.Context, tx *sql.Tx, entries []cache.HistoryEntry) (int6
 	}
 
 	return inserted, nil
+}
+
+// entryDetail is what an entry keeps that SQL never keys on, as the detail
+// column's JSON. A key is added, never renamed: an older binary ignores it.
+type entryDetail struct {
+	Transitions []cache.Transition `json:"transitions,omitempty"`
+	Error       string             `json:"error,omitempty"`
+}
+
+// writeDetail is e's detail column: NULL when it has none, so a row written
+// before a field existed and a row without it read the same.
+func writeDetail(e cache.HistoryEntry) (sql.NullString, error) {
+	if len(e.Transitions) == 0 && e.Error == "" {
+		return sql.NullString{}, nil
+	}
+
+	body, err := json.Marshal(entryDetail{Transitions: e.Transitions, Error: e.Error})
+	if err != nil {
+		return sql.NullString{}, err
+	}
+
+	return sql.NullString{String: string(body), Valid: true}, nil
+}
+
+// readDetail fills e from its detail column, leaving it untouched on an error.
+func readDetail(column sql.NullString, e *cache.HistoryEntry) error {
+	if !column.Valid || column.String == "" {
+		return nil
+	}
+
+	var detail entryDetail
+	if err := json.Unmarshal([]byte(column.String), &detail); err != nil {
+		return err
+	}
+
+	e.Transitions, e.Error = detail.Transitions, detail.Error
+
+	return nil
 }
 
 const ownerOnlyVFS = "cetacean-owner-only"

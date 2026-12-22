@@ -35,14 +35,20 @@ type HistoryEntry struct {
 	RecoveredFrom time.Time `json:"recoveredFrom,omitzero"`
 
 	// Recovered marks a change read back from Docker's event buffer after a
-	// gap rather than watched: it has no actor and no summary.
+	// gap rather than watched: it has no actor.
 	Recovered bool `json:"recovered,omitempty"`
 
 	Type       EventType `json:"type"`
 	Action     string    `json:"action"`
 	ResourceID string    `json:"resourceId"`
 	Name       string    `json:"name"`
-	Summary    string    `json:"summary,omitempty"`
+
+	// Transitions are what this change moved, in the order of the field
+	// constants; empty on an entry recorded before they were kept.
+	Transitions []Transition `json:"transitions,omitempty"`
+
+	// Error is Docker's error on a task that reached a failure state.
+	Error string `json:"error,omitempty"`
 
 	// Actor is who made the change through Cetacean; nil for one made elsewhere.
 	Actor *Actor `json:"actor,omitempty"`

@@ -390,7 +390,6 @@ export interface HistoryEntry {
   action: string;
   resourceId: string;
   name: string;
-  summary?: string | undefined;
   actor?: HistoryActor | undefined;
 
   /** An annotation's fields; absent on other kinds. */

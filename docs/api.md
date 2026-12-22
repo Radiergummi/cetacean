@@ -242,7 +242,7 @@ Docker object is what the JSON representation is for.
 | `/configs`, `/secrets` | `name`, `stack`, `id` |
 | `/networks` | `name`, `stack`, `driver`, `used`, `usable`, `id` (the addresses, empty without a figure) |
 | `/volumes` | `name`, `stack`, `driver`, `id` |
-| `/history`, `/annotations` | `timestamp`, `type`, `action`, `name`, `id`, `summary`, `actor`, `provider`, `client`, `transport`, `kind`, `until`, `text`, `tags`, `resources`, `recovered`, `recoveredFrom` |
+| `/history`, `/annotations` | `timestamp`, `type`, `action`, `name`, `id`, `actor`, `provider`, `client`, `transport`, `kind`, `until`, `text`, `tags`, `resources`, `recovered`, `recoveredFrom` |
 | `/annotations/tags` | `tag`, `count` |
 | `/recommendations` | `severity`, `category`, `scope`, `target`, `resource`, `message`, `current`, `configured`, `suggested` |
 
@@ -406,8 +406,8 @@ built from the history carries gaps, the search feed and a type's or a resource'
 
 When it records a gap, before it records anything else, Cetacean reads back what the Docker daemon still holds of
 it: the engine keeps its last 256 events in memory, of every kind. Each service, node, config, secret, network, or
-volume event from the gap becomes a change with `"recovered": true`, at the time it happened, without an `actor` or a
-`summary`. Recovered changes sit just below their gap in the list. The gap gains `recoveredFrom`: from then on,
+volume event from the gap becomes a change with `"recovered": true`, at the time it happened, without an `actor`.
+Recovered changes sit just below their gap in the list. The gap gains `recoveredFrom`: from then on,
 changes to every resource but tasks are complete. Swarm records no events for tasks, so their changes during a gap
 stay unknown.
 
