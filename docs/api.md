@@ -475,8 +475,8 @@ List endpoints page by query parameter or by HTTP `Range` header.
 | `sort`    | string | none    | Sort field, varies by resource                                |
 | `dir`     | string | `asc`   | Sort direction: `asc` or `desc`                               |
 | `query`   | string | none    | A [filter](#filtering), max 1,000 characters                  |
-| `search`  | string | none    | Case-insensitive substring match on name                      |
-| `filter`  | string | none    | [expr-lang](https://expr-lang.org/) expression, max 512 chars |
+| `search`  | string | none    | [Deprecated](#deprecated-parameters); use `query`             |
+| `filter`  | string | none    | [Deprecated](#deprecated-parameters); use `query`             |
 
 A `limit` or `offset` that isn't a whole number in range, a `dir` other than `asc` or `desc`, or a `sort` the
 list doesn't offer is refused with `400` ([`API016`](api/errors#API016)). The same goes for a malformed
@@ -641,47 +641,6 @@ Swarm settings and plugin changes have no history entries, so they carry no acto
 | Secrets  | `name`, `created`, `updated`                 |
 | Networks | `name`, `driver`, `scope`, `addresses`       |
 | Volumes  | `name`, `driver`, `scope`                    |
-
-### Filter fields by resource
-
-Filter expressions use [expr-lang](https://expr-lang.org/) syntax and must evaluate to a boolean. Operators: `==`,
-`!=`, `<`, `>`, `<=`, `>=`, `contains`, `startsWith`, `endsWith`, `in`, `not in`, `&&`, `||`, `!`.
-
-| Resource | Fields                                                                                                                              |
-|----------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Nodes    | `id`, `name` (hostname), `state` (`ready`/`down`/`unknown`), `role` (`manager`/`worker`), `availability` (`active`/`pause`/`drain`) |
-| Services | `id`, `name`, `image`, `mode` (`replicated`/`global`/`replicated-job`/`global-job`), `stack`                                        |
-| Tasks    | `id`, `state`, `desired_state`, `image`, `exit_code` (int), `error`, `service` (ID), `node` (ID), `slot` (int)                      |
-| Stacks   | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` (all counts)                                                        |
-| Configs  | `id`, `name`                                                                                                                        |
-| Secrets  | `id`, `name`                                                                                                                        |
-| Networks | `id`, `name`, `driver`, `scope` (`swarm`/`local`)                                                                                   |
-| Volumes  | `name`, `driver`, `scope`                                                                                                           |
-| Ports    | `published` (int), `target` (int), `protocol`, `mode` (`ingress`/`host`), `service` (name), `stack`, `nodes` (count, 0 for ingress) |
-
-Task `state` takes the Docker task states: `new`, `allocated`, `pending`, `assigned`, `accepted`, `preparing`,
-`ready`, `starting`, `running`, `complete`, `shutdown`, `failed`, `rejected`, `remove`, `orphaned`. `exit_code` is
-a number, `0` until the task reaches a terminal state, so `exit_code > 0` selects the tasks that exited with an error.
-A task that exited cleanly needs its state as well: `state == "complete" && exit_code == 0`.
-
-An expression that names a field the resource doesn't have, such as the typo `staet == "failed"`, or compares
-values of different types, such as `exit_code != "0"`, is refused with `400 FLT002`. An expression that takes too
-long to evaluate over the whole list, builds a string longer than 1 MiB, or runs a costly pattern over a long string
-is refused with `400 FLT004`.
-
-```http tab
-GET /nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22 HTTP/1.1
-
-GET /tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22 HTTP/1.1
-
-GET /stacks?filter=services+>+5 HTTP/1.1
-```
-
-```bash tab
-curl "http://localhost:9000/nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22"
-curl "http://localhost:9000/tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22"
-curl "http://localhost:9000/stacks?filter=services+>+5"
-```
 
 ## Annotations
 
@@ -1505,6 +1464,61 @@ The web API's own authorization metadata needs [`oauth.api_tokens`][oauth.api_to
 
 URIs are absolute—set [`server.public_url`][server.public_url] behind a reverse proxy.
 
+## Deprecated parameters
+
+These query parameters still work as they always did, for at least two more minor releases. A response to a request
+that used one carries a `Deprecation` header and a `Link` with `rel="deprecation"` pointing here.
+
+| Parameter | On | Use instead |
+|---|---|---|
+| `search` | Resource lists | The same words in [`query`](#filtering): `?search=web` becomes `?query=web`; quote the text if it holds a space or punctuation |
+| `filter` | Resource lists | The same fields in [`query`](#filtering): `?filter=state == "failed" && exit_code > 0` becomes `?query=state:failed exit_code>0` |
+
+Given together with `query`, each narrows the list further.
+
+In `query`, `service` and `node` on tasks match a name as well as an ID, where `filter` compares the ID.
+
+### Filter fields by resource
+
+Filter expressions use [expr-lang](https://expr-lang.org/) syntax and must evaluate to a boolean. Operators: `==`,
+`!=`, `<`, `>`, `<=`, `>=`, `contains`, `startsWith`, `endsWith`, `in`, `not in`, `&&`, `||`, `!`.
+
+| Resource | Fields                                                                                                                              |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Nodes    | `id`, `name` (hostname), `state` (`ready`/`down`/`unknown`), `role` (`manager`/`worker`), `availability` (`active`/`pause`/`drain`) |
+| Services | `id`, `name`, `image`, `mode` (`replicated`/`global`/`replicated-job`/`global-job`), `stack`                                        |
+| Tasks    | `id`, `state`, `desired_state`, `image`, `exit_code` (int), `error`, `service` (ID), `node` (ID), `slot` (int)                      |
+| Stacks   | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` (all counts)                                                        |
+| Configs  | `id`, `name`                                                                                                                        |
+| Secrets  | `id`, `name`                                                                                                                        |
+| Networks | `id`, `name`, `driver`, `scope` (`swarm`/`local`)                                                                                   |
+| Volumes  | `name`, `driver`, `scope`                                                                                                           |
+| Ports    | `published` (int), `target` (int), `protocol`, `mode` (`ingress`/`host`), `service` (name), `stack`, `nodes` (count, 0 for ingress) |
+
+Task `state` takes the Docker task states: `new`, `allocated`, `pending`, `assigned`, `accepted`, `preparing`,
+`ready`, `starting`, `running`, `complete`, `shutdown`, `failed`, `rejected`, `remove`, `orphaned`. `exit_code` is
+a number, `0` until the task reaches a terminal state, so `exit_code > 0` selects the tasks that exited with an error.
+A task that exited cleanly needs its state as well: `state == "complete" && exit_code == 0`.
+
+An expression that names a field the resource doesn't have, such as the typo `staet == "failed"`, or compares
+values of different types, such as `exit_code != "0"`, is refused with `400 FLT002`. An expression that takes too
+long to evaluate over the whole list, builds a string longer than 1 MiB, or runs a costly pattern over a long string
+is refused with `400 FLT004`.
+
+```http tab
+GET /nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22 HTTP/1.1
+
+GET /tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22 HTTP/1.1
+
+GET /stacks?filter=services+>+5 HTTP/1.1
+```
+
+```bash tab
+curl "http://localhost:9000/nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22"
+curl "http://localhost:9000/tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22"
+curl "http://localhost:9000/stacks?filter=services+>+5"
+```
+
 ## Compatibility
 
 Cetacean follows [semantic versioning](https://semver.org/) from 1.0 onward. A change is breaking when a client that
@@ -1520,7 +1534,7 @@ the changelog marks each one **Breaking**.
   `/api/context.jsonld` defines.
 - **Errors:** every problem code and the status it answers with, as the [error reference](api/errors) lists them.
 - **Pagination, filtering and sorting:** the query parameters, `Link` relations, `Range: items=` and
-  `Content-Range`, the `?filter=` grammar and its fields, and the `?sort=` fields.
+  `Content-Range`, the `?query=` grammar and its fields, and the `?sort=` fields.
 - **Feeds and spreadsheets:** which endpoints serve them, and CSV column names and order.
 - **Event streams:** event names, payload shapes, `Last-Event-ID` replay and the `sync` and `full_sync` events, as
   `/api/asyncapi` describes them.
@@ -1559,6 +1573,8 @@ it.
   header ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) once the removal date is known, and
   `Link: <…>; rel="deprecation"` pointing at the changelog entry. The OpenAPI spec marks them `deprecated: true`.
   Once removed, a route answers `410 Gone` with code `API012`.
+- **Query parameters** still work, and a response to a request that used one carries the same `Deprecation` header and
+  a link to [Deprecated parameters](#deprecated-parameters).
 - **MCP tools** say so in the first sentence of their description and in
   `_meta["io.cetacean/deprecated"]`, which names the release and the replacement:
   `{"since": "1.3.0", "replacement": "find"}`. A deprecated argument is still accepted, and documented as such.

@@ -110,8 +110,8 @@ Lists load more as you scroll, and stay current as resources come and go.
 Where your grants allow creating one, the config and secret lists carry a create form: a name, plus the content
 pasted in or read from a file. A secret's value can't be read back afterward.
 
-The API accepts expression filters through `?filter=` that the dashboard's search box doesn't build. See the
-[API guide][filter-fields-by-resource] for the fields available per resource type.
+The API filters lists by field through `?query=`, which the dashboard's search box doesn't build. See the
+[API guide][filtering] for the syntax and the fields available per resource type.
 
 The published ports page at `/ports` lists every port the services publish, one row per port: the published and
 target port, protocol, publish mode, and the service and stack behind it. An ingress port is bound on every node; a
@@ -380,7 +380,7 @@ attribution document.
 [configuration]: configuration
 [deployment-action]: https://github.com/matchory/docker-swarm-deployment-action
 [feeds]: api#feeds
-[filter-fields-by-resource]: api#filter-fields-by-resource
+[filtering]: api#filtering
 [monitoring]: monitoring
 [operations-level]: configuration#operations-level
 [recommendations]: recommendations

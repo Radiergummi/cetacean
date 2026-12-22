@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `/.well-known/api-catalog` names the documentation site as a `service-doc` for the web API and the MCP server
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 
+### Deprecated
+- `?filter=` on resource lists: use `?query=`, which takes the same fields
+- `?search=` on resource lists: use `?query=` with the same words
+
 ### Changed
 - Snapshots and timeline databases now live in `swarm-<id>/` under the data directory. **Upgrades start with fresh history.** Cetacean keeps old files but can't verify which Swarm they belong to.
 - `/-/ready` returns 503 when tracking stops or a core list fails. The image health check probes `/-/health` so a Docker outage alone doesn't trigger a restart.

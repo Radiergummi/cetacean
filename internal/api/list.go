@@ -34,9 +34,13 @@ type listSpec[T any] struct {
 	csv          func(http.ResponseWriter, *http.Request, []T) // writes a CSV whose columns a Row can't carry
 }
 
+// deprecatedListParams still narrow a list as they always did; query replaces
+// both.
+var deprecatedListParams = []string{"filter", "search"}
+
 // listNotModified answers a matching conditional request with 304, and reports
 // whether it did. The 304 carries the ETag, the validators' Vary and Allow, but
-// not Link or Content-Range: those need the totals the 304 exists to skip, and
+// not a page's Link or Content-Range: those need the totals the 304 exists to skip, and
 // RFC 9110 §15.4.5 asks for neither.
 func listNotModified[T any](
 	h *Handlers,
@@ -58,6 +62,7 @@ func listNotModified[T any](
 
 	h.setAllowList(w, r, spec.resourceType)
 	writeLinkTemplate(w, r, spec.linkTemplate)
+	markDeprecated(w, r, deprecatedListParams...)
 	w.Header().Set("Accept-Ranges", "items")
 	writeNotModified(w, tagged)
 
@@ -179,6 +184,7 @@ func prepareList[T any](
 	sel cluster.VersionSelection,
 ) ([]T, cluster.VersionView, PageParams, bool) {
 	h.setAllowList(w, r, spec.resourceType)
+	markDeprecated(w, r, deprecatedListParams...)
 	items := spec.list()
 
 	if spec.prepare != nil {

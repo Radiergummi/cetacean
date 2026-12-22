@@ -1,0 +1,34 @@
+source: RFC 8594
+title: The Sunset HTTP Header Field
+reviewed: 2026-12-22
+url: https://www.rfc-editor.org/rfc/rfc8594
+
+inventory:
+  from: >-
+    The whole document, which uses an RFC 2119 keyword in §3 and §8. §2 is the
+    RFC 2119 boilerplate.
+  count: 6
+
+requirements:
+  - id: sunset-is-in-the-future
+    level: SHOULD
+    text: >-
+      The Sunset value is an HTTP-date timestamp, as defined in Section 7.1.1.1
+      of [RFC7231], and SHOULD be a timestamp in the future.
+    url: https://www.rfc-editor.org/rfc/rfc8594#section-3
+    deferred: >-
+      No removal date is set for any deprecated parameter, so no Sunset is
+      sent.
+
+dismissed:
+  clients-treat-it-as-a-hint: >-
+    A SHOULD binding the client reading the field.
+  the-field-is-a-resource-hint: >-
+    A SHOULD about how the reader treats the field.
+  clients-are-careful-with-a-linked-policy: >-
+    A SHOULD binding the client, about a sunset link relation this server does
+    not send.
+  a-linked-policy-is-verified: >-
+    A SHOULD binding the client following that link.
+  a-linked-policy-is-kept-to-its-scope: >-
+    A SHOULD binding the client following that link.

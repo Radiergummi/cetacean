@@ -1,0 +1,47 @@
+source: RFC 9745
+title: The Deprecation HTTP Response Header Field
+reviewed: 2026-12-22
+url: https://www.rfc-editor.org/rfc/rfc9745
+
+inventory:
+  from: >-
+    The whole document, which uses an RFC 2119 keyword in §2.1, §3.1, §4 and
+    §7. §1.1's keyword paragraph is the RFC 2119 boilerplate.
+  count: 7
+
+requirements:
+  - id: value-is-a-date
+    level: MUST
+    text: >-
+      Deprecation is an Item Structured Header Field; its value MUST be a Date
+      as per Section 3.3.7 of [RFC9651].
+    url: https://www.rfc-editor.org/rfc/rfc9745#section-2.1
+    mutants:
+      - file: internal/api/deprecation.go
+        replace: "\"@\"+strconv.FormatInt(deprecatedSince.Unix(), 10)"
+        with: "strconv.FormatInt(deprecatedSince.Unix(), 10)"
+
+  - id: documentation-guides-the-migration
+    level: MAY
+    text: >-
+      The documentation MAY provide a guide and timeline for migrating away
+      from the deprecated resource to a new resource(s) that replaces the
+      deprecated resource, if applicable.
+    url: https://www.rfc-editor.org/rfc/rfc9745#section-3.1
+
+  - id: sunset-is-not-earlier
+    level: MUST
+    text: >-
+      The timestamp given in the Sunset HTTP header field MUST NOT be earlier
+      than the one given in the Deprecation header field.
+    url: https://www.rfc-editor.org/rfc/rfc9745#section-4
+
+dismissed:
+  developers-ask-about-an-early-sunset: >-
+    A SHOULD binding whoever develops the client.
+  developers-verify-the-documentation: >-
+    A SHOULD binding whoever develops the client.
+  developers-expect-change-once-deprecated: >-
+    A MUST binding whoever develops the client.
+  developers-plan-for-a-future-deprecation: >-
+    A SHOULD binding whoever develops the client.

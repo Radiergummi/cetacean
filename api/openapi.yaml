@@ -8072,7 +8072,8 @@ components:
     search:
       name: search
       in: query
-      description: Case-insensitive substring search on resource names
+      deprecated: true
+      description: "Deprecated: use `query`. Case-insensitive substring search on resource names"
       schema:
         type: string
       example: web
@@ -8080,8 +8081,9 @@ components:
     filter:
       name: filter
       in: query
+      deprecated: true
       description: |
-        expr-lang filter expression (max 512 characters).
+        Deprecated: use `query`. expr-lang filter expression (max 512 characters).
         Available fields depend on the resource type.
       schema:
         type: string
