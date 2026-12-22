@@ -1112,6 +1112,49 @@ paths:
                 limit: 2
                 offset: 0
 
+  /api/filters:
+    get:
+      operationId: listFilterFields
+      tags: [Documentation]
+      summary: Fields a query may name
+      description: |
+        Lists, for each resource list, the fields its `query` parameter reads, with
+        their types and, for a keyword, the values it takes.
+      security: []
+      responses:
+        "200":
+          description: Collection of field lists, one per resource list
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/CollectionEnvelope"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/FilterFields"
+              example:
+                "@context": /api/context.jsonld
+                "@type": Collection
+                items:
+                  - "@id": /api/filters#stacks
+                    "@type": FilterFields
+                    collection: stacks
+                    path: /stacks
+                    text: the stack's name
+                    fields:
+                      - name: name
+                        type: text
+                        description: the stack's name
+                      - name: services
+                        type: number
+                        description: how many services the stack has
+                total: 1
+                limit: 1
+                offset: 0
+
   /api/errors/{code}:
     get:
       operationId: getErrorCode
@@ -8992,6 +9035,45 @@ components:
         detail: Service was modified concurrently; retry the operation with the latest version.
         instance: /services/r8m2x5nk3p7q/image
         requestId: req_a1b2c3d4e5f6
+
+    FilterFields:
+      type: object
+      description: What one resource list can be queried by
+      required: ["@id", "@type", collection, path, text, fields]
+      properties:
+        "@id":
+          type: string
+        "@type":
+          type: string
+          const: FilterFields
+        collection:
+          type: string
+          description: The list's name, such as `tasks`
+        path:
+          type: string
+          description: The list's path, such as `/tasks`
+        text:
+          type: string
+          description: What a bare word in a query is matched against
+        fields:
+          type: array
+          description: The fields, sorted by name
+          items:
+            type: object
+            required: [name, type, description]
+            properties:
+              name:
+                type: string
+              type:
+                type: string
+                enum: [text, keyword, number, time, boolean, list, map, reference]
+              values:
+                type: array
+                description: The values a keyword takes
+                items:
+                  type: string
+              description:
+                type: string
 
     ErrorDef:
       type: object

@@ -35,6 +35,7 @@ GET /api/asyncapi.yaml
 GET /api/context.jsonld
 GET /api/errors  HTML JSON
 GET /api/errors/{code}  HTML JSON
+GET /api/filters
 GET /api/openapi.yaml
 GET /api/scalar.js
 GET /auth/whoami

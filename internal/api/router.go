@@ -452,6 +452,7 @@ func (rt routes) docs() {
 		"GET /api/errors/{code}",
 		contentNegotiated(HandleErrorDetail, feedHandlers{}, spa),
 	)
+	mux.HandleFunc("GET /api/filters", jsonOnly(HandleFilterIndex))
 }
 
 // events registers the cluster-wide event stream and its feeds.

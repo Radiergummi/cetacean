@@ -419,6 +419,9 @@ A number is a whole number. A time is a date such as `2026-11-01`, read as midni
 - `active` is false for a task that is meant to be shut down and has ended.
 - A stack's fields other than `name` are counts, as is `nodes` on a port.
 
+`GET /api/filters` serves the same list for programs: each resource list with its fields, their types and
+descriptions, and the values a keyword takes. It needs no authentication.
+
 A bare word matches the name on every list: the hostname for a node, `<service>.<slot>` for a task, and the service
 publishing it for a port.
 
@@ -1229,7 +1232,7 @@ A caller is the signed-in identity, or the client address under the `none` auth 
 | [Container exec](#container-exec) | `/exec`, `/exec/{sid}`, `/tasks/{id}/exec` |
 | Metrics | `/metrics`, `/metrics/status`, `/metrics/labels`, `/metrics/labels/{name}` |
 | Documentation | `/api`, `/api/openapi.yaml`, `/api/asyncapi`, `/api/asyncapi.yaml`, `/api/context.jsonld`, `/api/errors`, `/api/errors/{code}` |
-| Discovery | `/.well-known/api-catalog`, `/opensearch.xml` |
+| Discovery | `/.well-known/api-catalog`, `/opensearch.xml`, `/api/filters` |
 | Identity | `/auth/whoami`, plus `/auth/login` and `/auth/callback` in OIDC mode |
 | Meta | `/-/health`, `/-/ready`, `/-/metrics`, `/-/licenses`, `/-/licenses/texts/{id}`, `/-/notices`, `/-/sbom.cdx`, `/-/docker-latest-version` |
 
