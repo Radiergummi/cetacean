@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
@@ -117,5 +118,73 @@ func TestRecoverGap_RecoversNothingWhenTheReadFails(t *testing.T) {
 	got := RecoverGap(context.Background(), failingBuffer{}, gapStart, streamEnd, nil)
 	if !got.From.IsZero() || got.Entries != nil {
 		t.Errorf("a failed read recovered %+v, want nothing", got)
+	}
+}
+
+func TestRecoveredTransitions(t *testing.T) {
+	tests := []struct {
+		name       string
+		typ        cache.EventType
+		attributes map[string]string
+		want       []cache.Transition
+	}{
+		{
+			name: "a node that went down",
+			typ:  cache.EventNode, attributes: map[string]string{"state.old": "ready", "state.new": "down"},
+			want: []cache.Transition{{Field: cache.TransitionState, From: "ready", To: "down"}},
+		},
+		{
+			name: "a service's first update has no state before",
+			typ:  cache.EventService, attributes: map[string]string{"updatestate.new": "updating"},
+			want: []cache.Transition{{Field: cache.TransitionUpdateState, To: "updating"}},
+		},
+		{
+			name: "a scale and an image change, in the fixed order",
+			typ:  cache.EventService,
+			attributes: map[string]string{
+				"image.old": "a", "image.new": "b", "replicas.old": "3", "replicas.new": "5",
+			},
+			want: []cache.Transition{
+				{Field: cache.TransitionReplicas, From: "3", To: "5"},
+				{Field: cache.TransitionImage, From: "a", To: "b"},
+			},
+		},
+		{
+			name: "an event that names no change",
+			typ:  cache.EventService, attributes: map[string]string{"name": "web"},
+		},
+		{
+			name: "an attribute of another type",
+			typ:  cache.EventNode, attributes: map[string]string{"image.new": "b"},
+		},
+		{
+			name: "a value that did not move",
+			typ:  cache.EventNode, attributes: map[string]string{"state.old": "ready", "state.new": "ready"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := recoveredTransitions(tt.typ, tt.attributes)
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("transitions = %+v, want %+v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestRecoverFrom_CarriesTheTransitionsDockerReports(t *testing.T) {
+	scaled := bufferedAt(20*time.Minute, events.ServiceEventType, "update", "svc1", "shop_web")
+	scaled.Actor.Attributes["replicas.old"] = "3"
+	scaled.Actor.Attributes["replicas.new"] = "5"
+
+	got := recoverFrom([]events.Message{scaled}, gapStart, streamEnd, nil)
+	if len(got.Entries) != 1 {
+		t.Fatalf("entries = %+v, want the one update", got.Entries)
+	}
+
+	want := []cache.Transition{{Field: cache.TransitionReplicas, From: "3", To: "5"}}
+	if !slices.Equal(got.Entries[0].Transitions, want) {
+		t.Errorf("Transitions = %+v, want %+v", got.Entries[0].Transitions, want)
 	}
 }
