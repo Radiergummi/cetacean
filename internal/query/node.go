@@ -40,7 +40,8 @@ type Word struct {
 
 // Node is one node of a parsed query. A restriction holds a side that is a
 // call or a parenthesised expression in Children, in order: the left side when
-// Member is nil, the right side when a child is left over.
+// Member is nil, the right side when a child is left over. Arg then has only
+// the parentheses' span.
 type Node struct {
 	Op       Op
 	Children []*Node

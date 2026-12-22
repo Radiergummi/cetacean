@@ -336,7 +336,7 @@ func (p *parser) restriction() (*Node, error) {
 		node.Children = append(node.Children, call)
 	}
 
-	if p.peek().kind == tokOpen {
+	if open := p.peek(); open.kind == tokOpen {
 		argument, err := p.composite()
 		if err != nil {
 			return nil, err
@@ -344,6 +344,7 @@ func (p *parser) restriction() (*Node, error) {
 
 		node.Children = append(node.Children, argument)
 		node.End = p.tokens[p.next-1].end
+		node.Arg = Word{Pos: open.pos, End: node.End}
 
 		return node, nil
 	}
@@ -388,7 +389,6 @@ func (p *parser) value(path []Word) Word {
 // comparable : member | function
 // member     : value {DOT field}
 // function   : name {DOT name} LPAREN [argList] RPAREN
-//
 // A keyword may start a function's name but not a member.
 func (p *parser) comparable(want string) ([]Word, *Node, error) {
 	first := p.peek()
@@ -435,8 +435,6 @@ func (p *parser) comparable(want string) ([]Word, *Node, error) {
 	return path, nil, nil
 }
 
-// call reads a function's arguments.
-//
 // argList : arg {COMMA arg}
 // arg     : comparable | composite
 func (p *parser) call(name []Word) (*Node, error) {

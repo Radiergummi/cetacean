@@ -37,7 +37,7 @@ func source(n *Node) string {
 		return strings.Join(parts, separator)
 	}
 
-	switch n.Op {
+	switch n.Op { //nolint:exhaustive // the comparisons follow
 	case OpAnd:
 		return list(n.Children, " ")
 	case OpOr:
@@ -50,10 +50,6 @@ func source(n *Node) string {
 		return path(n.Member) + "(" + list(n.Children, ", ") + ")"
 	}
 
-	operators := map[Op]string{
-		OpHas: ":", OpEq: "=", OpNe: "!=", OpLt: "<", OpLe: "<=", OpGt: ">", OpGe: ">=",
-	}
-
 	left, right := n.operands()
 	text := path(n.Member)
 
@@ -61,7 +57,7 @@ func source(n *Node) string {
 		text = source(left)
 	}
 
-	text += operators[n.Op]
+	text += operatorSigns[n.Op]
 
 	if right == nil {
 		return text + word(n.Arg)

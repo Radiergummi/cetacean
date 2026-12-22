@@ -120,7 +120,7 @@ func TestParseLimits(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := Parse(input)
-			wantError(t, err, ErrLimit)
+			_ = wantError(t, err, ErrLimit)
 		})
 	}
 
