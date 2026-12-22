@@ -93,8 +93,9 @@ type HistoryQuery struct {
 	TitleContains string
 
 	// Search narrows to the entries that mention each of its words, ignoring
-	// case, anywhere a row shows: a change's name, ID prefix, type, action and
-	// actor, or an annotation's text, tags, resources and author. A gap passes.
+	// case, anywhere a row shows: a change's name, ID prefix, type, action,
+	// actor, moved values and error, or an annotation's text, tags, resources
+	// and author. A gap passes.
 	Search string
 	Limit  int
 
@@ -567,7 +568,16 @@ func (q HistoryQuery) matchesText(e HistoryEntry) bool {
 		!slices.ContainsFunc(q.words, func(word string) bool {
 			return !nameHas(name, word) && !hasPrefixLower(e.ResourceID, word) &&
 				!ContainsLower(string(e.Type), word) && !ContainsLower(e.Action, word) &&
-				!actorHas(e.Actor, word)
+				!actorHas(e.Actor, word) && !movedHas(e, word)
+		})
+}
+
+// movedHas reports whether word is in a value e's transitions left or
+// reached, or in its error: the values, not the wording a client shows.
+func movedHas(e HistoryEntry, word string) bool {
+	return ContainsLower(e.Error, word) ||
+		slices.ContainsFunc(e.Transitions, func(t Transition) bool {
+			return ContainsLower(t.From, word) || ContainsLower(t.To, word)
 		})
 }
 

@@ -226,3 +226,44 @@ func TestSetService_RecordsScale(t *testing.T) {
 		t.Errorf("Transitions = %+v, want %+v", entry.Transitions, want)
 	}
 }
+
+func TestHistorySearch_Transitions(t *testing.T) {
+	h := NewHistory(10)
+	drained := h.Append(HistoryEntry{
+		Kind: KindChange, Type: EventNode, Action: "update", ResourceID: "node1", Name: "worker-1",
+		Transitions: []Transition{{Field: TransitionAvailability, From: "active", To: "drain"}},
+	})
+	failed := h.Append(HistoryEntry{
+		Kind: KindChange, Type: EventTask, Action: "update", ResourceID: "task1", Name: "task1",
+		Transitions: []Transition{{Field: TransitionState, From: "running", To: "failed"}},
+		Error:       "task: non-zero exit (1)",
+	})
+	h.Append(HistoryEntry{
+		Kind: KindChange, Type: EventService, Action: "update", ResourceID: "svc1", Name: "web",
+	})
+
+	tests := []struct {
+		search string
+		want   []uint64
+	}{
+		{"drain", []uint64{drained}},
+		{"drained", nil},
+		{"FAILED", []uint64{failed}},
+		{"exit", []uint64{failed}},
+		{"active", []uint64{drained}},
+		{"worker drain", []uint64{drained}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.search, func(t *testing.T) {
+			var got []uint64
+			for _, e := range h.List(HistoryQuery{Search: tt.search, Limit: 10}) {
+				got = append(got, e.ID)
+			}
+
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("Search %q = %v, want %v", tt.search, got, tt.want)
+			}
+		})
+	}
+}
