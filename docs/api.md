@@ -439,7 +439,7 @@ passes through that Cetacean saw. `error` is Docker's reason on a task that reac
 versions add fields, so **ignore a `field` you don't know**.
 
 CSV carries these as the `transitions` and `error` columns, a transition written `field: from → to`. A feed titles
-such an entry by what happened, such as "Failed: task webapp.2".
+such an entry by what happened: `Failed: task webapp.2`.
 
 ### Changes recovered from a gap
 

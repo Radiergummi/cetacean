@@ -324,6 +324,11 @@ in the URL. **Annotations** opens the [annotations list](#annotations) with the 
 what the filters match as CSV. Recent activity elsewhere folds
 consecutive changes to one resource into a single row with a count, but the history page lists every entry.
 
+A change to a task, a node, or a service says what happened where Cetacean saw it happen: a task **failed**, with
+Docker's reason, a node **went down** or was **drained**, a service was **scaled from 3 to 5**, had its **image
+changed**, or was **rolled back**. Anything else reads **updated**. The search box finds these by the value Docker
+uses, so `drain` and `failed` match.
+
 A change made through Cetacean names who made it and whether they used the dashboard, the API, or MCP. A change
 with no name came from somewhere else, such as the Docker CLI. The history survives a restart while
 `storage.timeline` is on; the time Cetacean wasn't watching shows as a gap, a divider between the rows. Changes
