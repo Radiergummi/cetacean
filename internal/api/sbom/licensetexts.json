@@ -954,9 +954,6 @@
   "npm:elkjs@0.12.2": {
    "license": "637e81f4a1b6b4079535c499fca05e23"
   },
-  "npm:entities@6.0.1": {
-   "license": "cb992345949ccd6e8394b2cd6c465f7b"
-  },
   "npm:entities@7.0.1": {
    "license": "cb992345949ccd6e8394b2cd6c465f7b"
   },
@@ -1238,9 +1235,6 @@
   },
   "npm:oxc-walker@1.1.1": {
    "license": "561e7050b24b064ef959b777b60100b9"
-  },
-  "npm:parse5@7.3.0": {
-   "license": "8c535800331e1e4439835555b3f9edc7"
   },
   "npm:parse5@8.1.1": {
    "license": "8c535800331e1e4439835555b3f9edc7"
