@@ -46,22 +46,21 @@ func TestTaskTransitions(t *testing.T) {
 	tests := []struct {
 		name        string
 		old         swarm.Task
-		existed     bool
 		now         swarm.Task
 		want        []Transition
 		wantFailure string
 	}{
 		{
-			name: "a running task fails",
-			old:  taskIn(swarm.TaskStateRunning, ""), existed: true,
+			name:        "a running task fails",
+			old:         taskIn(swarm.TaskStateRunning, ""),
 			now:         taskIn(swarm.TaskStateFailed, exit),
 			want:        []Transition{{Field: TransitionState, From: "running", To: "failed"}},
 			wantFailure: exit,
 		},
 		{
 			name: "a failed task's error changes",
-			old:  taskIn(swarm.TaskStateFailed, "task: one"), existed: true,
-			now: taskIn(swarm.TaskStateFailed, "task: another"),
+			old:  taskIn(swarm.TaskStateFailed, "task: one"),
+			now:  taskIn(swarm.TaskStateFailed, "task: another"),
 		},
 		{
 			name:        "a task first seen failed",
@@ -76,7 +75,7 @@ func TestTaskTransitions(t *testing.T) {
 		},
 		{
 			name: "a shutdown is not a failure",
-			old:  taskIn(swarm.TaskStateRunning, ""), existed: true,
+			old:  taskIn(swarm.TaskStateRunning, ""),
 			now:  taskIn(swarm.TaskStateShutdown, "x"),
 			want: []Transition{{Field: TransitionState, From: "running", To: "shutdown"}},
 		},
@@ -84,7 +83,7 @@ func TestTaskTransitions(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, failure := taskTransitions(tt.old, tt.existed, tt.now)
+			got, failure := taskTransitions(tt.old, tt.now)
 			if !slices.Equal(got, tt.want) {
 				t.Errorf("transitions = %+v, want %+v", got, tt.want)
 			}
@@ -99,7 +98,7 @@ func TestTaskTransitions(t *testing.T) {
 func TestNodeTransitions(t *testing.T) {
 	ready := nodeIn(swarm.NodeStateReady, swarm.NodeAvailabilityActive)
 
-	got := nodeTransitions(ready, true, nodeIn(swarm.NodeStateDown, swarm.NodeAvailabilityDrain))
+	got := nodeTransitions(ready, nodeIn(swarm.NodeStateDown, swarm.NodeAvailabilityDrain))
 	want := []Transition{
 		{Field: TransitionState, From: "ready", To: "down"},
 		{Field: TransitionAvailability, From: "active", To: "drain"},
@@ -109,7 +108,7 @@ func TestNodeTransitions(t *testing.T) {
 		t.Errorf("transitions = %+v, want %+v", got, want)
 	}
 
-	if got := nodeTransitions(ready, true, ready); len(got) != 0 {
+	if got := nodeTransitions(ready, ready); len(got) != 0 {
 		t.Errorf("an unchanged node moved %+v", got)
 	}
 }
@@ -121,16 +120,15 @@ func TestServiceTransitions(t *testing.T) {
 	}
 
 	tests := []struct {
-		name    string
-		old     swarm.Service
-		existed bool
-		now     swarm.Service
-		want    []Transition
+		name string
+		old  swarm.Service
+		now  swarm.Service
+		want []Transition
 	}{
 		{
 			name: "everything a service can move, in the fixed order",
-			old:  replicated(3, "a", ""), existed: true,
-			now: replicated(5, "b", swarm.UpdateStateUpdating),
+			old:  replicated(3, "a", ""),
+			now:  replicated(5, "b", swarm.UpdateStateUpdating),
 			want: []Transition{
 				{Field: TransitionUpdateState, To: "updating"},
 				{Field: TransitionReplicas, From: "3", To: "5"},
@@ -139,7 +137,7 @@ func TestServiceTransitions(t *testing.T) {
 		},
 		{
 			name: "a replica count that disappears moves nothing",
-			old:  replicated(3, "a", ""), existed: true,
+			old:  replicated(3, "a", ""),
 			now: func() swarm.Service {
 				s := replicated(3, "a", "")
 				s.Spec.Mode = global.Spec.Mode
@@ -163,23 +161,11 @@ func TestServiceTransitions(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := serviceTransitions(tt.old, tt.existed, tt.now); !slices.Equal(got, tt.want) {
+			if got := serviceTransitions(tt.old, tt.now); !slices.Equal(got, tt.want) {
 				t.Errorf("transitions = %+v, want %+v", got, tt.want)
 			}
 		})
 	}
-}
-
-// newest is the entry the cache recorded last.
-func newest(t *testing.T, c *Cache) HistoryEntry {
-	t.Helper()
-
-	entries := c.History().List(HistoryQuery{Limit: 1})
-	if len(entries) != 1 {
-		t.Fatalf("history holds %d entries, want one", len(entries))
-	}
-
-	return entries[0]
 }
 
 func TestSetTask_RecordsTransition(t *testing.T) {
@@ -193,7 +179,7 @@ func TestSetTask_RecordsTransition(t *testing.T) {
 	failed.Version.Index = 2
 	c.SetTask(failed)
 
-	entry := newest(t, c)
+	entry := newestEntry(t, c)
 	want := []Transition{{Field: TransitionState, From: "running", To: "failed"}}
 
 	if entry.Action != "update" || !slices.Equal(entry.Transitions, want) {
@@ -211,7 +197,7 @@ func TestSetNode_RecordsTransition(t *testing.T) {
 	c.SetNode(nodeIn(swarm.NodeStateReady, swarm.NodeAvailabilityDrain))
 
 	want := []Transition{{Field: TransitionAvailability, From: "active", To: "drain"}}
-	if entry := newest(t, c); !slices.Equal(entry.Transitions, want) {
+	if entry := newestEntry(t, c); !slices.Equal(entry.Transitions, want) {
 		t.Errorf("Transitions = %+v, want %+v", entry.Transitions, want)
 	}
 }
@@ -222,7 +208,7 @@ func TestSetService_RecordsScale(t *testing.T) {
 	c.SetService(replicated(5, "a", ""))
 
 	want := []Transition{{Field: TransitionReplicas, From: "3", To: "5"}}
-	if entry := newest(t, c); !slices.Equal(entry.Transitions, want) {
+	if entry := newestEntry(t, c); !slices.Equal(entry.Transitions, want) {
 		t.Errorf("Transitions = %+v, want %+v", entry.Transitions, want)
 	}
 }
@@ -256,10 +242,7 @@ func TestHistorySearch_Transitions(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.search, func(t *testing.T) {
-			var got []uint64
-			for _, e := range h.List(HistoryQuery{Search: tt.search, Limit: 10}) {
-				got = append(got, e.ID)
-			}
+			got := entryIDs(h.List(HistoryQuery{Search: tt.search, Limit: 10}))
 
 			if !slices.Equal(got, tt.want) {
 				t.Errorf("Search %q = %v, want %v", tt.search, got, tt.want)
@@ -287,10 +270,7 @@ func TestHistorySearch_LeavesAnImagesDigestOut(t *testing.T) {
 		"nginx:1.28": {deployed},
 		"1.27":       {deployed},
 	} {
-		var got []uint64
-		for _, e := range h.List(HistoryQuery{Search: search, Limit: 10}) {
-			got = append(got, e.ID)
-		}
+		got := entryIDs(h.List(HistoryQuery{Search: search, Limit: 10}))
 
 		if !slices.Equal(got, want) {
 			t.Errorf("Search %q = %v, want %v", search, got, want)

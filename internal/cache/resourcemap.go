@@ -113,7 +113,7 @@ func (r *ResourceMap[T]) Set(key string, v T, eventType EventType) (event Event,
 		Name:     name,
 		Resource: v,
 	}
-	if existed && (eventType == EventConfig || eventType == EventSecret || eventType == EventNode) {
+	if existed {
 		event.Previous = old
 	}
 

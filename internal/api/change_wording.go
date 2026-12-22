@@ -4,8 +4,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/docker/docker/api/types/swarm"
-
 	"github.com/radiergummi/cetacean/internal/cache"
 )
 
@@ -53,11 +51,12 @@ var availabilityWording = map[string]string{
 	"active": "Activated",
 }
 
-// changeTitle words an update from the most telling value it moved, without
-// the error, and so a task first seen after it had failed. It is empty for an
-// entry worded from its action: any other, and an update that moved nothing.
-func changeTitle(e cache.HistoryEntry) string {
-	if e.Action != "update" && (e.Action != "create" || !taskFailed(e)) {
+// transitionTitle words an update from the most telling value it moved,
+// without the error, and so a task first seen after it had failed. It is empty
+// for an entry worded from its action: any other, and an update that moved nothing.
+func transitionTitle(e cache.HistoryEntry) string {
+	fromTransitions := e.Action == "update" || e.Action == "create" && e.ReachedFailure()
+	if !fromTransitions {
 		return ""
 	}
 
@@ -89,7 +88,7 @@ func changeTitle(e cache.HistoryEntry) string {
 			}
 
 			return "Scaled from " + moved.From + " to " + moved.To
-		default:
+		case cache.TransitionImage:
 			return "Image changed"
 		}
 	}
@@ -97,18 +96,10 @@ func changeTitle(e cache.HistoryEntry) string {
 	return ""
 }
 
-// taskFailed reports whether e is a task entry whose state reached a failure.
-// The task poll can see a replacement only after it died, as a create.
-func taskFailed(e cache.HistoryEntry) bool {
-	return e.Type == cache.EventTask &&
-		slices.ContainsFunc(e.Transitions, func(t cache.Transition) bool {
-			return t.Field == cache.TransitionState && cache.IsFailureState(swarm.TaskState(t.To))
-		})
-}
-
-// changeHeadline is changeTitle followed by Docker's error, where a task failed.
-func changeHeadline(e cache.HistoryEntry) string {
-	title := changeTitle(e)
+// transitionHeadline is transitionTitle followed by Docker's error, where a
+// task failed. The dashboard's function of the same name answers the same.
+func transitionHeadline(e cache.HistoryEntry) string {
+	title := transitionTitle(e)
 	if title == "" || e.Error == "" {
 		return title
 	}

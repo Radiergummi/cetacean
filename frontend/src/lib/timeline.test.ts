@@ -128,10 +128,10 @@ describe("describeChange", () => {
 
 describe("transitionHeadline", () => {
   // The feeds word the same entries in Go, from the same file.
-  it.each(wordingCases as { name: string; entry: HistoryEntry; headline: string }[])(
+  it.each(wordingCases as { name: string; entry: Partial<HistoryEntry>; headline: string }[])(
     "$name",
     ({ entry: worded, headline }) => {
-      expect(transitionHeadline(worded)).toBe(headline);
+      expect(transitionHeadline(entry(worded))).toBe(headline);
     },
   );
 });

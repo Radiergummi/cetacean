@@ -159,8 +159,11 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
 
   const last = dataset.services.length - 1;
 
+  // When each service's middle change happened, which a failed task precedes.
+  const deployed = (index: number) => 4 * 60 + index * 11;
+
   dataset.services.forEach(({ ID, Spec }, index) => {
-    const offsets = [35 + index * 7, 4 * 60 + index * 11, 30 * 60 + index * 13];
+    const offsets = [35 + index * 7, deployed(index), 30 * 60 + index * 13];
 
     offsets.forEach((offset, position) => {
       entries.push({
@@ -192,7 +195,7 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
   if (failing) {
     entries.push({
       kind: "change",
-      timestamp: new Date(now - (4 * 60 + last * 11 + 3) * minute).toISOString(),
+      timestamp: new Date(now - (deployed(last) + 3) * minute).toISOString(),
       type: "task",
       action: "update",
       resourceId: failing.ID,

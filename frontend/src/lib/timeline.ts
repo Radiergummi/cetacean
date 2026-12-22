@@ -1,4 +1,4 @@
-import type { HistoryEntry } from "../api/types";
+import type { HistoryEntry, Transition } from "../api/types";
 import { attribution, reachedFailure } from "./activity";
 import { formatDateTime, formatDuration } from "./format";
 
@@ -118,44 +118,48 @@ function worded(wording: Record<string, string>, value: string): string {
   return wording[value] ?? readable.charAt(0).toUpperCase() + readable.slice(1);
 }
 
+/** One moved value's wording, without the error. */
+function transitionTitle(type: string, { field, from, to }: Transition): string {
+  switch (field) {
+    case "state":
+      return worded(type === "node" ? nodeStateWording : taskStateWording, to);
+    case "update_state":
+      return worded(updateStateWording, to);
+    case "availability":
+      return worded(availabilityWording, to);
+    case "replicas":
+      return from ? `Scaled from ${from} to ${to}` : `Scaled to ${to}`;
+    default:
+      return "Image changed";
+  }
+}
+
 /**
- * An update worded from the most telling value it moved, followed by
- * Docker's error where a task failed: "Failed: non-zero exit (1)". A task
- * first seen after it had failed reads the same. Empty for an entry worded
- * from its action: any other, and an update that moved nothing. The feeds word the same entries in
- * `internal/api/change_wording.go`; both are held to
- * `internal/api/testdata/change-wording.json`.
+ * An update worded from the most telling value it moved, then Docker's error
+ * where a task failed; so is a task first seen failed. Empty for an entry
+ * worded from its action. Held to `internal/api/testdata/change-wording.json`,
+ * as `transitionHeadline` in `internal/api/change_wording.go` is.
  */
 export function transitionHeadline(entry: HistoryEntry): string {
   const { action, error, transitions, type } = entry;
 
-  if (action !== "update" && (action !== "create" || !reachedFailure(entry))) {
+  const fromTransitions = action === "update" || (action === "create" && reachedFailure(entry));
+
+  if (!fromTransitions) {
     return "";
   }
 
-  for (const field of wordingOrder) {
-    const moved = transitions?.find((transition) => transition.field === field);
+  const moved = wordingOrder
+    .map((field) => transitions?.find((transition) => transition.field === field))
+    .find((transition) => transition !== undefined);
 
-    if (!moved) {
-      continue;
-    }
-
-    let title = "Image changed";
-
-    if (field === "state") {
-      title = worded(type === "node" ? nodeStateWording : taskStateWording, moved.to);
-    } else if (field === "update_state") {
-      title = worded(updateStateWording, moved.to);
-    } else if (field === "availability") {
-      title = worded(availabilityWording, moved.to);
-    } else if (field === "replicas") {
-      title = moved.from ? `Scaled from ${moved.from} to ${moved.to}` : `Scaled to ${moved.to}`;
-    }
-
-    return error ? `${title}: ${error.replace(/^task: /, "")}` : title;
+  if (!moved) {
+    return "";
   }
 
-  return "";
+  const title = transitionTitle(type, moved);
+
+  return error ? `${title}: ${error.replace(/^task: /, "")}` : title;
 }
 
 /**

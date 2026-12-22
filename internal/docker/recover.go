@@ -140,12 +140,10 @@ func recoveredTransitions(typ cache.EventType, attributes map[string]string) []c
 	var transitions []cache.Transition
 
 	for _, known := range recoveredAttributes[typ] {
-		from, to := attributes[known.attribute+".old"], attributes[known.attribute+".new"]
-		if to == "" || from == to {
-			continue
-		}
-
-		transitions = append(transitions, cache.Transition{Field: known.field, From: from, To: to})
+		transitions = cache.AppendTransition(
+			transitions, known.field,
+			attributes[known.attribute+".old"], attributes[known.attribute+".new"],
+		)
 	}
 
 	return transitions

@@ -568,16 +568,16 @@ func (q HistoryQuery) matchesText(e HistoryEntry) bool {
 		!slices.ContainsFunc(q.words, func(word string) bool {
 			return !nameHas(name, word) && !hasPrefixLower(e.ResourceID, word) &&
 				!ContainsLower(string(e.Type), word) && !ContainsLower(e.Action, word) &&
-				!actorHas(e.Actor, word) && !movedHas(e, word)
+				!actorHas(e.Actor, word) && !movedHas(e.Transitions, e.Error, word)
 		})
 }
 
-// movedHas reports whether word is in a value e's transitions left or
-// reached, or in its error: the values, not the wording a client shows. An
+// movedHas reports whether word is in a value the transitions left or
+// reached, or in the error: the values, not the wording a client shows. An
 // image matches without its digest, whose hex would match any short word.
-func movedHas(e HistoryEntry, word string) bool {
-	return ContainsLower(e.Error, word) ||
-		slices.ContainsFunc(e.Transitions, func(t Transition) bool {
+func movedHas(transitions []Transition, failure, word string) bool {
+	return ContainsLower(failure, word) ||
+		slices.ContainsFunc(transitions, func(t Transition) bool {
 			from, to := t.From, t.To
 			if t.Field == TransitionImage {
 				from, _, _ = strings.Cut(from, "@")

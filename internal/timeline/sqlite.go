@@ -458,12 +458,8 @@ type entryDetail struct {
 // writeDetail is e's detail column: NULL when it has none, so a row written
 // before a field existed and a row without it read the same.
 func writeDetail(e cache.HistoryEntry) (sql.NullString, error) {
-	if len(e.Transitions) == 0 && e.Error == "" {
-		return sql.NullString{}, nil
-	}
-
 	body, err := json.Marshal(entryDetail{Transitions: e.Transitions, Error: e.Error})
-	if err != nil {
+	if err != nil || string(body) == "{}" {
 		return sql.NullString{}, err
 	}
 
@@ -472,7 +468,7 @@ func writeDetail(e cache.HistoryEntry) (sql.NullString, error) {
 
 // readDetail fills e from its detail column, leaving it untouched on an error.
 func readDetail(column sql.NullString, e *cache.HistoryEntry) error {
-	if !column.Valid || column.String == "" {
+	if column.String == "" {
 		return nil
 	}
 

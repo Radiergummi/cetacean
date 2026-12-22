@@ -1,6 +1,7 @@
 package cache
 
 import (
+	"slices"
 	"strconv"
 
 	"github.com/docker/docker/api/types/swarm"
@@ -23,9 +24,9 @@ const (
 	TransitionImage        = "image"
 )
 
-// moved appends field's transition when there is a value to reach and it
-// differs from the one before. A value that disappears records nothing.
-func moved(transitions []Transition, field, from, to string) []Transition {
+// AppendTransition appends field's transition when there is a value to reach
+// and it differs from the one before. A value that disappears records nothing.
+func AppendTransition(transitions []Transition, field, from, to string) []Transition {
 	if to == "" || from == to {
 		return transitions
 	}
@@ -33,18 +34,21 @@ func moved(transitions []Transition, field, from, to string) []Transition {
 	return append(transitions, Transition{Field: field, From: from, To: to})
 }
 
-// taskTransitions is what now moved against old, and Docker's error when the
-// move reached a failure state. existed false means a create: From is empty.
-func taskTransitions(
-	old swarm.Task,
-	existed bool,
-	now swarm.Task,
-) (transitions []Transition, failure string) {
-	if !existed {
-		old = swarm.Task{}
-	}
+// ReachedFailure reports whether e is a task entry whose state reached a
+// failure. It can be a create: the task poll may first see a task once it died.
+func (e HistoryEntry) ReachedFailure() bool {
+	return e.Type == EventTask &&
+		slices.ContainsFunc(e.Transitions, func(t Transition) bool {
+			return t.Field == TransitionState && IsFailureState(swarm.TaskState(t.To))
+		})
+}
 
-	transitions = moved(nil, TransitionState, string(old.Status.State), string(now.Status.State))
+// taskTransitions is what now moved against old, and Docker's error when the
+// move reached a failure state. A zero old means a create: From is empty.
+func taskTransitions(old, now swarm.Task) (transitions []Transition, failure string) {
+	transitions = AppendTransition(
+		nil, TransitionState, string(old.Status.State), string(now.Status.State),
+	)
 	if len(transitions) > 0 && IsFailureState(now.Status.State) {
 		failure = now.Status.Err
 	}
@@ -52,28 +56,24 @@ func taskTransitions(
 	return transitions, failure
 }
 
-func nodeTransitions(old swarm.Node, existed bool, now swarm.Node) []Transition {
-	if !existed {
-		old = swarm.Node{}
-	}
+func nodeTransitions(old, now swarm.Node) []Transition {
+	transitions := AppendTransition(
+		nil, TransitionState, string(old.Status.State), string(now.Status.State),
+	)
 
-	transitions := moved(nil, TransitionState, string(old.Status.State), string(now.Status.State))
-
-	return moved(
+	return AppendTransition(
 		transitions, TransitionAvailability,
 		string(old.Spec.Availability), string(now.Spec.Availability),
 	)
 }
 
-func serviceTransitions(old swarm.Service, existed bool, now swarm.Service) []Transition {
-	if !existed {
-		old = swarm.Service{}
-	}
+func serviceTransitions(old, now swarm.Service) []Transition {
+	transitions := AppendTransition(nil, TransitionUpdateState, updateState(old), updateState(now))
+	transitions = AppendTransition(
+		transitions, TransitionReplicas, replicaCount(old), replicaCount(now),
+	)
 
-	transitions := moved(nil, TransitionUpdateState, updateState(old), updateState(now))
-	transitions = moved(transitions, TransitionReplicas, replicaCount(old), replicaCount(now))
-
-	return moved(transitions, TransitionImage, serviceImage(old), serviceImage(now))
+	return AppendTransition(transitions, TransitionImage, serviceImage(old), serviceImage(now))
 }
 
 // updateState is empty for a service that was never updated.

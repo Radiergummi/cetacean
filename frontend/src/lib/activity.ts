@@ -1,4 +1,5 @@
 import type { HistoryActor, HistoryEntry } from "../api/types";
+import { isFailedTaskState } from "./taskState";
 
 const transportLabels: Record<HistoryActor["transport"], string> = {
   dashboard: "the dashboard",
@@ -22,8 +23,6 @@ export type ActivityRow =
   | { kind: "annotation"; entry: HistoryEntry }
   | { kind: "gap"; gaps: HistoryEntry[] };
 
-const failureStates = new Set(["failed", "rejected", "orphaned"]);
-
 /**
  * Whether a task's change reached a failure state. Such an entry is worded as
  * the failure even when it is a create: a replacement that died between two
@@ -32,7 +31,7 @@ const failureStates = new Set(["failed", "rejected", "orphaned"]);
 export function reachedFailure({ transitions, type }: HistoryEntry): boolean {
   return (
     type === "task" &&
-    (transitions?.some(({ field, to }) => field === "state" && failureStates.has(to)) ?? false)
+    (transitions?.some(({ field, to }) => field === "state" && isFailedTaskState(to)) ?? false)
   );
 }
 

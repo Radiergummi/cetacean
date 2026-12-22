@@ -2,19 +2,10 @@
   {
     "name": "a task fails with Docker's error",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "running",
-          "to": "failed"
-        }
+        {"field": "state", "from": "running", "to": "failed"}
       ],
       "error": "task: non-zero exit (1)"
     },
@@ -23,19 +14,10 @@
   {
     "name": "a task fails without an error",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "running",
-          "to": "failed"
-        }
+        {"field": "state", "from": "running", "to": "failed"}
       ]
     },
     "headline": "Failed"
@@ -43,19 +25,10 @@
   {
     "name": "a task is rejected, with an error that has no prefix",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "pending",
-          "to": "rejected"
-        }
+        {"field": "state", "from": "pending", "to": "rejected"}
       ],
       "error": "No such image: web:9"
     },
@@ -64,19 +37,10 @@
   {
     "name": "a task is orphaned",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "running",
-          "to": "orphaned"
-        }
+        {"field": "state", "from": "running", "to": "orphaned"}
       ]
     },
     "headline": "Orphaned"
@@ -84,19 +48,10 @@
   {
     "name": "a task starts running",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "starting",
-          "to": "running"
-        }
+        {"field": "state", "from": "starting", "to": "running"}
       ]
     },
     "headline": "Started"
@@ -104,19 +59,10 @@
   {
     "name": "a task completes",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "running",
-          "to": "complete"
-        }
+        {"field": "state", "from": "running", "to": "complete"}
       ]
     },
     "headline": "Completed"
@@ -124,19 +70,10 @@
   {
     "name": "a task is shut down",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "running",
-          "to": "shutdown"
-        }
+        {"field": "state", "from": "running", "to": "shutdown"}
       ]
     },
     "headline": "Shut down"
@@ -144,19 +81,10 @@
   {
     "name": "a task reaches any other state",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "accepted",
-          "to": "preparing"
-        }
+        {"field": "state", "from": "accepted", "to": "preparing"}
       ]
     },
     "headline": "Preparing"
@@ -164,19 +92,10 @@
   {
     "name": "a node goes down",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "ready",
-          "to": "down"
-        }
+        {"field": "state", "from": "ready", "to": "down"}
       ]
     },
     "headline": "Went down"
@@ -184,19 +103,10 @@
   {
     "name": "a node comes up",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "down",
-          "to": "ready"
-        }
+        {"field": "state", "from": "down", "to": "ready"}
       ]
     },
     "headline": "Came up"
@@ -204,19 +114,10 @@
   {
     "name": "a node disconnects",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "ready",
-          "to": "disconnected"
-        }
+        {"field": "state", "from": "ready", "to": "disconnected"}
       ]
     },
     "headline": "Disconnected"
@@ -224,19 +125,10 @@
   {
     "name": "a node's state becomes unknown",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "ready",
-          "to": "unknown"
-        }
+        {"field": "state", "from": "ready", "to": "unknown"}
       ]
     },
     "headline": "State unknown"
@@ -244,19 +136,10 @@
   {
     "name": "a node is drained",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "availability",
-          "from": "active",
-          "to": "drain"
-        }
+        {"field": "availability", "from": "active", "to": "drain"}
       ]
     },
     "headline": "Drained"
@@ -264,19 +147,10 @@
   {
     "name": "a node is paused",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "availability",
-          "from": "active",
-          "to": "pause"
-        }
+        {"field": "availability", "from": "active", "to": "pause"}
       ]
     },
     "headline": "Paused"
@@ -284,19 +158,10 @@
   {
     "name": "a node is activated",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "availability",
-          "from": "drain",
-          "to": "active"
-        }
+        {"field": "availability", "from": "drain", "to": "active"}
       ]
     },
     "headline": "Activated"
@@ -304,24 +169,11 @@
   {
     "name": "a node goes down and is drained at once",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "from": "ready",
-          "to": "down"
-        },
-        {
-          "field": "availability",
-          "from": "active",
-          "to": "drain"
-        }
+        {"field": "state", "from": "ready", "to": "down"},
+        {"field": "availability", "from": "active", "to": "drain"}
       ]
     },
     "headline": "Went down"
@@ -329,18 +181,10 @@
   {
     "name": "a service update starts",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "to": "updating"
-        }
+        {"field": "update_state", "to": "updating"}
       ]
     },
     "headline": "Update started"
@@ -348,19 +192,10 @@
   {
     "name": "a service update pauses",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "updating",
-          "to": "paused"
-        }
+        {"field": "update_state", "from": "updating", "to": "paused"}
       ]
     },
     "headline": "Update paused"
@@ -368,19 +203,10 @@
   {
     "name": "a service update completes",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "updating",
-          "to": "completed"
-        }
+        {"field": "update_state", "from": "updating", "to": "completed"}
       ]
     },
     "headline": "Update completed"
@@ -388,19 +214,10 @@
   {
     "name": "a rollback starts",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "updating",
-          "to": "rollback_started"
-        }
+        {"field": "update_state", "from": "updating", "to": "rollback_started"}
       ]
     },
     "headline": "Rollback started"
@@ -408,19 +225,10 @@
   {
     "name": "a rollback pauses",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "rollback_started",
-          "to": "rollback_paused"
-        }
+        {"field": "update_state", "from": "rollback_started", "to": "rollback_paused"}
       ]
     },
     "headline": "Rollback paused"
@@ -428,19 +236,10 @@
   {
     "name": "a rollback completes",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "rollback_started",
-          "to": "rollback_completed"
-        }
+        {"field": "update_state", "from": "rollback_started", "to": "rollback_completed"}
       ]
     },
     "headline": "Rolled back"
@@ -448,19 +247,10 @@
   {
     "name": "a service is scaled",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "replicas",
-          "from": "3",
-          "to": "5"
-        }
+        {"field": "replicas", "from": "3", "to": "5"}
       ]
     },
     "headline": "Scaled from 3 to 5"
@@ -468,18 +258,10 @@
   {
     "name": "a scale with no count before",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "replicas",
-          "to": "5"
-        }
+        {"field": "replicas", "to": "5"}
       ]
     },
     "headline": "Scaled to 5"
@@ -487,19 +269,10 @@
   {
     "name": "a service's image changes",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "image",
-          "from": "nginx:1.27",
-          "to": "nginx:1.28"
-        }
+        {"field": "image", "from": "nginx:1.27", "to": "nginx:1.28"}
       ]
     },
     "headline": "Image changed"
@@ -507,28 +280,12 @@
   {
     "name": "a service moves all three of its fields",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "to": "updating"
-        },
-        {
-          "field": "replicas",
-          "from": "3",
-          "to": "5"
-        },
-        {
-          "field": "image",
-          "from": "a",
-          "to": "b"
-        }
+        {"field": "update_state", "to": "updating"},
+        {"field": "replicas", "from": "3", "to": "5"},
+        {"field": "image", "from": "a", "to": "b"}
       ]
     },
     "headline": "Update started"
@@ -536,19 +293,10 @@
   {
     "name": "a value this version does not know",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
       "action": "update",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "update_state",
-          "from": "updating",
-          "to": "something_new"
-        }
+        {"field": "update_state", "from": "updating", "to": "something_new"}
       ]
     },
     "headline": "Something new"
@@ -556,31 +304,18 @@
   {
     "name": "an update that moved nothing is worded from its action",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
-      "action": "update",
-      "resourceId": "r1",
-      "name": "web"
+      "action": "update"
     },
     "headline": ""
   },
   {
     "name": "a create is worded from its action, whatever it moved",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "create",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "to": "new"
-        }
+        {"field": "state", "to": "new"}
       ]
     },
     "headline": ""
@@ -588,18 +323,10 @@
   {
     "name": "a task first seen already failed is worded as the failure",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "create",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "to": "failed"
-        }
+        {"field": "state", "to": "failed"}
       ],
       "error": "task: non-zero exit (1)"
     },
@@ -608,37 +335,32 @@
   {
     "name": "a task first seen already rejected, without an error",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "task",
       "action": "create",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "to": "rejected"
-        }
+        {"field": "state", "to": "rejected"}
       ]
     },
     "headline": "Rejected"
   },
   {
+    "name": "a task first seen already orphaned",
+    "entry": {
+      "type": "task",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "orphaned"}
+      ]
+    },
+    "headline": "Orphaned"
+  },
+  {
     "name": "a node first seen down is still worded from its action",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "node",
       "action": "create",
-      "resourceId": "r1",
-      "name": "web",
       "transitions": [
-        {
-          "field": "state",
-          "to": "down"
-        }
+        {"field": "state", "to": "down"}
       ]
     },
     "headline": ""
@@ -646,13 +368,8 @@
   {
     "name": "a remove is worded from its action",
     "entry": {
-      "id": 1,
-      "kind": "change",
-      "timestamp": "2026-12-22T12:00:00Z",
       "type": "service",
-      "action": "remove",
-      "resourceId": "r1",
-      "name": "web"
+      "action": "remove"
     },
     "headline": ""
   }

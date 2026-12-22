@@ -5,6 +5,7 @@ package e2e_test
 import (
 	"net/http"
 	"net/url"
+	"slices"
 	"testing"
 	"time"
 
@@ -19,26 +20,16 @@ const transitionsPort = 19031
 
 // movedEntry is the subset of a /history row the transition cases read.
 type movedEntry struct {
-	Type        string `json:"type"`
-	Action      string `json:"action"`
-	ResourceID  string `json:"resourceId"`
-	Recovered   bool   `json:"recovered"`
-	Error       string `json:"error"`
-	Transitions []struct {
-		Field string `json:"field"`
-		From  string `json:"from"`
-		To    string `json:"to"`
-	} `json:"transitions"`
+	Action      string            `json:"action"`
+	Recovered   bool              `json:"recovered"`
+	Error       string            `json:"error"`
+	Transitions []movedTransition `json:"transitions"`
 }
 
-func (e movedEntry) moved(field, from, to string) bool {
-	for _, t := range e.Transitions {
-		if t.Field == field && t.From == from && t.To == to {
-			return true
-		}
-	}
-
-	return false
+type movedTransition struct {
+	Field string `json:"field"`
+	From  string `json:"from"`
+	To    string `json:"to"`
 }
 
 // awaitMoved polls /history with query until an entry satisfies want.
@@ -83,13 +74,7 @@ func awaitMoved(
 func scaleTo(t *testing.T, env *harness.Env, service string, replicas uint64) {
 	t.Helper()
 
-	current, _, err := env.Docker.ServiceInspectWithRaw(
-		t.Context(), service, swarm.ServiceInspectOptions{},
-	)
-	if err != nil {
-		t.Fatalf("inspect %s: %v", service, err)
-	}
-
+	current := inspectService(t, env, service)
 	current.Spec.Mode.Replicated.Replicas = &replicas
 
 	if _, err := env.Docker.ServiceUpdate(
@@ -135,13 +120,9 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 		// The baseline's crash loop fails a task every few seconds.
 		failed := awaitMoved(t, proc, url.Values{"type": {"task"}}, "a task reaching failed",
 			func(e movedEntry) bool {
-				for _, moved := range e.Transitions {
-					if moved.Field == "state" && moved.To == "failed" {
-						return true
-					}
-				}
-
-				return false
+				return slices.ContainsFunc(e.Transitions, func(m movedTransition) bool {
+					return m.Field == "state" && m.To == "failed"
+				})
 			})
 
 		if failed.Error == "" {
@@ -157,7 +138,10 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 			proc,
 			url.Values{"type": {"service"}, "resourceId": {id}},
 			"replicas moving from 1 to 2",
-			func(e movedEntry) bool { return e.Action == "update" && e.moved("replicas", "1", "2") },
+			func(e movedEntry) bool {
+				return e.Action == "update" &&
+					slices.Contains(e.Transitions, movedTransition{"replicas", "1", "2"})
+			},
 		)
 	})
 
@@ -174,6 +158,9 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 
 		awaitMoved(t, proc, url.Values{"type": {"service"}, "resourceId": {id}},
 			"a recovered change with replicas moving from 2 to 3",
-			func(e movedEntry) bool { return e.Recovered && e.moved("replicas", "2", "3") })
+			func(e movedEntry) bool {
+				return e.Recovered &&
+					slices.Contains(e.Transitions, movedTransition{"replicas", "2", "3"})
+			})
 	})
 }

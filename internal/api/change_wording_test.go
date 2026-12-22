@@ -13,7 +13,7 @@ import (
 )
 
 // The dashboard's wording reads the same file, so the two cannot drift.
-func TestChangeHeadline(t *testing.T) {
+func TestTransitionHeadline(t *testing.T) {
 	body, err := os.ReadFile("testdata/change-wording.json")
 	if err != nil {
 		t.Fatal(err)
@@ -34,8 +34,8 @@ func TestChangeHeadline(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.Name, func(t *testing.T) {
-			if got := changeHeadline(c.Entry); got != c.Headline {
-				t.Errorf("changeHeadline = %q, want %q", got, c.Headline)
+			if got := transitionHeadline(c.Entry); got != c.Headline {
+				t.Errorf("transitionHeadline = %q, want %q", got, c.Headline)
 			}
 		})
 	}
@@ -52,9 +52,9 @@ func failedTask(failure string) cache.HistoryEntry {
 	}
 }
 
-func TestChangeTitle_LeavesTheErrorOut(t *testing.T) {
-	if got := changeTitle(failedTask("task: non-zero exit (1)")); got != "Failed" {
-		t.Errorf("changeTitle = %q, want %q", got, "Failed")
+func TestTransitionTitle_LeavesTheErrorOut(t *testing.T) {
+	if got := transitionTitle(failedTask("task: non-zero exit (1)")); got != "Failed" {
+		t.Errorf("transitionTitle = %q, want %q", got, "Failed")
 	}
 }
 
