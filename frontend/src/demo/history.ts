@@ -255,6 +255,13 @@ export function filterHistory(
         ids.some((id) => id.startsWith(word)),
     );
   const actorFields = ({ actor }: HistoryEntry) => [actor?.name, actor?.subject];
+  // The values a change moved and its error; an image without its digest.
+  const movedFields = ({ error, transitions }: HistoryEntry) => [
+    error,
+    ...(transitions ?? []).flatMap(({ field, from, to }) =>
+      [from, to].map((value) => (field === "image" ? value?.split("@")[0] : value)),
+    ),
+  ];
   const stackDisplay = (name: string) => {
     const { prefix, name: rest } = splitStackPrefix(name);
 
@@ -324,7 +331,14 @@ export function filterHistory(
       (!type || entry.type === type || member) &&
       (!resourceId || entry.resourceId === resourceId || member) &&
       mentions(
-        [entry.name, stackDisplay(entry.name), entry.type, entry.action, ...actorFields(entry)],
+        [
+          entry.name,
+          stackDisplay(entry.name),
+          entry.type,
+          entry.action,
+          ...actorFields(entry),
+          ...movedFields(entry),
+        ],
         [entry.resourceId],
       ) &&
       start > sinceTime &&

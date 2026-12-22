@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -84,6 +85,32 @@ func scaleTo(t *testing.T, env *harness.Env, service string, replicas uint64) {
 	}
 }
 
+// changeImage points a service at the same image under another tag, which
+// Docker reports as an image change, and returns the references it moved between.
+func changeImage(t *testing.T, env *harness.Env, service, tag string) (from, to string) {
+	t.Helper()
+
+	current := inspectService(t, env, service)
+	from = current.Spec.TaskTemplate.ContainerSpec.Image
+
+	name, _, _ := strings.Cut(from, ":")
+	to = name + ":" + tag
+
+	if err := env.Docker.ImageTag(t.Context(), from, to); err != nil {
+		t.Fatalf("tag %s as %s: %v", from, to, err)
+	}
+
+	current.Spec.TaskTemplate.ContainerSpec.Image = to
+
+	if _, err := env.Docker.ServiceUpdate(
+		t.Context(), current.ID, current.Version, current.Spec, swarm.ServiceUpdateOptions{},
+	); err != nil {
+		t.Fatalf("move %s to %s: %v", service, to, err)
+	}
+
+	return from, to
+}
+
 // TestTransitionsAgainstALiveCluster checks what unit tests cannot: that a
 // real daemon's task states, service specs and buffered events carry the
 // values the transitions are read from, under the names the code expects.
@@ -145,6 +172,16 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 		)
 	})
 
+	t.Run("an_image_change", func(t *testing.T) {
+		from, to := changeImage(t, env, service, "moved")
+
+		awaitMoved(t, proc, url.Values{"type": {"service"}, "resourceId": {id}},
+			"the image moving from "+from+" to "+to,
+			func(e movedEntry) bool {
+				return slices.Contains(e.Transitions, movedTransition{"image", from, to})
+			})
+	})
+
 	t.Run("a_recovered_scale", func(t *testing.T) {
 		proc.Stop()
 
@@ -161,6 +198,23 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 			func(e movedEntry) bool {
 				return e.Recovered &&
 					slices.Contains(e.Transitions, movedTransition{"replicas", "2", "3"})
+			})
+	})
+
+	t.Run("a_recovered_image_change", func(t *testing.T) {
+		proc.Stop()
+
+		time.Sleep(7 * time.Second)
+		from, to := changeImage(t, env, service, "recovered")
+		time.Sleep(8 * time.Second)
+
+		proc = start()
+
+		awaitMoved(t, proc, url.Values{"type": {"service"}, "resourceId": {id}},
+			"a recovered change with the image moving from "+from+" to "+to,
+			func(e movedEntry) bool {
+				return e.Recovered &&
+					slices.Contains(e.Transitions, movedTransition{"image", from, to})
 			})
 	})
 }

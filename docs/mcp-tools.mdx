@@ -444,7 +444,7 @@ Resources are read-only views returned as `application/json`. Four are static, e
 |------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `cetacean://cluster`         | Node, service, task, and stack counts, node readiness, task counts by state, total and reserved CPU and memory, the largest node's capacity, converged and degraded service counts, manager quorum, last sync time        |
 | `cetacean://recommendations` | Current [recommendation][recommendations] engine findings, each with severity, category, target resource, and rationale                                                                                                   |
-| `cetacean://history`         | The most recent create, update, and delete events across every resource type, newest first, up to 100. A task event is named after its service (`demo_flaky.3`) rather than by task ID; `resourceId` still carries the ID |
+| `cetacean://history`         | The most recent create, update, and delete events across every resource type, newest first, up to 100. A task event is named after its service (`demo_flaky.3`) rather than by task ID; `resourceId` still carries the ID. A change carries its `transitions` and `error`, as `get_events` does |
 | `cetacean://annotations/tags` | The tags on the annotations the caller may read, each with how many carry it, most used first |
 
 Every numeric field in `cetacean://cluster` names its unit: `totalCPUCores`, `reservedCPUCores`,

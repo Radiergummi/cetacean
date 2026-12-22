@@ -158,3 +158,20 @@ describe("demoHistory", () => {
     expect(reached("update_state", "rollback_completed")).toBeDefined();
   });
 });
+
+describe("filterHistory search", () => {
+  // A gap passes every search, as it does on the server.
+  const found = (search: string) =>
+    filterHistory(entries, new URLSearchParams({ search }))
+      .filter(({ kind }) => kind === "change")
+      .map(({ type }) => type);
+
+  it("finds a change by a value it moved, as the server's search does", () => {
+    expect(found("drain")).toEqual(["node"]);
+    expect(found("rollback_completed")).toEqual(["service"]);
+  });
+
+  it("finds a failed task by Docker's error", () => {
+    expect(found("non-zero")).toEqual(["task"]);
+  });
+});

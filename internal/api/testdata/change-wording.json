@@ -302,6 +302,40 @@
     "headline": "Something new"
   },
   {
+    "name": "a value named like something every JavaScript object has",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "constructor"}
+      ]
+    },
+    "headline": "Constructor"
+  },
+  {
+    "name": "an unknown value that starts with a letter outside ASCII",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "übergabe"}
+      ]
+    },
+    "headline": "Übergabe"
+  },
+  {
+    "name": "a transition with nothing to reach words nothing, error or not",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": ""}
+      ],
+      "error": "task: non-zero exit (1)"
+    },
+    "headline": ""
+  },
+  {
     "name": "an update that moved nothing is worded from its action",
     "entry": {
       "type": "service",

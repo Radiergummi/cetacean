@@ -10379,7 +10379,7 @@ components:
           description: >-
             Docker's error on a task whose `state` reached `failed`,
             `rejected` or `orphaned`. It is Docker's text, not the
-            container's output.
+            container's output, cut at 1,000 characters.
         actor:
           $ref: "#/components/schemas/HistoryActor"
         text:

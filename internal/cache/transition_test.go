@@ -2,7 +2,9 @@ package cache
 
 import (
 	"slices"
+	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/docker/docker/api/types/swarm"
 )
@@ -275,5 +277,65 @@ func TestHistorySearch_LeavesAnImagesDigestOut(t *testing.T) {
 		if !slices.Equal(got, want) {
 			t.Errorf("Search %q = %v, want %v", search, got, want)
 		}
+	}
+}
+
+// The task poll can meet a task only after it died, so the failure arrives
+// as the task's first entry.
+func TestSetTask_ATaskFirstSeenFailedIsACreate(t *testing.T) {
+	c := New(nil)
+	c.SetTask(taskIn(swarm.TaskStateFailed, "task: non-zero exit (1)"))
+
+	entry := newestEntry(t, c)
+	want := []Transition{{Field: TransitionState, To: "failed"}}
+
+	if entry.Action != "create" || !slices.Equal(entry.Transitions, want) {
+		t.Errorf("entry = %s %+v, want a create with %+v", entry.Action, entry.Transitions, want)
+	}
+
+	if entry.Error != "task: non-zero exit (1)" || !entry.ReachedFailure() {
+		t.Errorf("entry = %+v, want Docker's error and a failure", entry)
+	}
+}
+
+func TestSetNode_ANodeFirstSeenRecordsWhereItStands(t *testing.T) {
+	c := New(nil)
+	c.SetNode(nodeIn(swarm.NodeStateReady, swarm.NodeAvailabilityActive))
+
+	want := []Transition{
+		{Field: TransitionState, To: "ready"},
+		{Field: TransitionAvailability, To: "active"},
+	}
+	if entry := newestEntry(
+		t,
+		c,
+	); entry.Action != "create" ||
+		!slices.Equal(entry.Transitions, want) {
+		t.Errorf("entry = %s %+v, want a create with %+v", entry.Action, entry.Transitions, want)
+	}
+}
+
+// Docker's error is free text of any length, and every failure in a crash
+// loop carries one into the ring, the database and each response.
+func TestTaskTransitions_CutsALongError(t *testing.T) {
+	long := "task: " + strings.Repeat("ü", 5000)
+
+	_, failure := taskTransitions(
+		taskIn(swarm.TaskStateRunning, ""), taskIn(swarm.TaskStateFailed, long),
+	)
+
+	if got := utf8.RuneCountInString(failure); got != MaxErrorLength {
+		t.Fatalf("error holds %d characters, want %d", got, MaxErrorLength)
+	}
+
+	if !utf8.ValidString(failure) || !strings.HasSuffix(failure, "…") {
+		t.Errorf("error ends %q, want whole characters and an ellipsis", failure[len(failure)-8:])
+	}
+
+	short := "task: non-zero exit (1)"
+	if _, failure := taskTransitions(
+		taskIn(swarm.TaskStateRunning, ""), taskIn(swarm.TaskStateFailed, short),
+	); failure != short {
+		t.Errorf("a short error = %q, want it untouched", failure)
 	}
 }

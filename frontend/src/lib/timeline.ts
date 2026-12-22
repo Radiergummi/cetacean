@@ -113,9 +113,13 @@ const availabilityWording: Record<string, string> = {
  * has none: a later Docker may name a state these tables lack.
  */
 function worded(wording: Record<string, string>, value: string): string {
+  if (Object.hasOwn(wording, value)) {
+    return wording[value] ?? "";
+  }
+
   const readable = value.replaceAll("_", " ");
 
-  return wording[value] ?? readable.charAt(0).toUpperCase() + readable.slice(1);
+  return readable.charAt(0).toUpperCase() + readable.slice(1);
 }
 
 /** One moved value's wording, without the error. */
@@ -159,7 +163,7 @@ export function transitionHeadline(entry: HistoryEntry): string {
 
   const title = transitionTitle(type, moved);
 
-  return error ? `${title}: ${error.replace(/^task: /, "")}` : title;
+  return title && error ? `${title}: ${error.replace(/^task: /, "")}` : title;
 }
 
 /**

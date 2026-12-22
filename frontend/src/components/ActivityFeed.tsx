@@ -174,7 +174,12 @@ function ChangeRun({
               />
             </button>
           ) : (
-            <span className="text-muted-foreground">{changeWords(first)}</span>
+            <span
+              className="truncate text-muted-foreground"
+              title={first.error}
+            >
+              {changeWords(first)}
+            </span>
           )}
           {actor && (
             <span

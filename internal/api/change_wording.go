@@ -3,6 +3,8 @@ package api
 import (
 	"slices"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/radiergummi/cetacean/internal/cache"
 )
@@ -115,9 +117,10 @@ func worded(wording map[string]string, value string) string {
 	}
 
 	readable := strings.ReplaceAll(value, "_", " ")
-	if readable == "" {
+	first, size := utf8.DecodeRuneInString(readable)
+	if size == 0 {
 		return ""
 	}
 
-	return strings.ToUpper(readable[:1]) + readable[1:]
+	return string(unicode.ToUpper(first)) + readable[size:]
 }

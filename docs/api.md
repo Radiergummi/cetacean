@@ -437,7 +437,7 @@ the task had failed is a `create` whose `state` went to `failed`, which is commo
 So find a failure by its `state` transition, not by its action. `from` is absent on a `create`, which records the
 value the resource was first seen with. A task records every state it
 passes through that Cetacean saw. `error` is Docker's reason on a task that reached `failed`, `rejected`, or
-`orphaned`; it isn't the container's output. Entries recorded before transitions were kept carry none. Later
+`orphaned`; it isn't the container's output, and it's cut at 1,000 characters. Entries recorded before transitions were kept carry none. Later
 versions add fields, so **ignore a `field` you don't know**.
 
 CSV carries these as the `transitions` and `error` columns, a transition written `field: from -> to`. A feed titles

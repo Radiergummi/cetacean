@@ -3,6 +3,7 @@ package cache
 import (
 	"slices"
 	"strconv"
+	"unicode/utf8"
 
 	"github.com/docker/docker/api/types/swarm"
 )
@@ -50,7 +51,7 @@ func taskTransitions(old, now swarm.Task) (transitions []Transition, failure str
 		nil, TransitionState, string(old.Status.State), string(now.Status.State),
 	)
 	if len(transitions) > 0 && IsFailureState(now.Status.State) {
-		failure = now.Status.Err
+		failure = cutError(now.Status.Err)
 	}
 
 	return transitions, failure
@@ -74,6 +75,19 @@ func serviceTransitions(old, now swarm.Service) []Transition {
 	)
 
 	return AppendTransition(transitions, TransitionImage, serviceImage(old), serviceImage(now))
+}
+
+// MaxErrorLength is how many characters of Docker's error an entry keeps.
+// The text is free-form, and a crash loop repeats it on every failure.
+const MaxErrorLength = 1000
+
+// cutError shortens text to MaxErrorLength characters, ending in an ellipsis.
+func cutError(text string) string {
+	if utf8.RuneCountInString(text) <= MaxErrorLength {
+		return text
+	}
+
+	return string([]rune(text)[:MaxErrorLength-1]) + "…"
 }
 
 // updateState is empty for a service that was never updated.
