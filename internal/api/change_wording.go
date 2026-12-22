@@ -60,7 +60,10 @@ func changeTitle(e cache.HistoryEntry) string {
 	}
 
 	for _, field := range wordingOrder {
-		i := slices.IndexFunc(e.Transitions, func(t cache.Transition) bool { return t.Field == field })
+		i := slices.IndexFunc(
+			e.Transitions,
+			func(t cache.Transition) bool { return t.Field == field },
+		)
 		if i < 0 {
 			continue
 		}

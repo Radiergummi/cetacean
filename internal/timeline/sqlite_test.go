@@ -313,7 +313,8 @@ func TestSQLite_NoDetailIsNull(t *testing.T) {
 	defer raw.Close() //nolint:errcheck // test cleanup
 
 	var null bool
-	if err := raw.QueryRow(`SELECT detail IS NULL FROM timeline WHERE id = 1`).Scan(&null); err != nil {
+	if err := raw.QueryRow(`SELECT detail IS NULL FROM timeline WHERE id = 1`).
+		Scan(&null); err != nil {
 		t.Fatal(err)
 	}
 
@@ -330,8 +331,21 @@ func TestSQLite_UnreadableDetailIsDropped(t *testing.T) {
 
 	moved := []cache.Transition{{Field: cache.TransitionState, From: "running", To: "failed"}}
 	entries := []cache.HistoryEntry{
-		{ID: 1, Kind: cache.KindChange, Timestamp: time.Now(), Type: cache.EventTask, Transitions: moved, Error: "task: boom"},
-		{ID: 2, Kind: cache.KindChange, Timestamp: time.Now(), Type: cache.EventTask, Transitions: moved},
+		{
+			ID:          1,
+			Kind:        cache.KindChange,
+			Timestamp:   time.Now(),
+			Type:        cache.EventTask,
+			Transitions: moved,
+			Error:       "task: boom",
+		},
+		{
+			ID:          2,
+			Kind:        cache.KindChange,
+			Timestamp:   time.Now(),
+			Type:        cache.EventTask,
+			Transitions: moved,
+		},
 	}
 
 	if err := store.Commit(context.Background(), timeline.Batch{Entries: entries}); err != nil {

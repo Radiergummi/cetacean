@@ -60,7 +60,11 @@ func TestChangeTitle_LeavesTheErrorOut(t *testing.T) {
 
 func TestHistoryFeedTitle_Transition(t *testing.T) {
 	req := httptest.NewRequest("GET", "/history", nil)
-	entries := historyToFeedEntries(req, "i", []cache.HistoryEntry{failedTask("task: non-zero exit (1)")})
+	entries := historyToFeedEntries(
+		req,
+		"i",
+		[]cache.HistoryEntry{failedTask("task: non-zero exit (1)")},
+	)
 
 	if len(entries) != 1 {
 		t.Fatalf("got %d entries, want 1", len(entries))

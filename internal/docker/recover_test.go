@@ -129,9 +129,12 @@ func TestRecoveredTransitions(t *testing.T) {
 		want       []cache.Transition
 	}{
 		{
-			name: "a node that went down",
-			typ:  cache.EventNode, attributes: map[string]string{"state.old": "ready", "state.new": "down"},
-			want: []cache.Transition{{Field: cache.TransitionState, From: "ready", To: "down"}},
+			name:       "a node that went down",
+			typ:        cache.EventNode,
+			attributes: map[string]string{"state.old": "ready", "state.new": "down"},
+			want: []cache.Transition{
+				{Field: cache.TransitionState, From: "ready", To: "down"},
+			},
 		},
 		{
 			name: "a service's first update has no state before",
@@ -158,8 +161,9 @@ func TestRecoveredTransitions(t *testing.T) {
 			typ:  cache.EventNode, attributes: map[string]string{"image.new": "b"},
 		},
 		{
-			name: "a value that did not move",
-			typ:  cache.EventNode, attributes: map[string]string{"state.old": "ready", "state.new": "ready"},
+			name:       "a value that did not move",
+			typ:        cache.EventNode,
+			attributes: map[string]string{"state.old": "ready", "state.new": "ready"},
 		},
 	}
 
