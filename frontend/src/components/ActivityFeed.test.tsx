@@ -389,6 +389,20 @@ describe("ActivityFeed runs", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 
+  it("shows a failure among a task's folded changes without expanding", () => {
+    const failed: HistoryEntry = {
+      ...update(2),
+      transitions: [{ field: "state", from: "running", to: "failed" }],
+      error: "task: non-zero exit (1)",
+    };
+
+    const { container } = renderFeed([update(4), update(3), failed, update(1)]);
+
+    expect(screen.getByText("failed: non-zero exit (1)")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "2 changes" })).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-failed]")).toHaveLength(1);
+  });
+
   it("keeps an open run open as changes join it and fall off its end", () => {
     const { rerender } = renderFeed([update(3), update(2), update(1)]);
 

@@ -241,7 +241,7 @@ func csvTableForRows(resourceType string, rows []cluster.Row) csvTable {
 	return table
 }
 
-// csvTransitions renders what a change moved as "field: from → to", or
+// csvTransitions renders what a change moved as "field: from -> to", or
 // "field: to" where nothing came before, joined with "; ".
 func csvTransitions(transitions []cache.Transition) string {
 	cells := make([]string, 0, len(transitions))
@@ -252,7 +252,7 @@ func csvTransitions(transitions []cache.Transition) string {
 			continue
 		}
 
-		cells = append(cells, t.Field+": "+t.From+" → "+t.To)
+		cells = append(cells, t.Field+": "+t.From+" -> "+t.To)
 	}
 
 	return strings.Join(cells, "; ")

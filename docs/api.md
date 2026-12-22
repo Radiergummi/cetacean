@@ -432,13 +432,15 @@ the values it moved, each with the `field`, the value it came `from`, and the va
 }
 ```
 
-A failure, a drain, and a rollback are all `update` entries, so a filter on `action` still finds them. `from` is
-absent on a `create`, which records the value the resource was first seen with. A task records every state it
+A drain and a rollback are `update` entries, and so is a failure Cetacean watched happen. A task it first saw after
+the task had failed is a `create` whose `state` went to `failed`, which is common for a crash loop on a worker node.
+So find a failure by its `state` transition, not by its action. `from` is absent on a `create`, which records the
+value the resource was first seen with. A task records every state it
 passes through that Cetacean saw. `error` is Docker's reason on a task that reached `failed`, `rejected`, or
 `orphaned`; it isn't the container's output. Entries recorded before transitions were kept carry none. Later
 versions add fields, so **ignore a `field` you don't know**.
 
-CSV carries these as the `transitions` and `error` columns, a transition written `field: from → to`. A feed titles
+CSV carries these as the `transitions` and `error` columns, a transition written `field: from -> to`. A feed titles
 such an entry by what happened: `Failed: task webapp.2`.
 
 ### Changes recovered from a gap

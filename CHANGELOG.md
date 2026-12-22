@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes
 
 ### Removed
-- `summary` on history entries and in the history CSV export. Nothing ever filled it.
+- **Breaking:** `summary` leaves history entries and the history CSV export, so the CSV columns after `id` move one to the left. Nothing ever filled it.
 
 ### Fixed
 - The dashboard's Docs link and the guide links in the OpenAPI document open the documentation site instead of GitHub or dashboard routes

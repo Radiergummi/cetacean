@@ -1,5 +1,5 @@
 import type { HistoryEntry } from "../api/types";
-import { attribution } from "./activity";
+import { attribution, reachedFailure } from "./activity";
 import { formatDateTime, formatDuration } from "./format";
 
 /**
@@ -120,14 +120,16 @@ function worded(wording: Record<string, string>, value: string): string {
 
 /**
  * An update worded from the most telling value it moved, followed by
- * Docker's error where a task failed: "Failed: non-zero exit (1)". Empty for
- * an entry worded from its action: any other action, and an update that
- * moved nothing. The feeds word the same entries in
+ * Docker's error where a task failed: "Failed: non-zero exit (1)". A task
+ * first seen after it had failed reads the same. Empty for an entry worded
+ * from its action: any other, and an update that moved nothing. The feeds word the same entries in
  * `internal/api/change_wording.go`; both are held to
  * `internal/api/testdata/change-wording.json`.
  */
-export function transitionHeadline({ action, error, transitions, type }: HistoryEntry): string {
-  if (action !== "update") {
+export function transitionHeadline(entry: HistoryEntry): string {
+  const { action, error, transitions, type } = entry;
+
+  if (action !== "update" && (action !== "create" || !reachedFailure(entry))) {
     return "";
   }
 

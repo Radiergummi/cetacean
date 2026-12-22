@@ -79,6 +79,25 @@ func TestHistoryFeedTitle_Transition(t *testing.T) {
 	}
 }
 
+// The task poll is how a crash loop on a worker is seen at all: a replacement
+// that died between two polls arrives as a create.
+func TestHistoryFeedTitle_ATaskFirstSeenFailed(t *testing.T) {
+	seen := failedTask("task: non-zero exit (1)")
+	seen.Action = "create"
+	seen.Transitions = []cache.Transition{{Field: cache.TransitionState, To: "failed"}}
+
+	req := httptest.NewRequest("GET", "/history", nil)
+	entries := historyToFeedEntries(req, "i", []cache.HistoryEntry{seen})
+
+	if want := "Failed: task web.1"; entries[0].Title != want {
+		t.Errorf("title = %q, want %q", entries[0].Title, want)
+	}
+
+	if !strings.Contains(entries[0].ContentHTML, "non-zero exit (1)") {
+		t.Errorf("content = %q, want Docker's error", entries[0].ContentHTML)
+	}
+}
+
 func TestHistoryFeedContent_EscapesError(t *testing.T) {
 	got := historyEntryHTML(failedTask("task: <script>alert(1)</script>"), "")
 
@@ -119,7 +138,7 @@ func TestHistoryCSV_Transitions(t *testing.T) {
 	}
 
 	last := len(header) - 1
-	if got, want := records[1][last-1], "replicas: 3 → 5; image: a → b"; got != want {
+	if got, want := records[1][last-1], "replicas: 3 -> 5; image: a -> b"; got != want {
 		t.Errorf("transitions cell = %q, want %q", got, want)
 	}
 

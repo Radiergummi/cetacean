@@ -267,3 +267,33 @@ func TestHistorySearch_Transitions(t *testing.T) {
 		})
 	}
 }
+
+// A digest is 64 hex characters: matched by substring, a short word such as
+// "db" would find one service entry in five.
+func TestHistorySearch_LeavesAnImagesDigestOut(t *testing.T) {
+	h := NewHistory(10)
+	deployed := h.Append(HistoryEntry{
+		Kind: KindChange, Type: EventService, Action: "update", ResourceID: "svc1", Name: "web",
+		Transitions: []Transition{{
+			Field: TransitionImage,
+			From:  "nginx:1.27@sha256:00db00aa",
+			To:    "nginx:1.28@sha256:11db11bb",
+		}},
+	})
+
+	for search, want := range map[string][]uint64{
+		"db":         nil,
+		"sha256":     nil,
+		"nginx:1.28": {deployed},
+		"1.27":       {deployed},
+	} {
+		var got []uint64
+		for _, e := range h.List(HistoryQuery{Search: search, Limit: 10}) {
+			got = append(got, e.ID)
+		}
+
+		if !slices.Equal(got, want) {
+			t.Errorf("Search %q = %v, want %v", search, got, want)
+		}
+	}
+}

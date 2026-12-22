@@ -586,6 +586,64 @@
     "headline": ""
   },
   {
+    "name": "a task first seen already failed is worded as the failure",
+    "entry": {
+      "id": 1,
+      "kind": "change",
+      "timestamp": "2026-12-22T12:00:00Z",
+      "type": "task",
+      "action": "create",
+      "resourceId": "r1",
+      "name": "web",
+      "transitions": [
+        {
+          "field": "state",
+          "to": "failed"
+        }
+      ],
+      "error": "task: non-zero exit (1)"
+    },
+    "headline": "Failed: non-zero exit (1)"
+  },
+  {
+    "name": "a task first seen already rejected, without an error",
+    "entry": {
+      "id": 1,
+      "kind": "change",
+      "timestamp": "2026-12-22T12:00:00Z",
+      "type": "task",
+      "action": "create",
+      "resourceId": "r1",
+      "name": "web",
+      "transitions": [
+        {
+          "field": "state",
+          "to": "rejected"
+        }
+      ]
+    },
+    "headline": "Rejected"
+  },
+  {
+    "name": "a node first seen down is still worded from its action",
+    "entry": {
+      "id": 1,
+      "kind": "change",
+      "timestamp": "2026-12-22T12:00:00Z",
+      "type": "node",
+      "action": "create",
+      "resourceId": "r1",
+      "name": "web",
+      "transitions": [
+        {
+          "field": "state",
+          "to": "down"
+        }
+      ]
+    },
+    "headline": ""
+  },
+  {
     "name": "a remove is worded from its action",
     "entry": {
       "id": 1,

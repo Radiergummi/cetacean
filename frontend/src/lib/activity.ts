@@ -22,13 +22,31 @@ export type ActivityRow =
   | { kind: "annotation"; entry: HistoryEntry }
   | { kind: "gap"; gaps: HistoryEntry[] };
 
+const failureStates = new Set(["failed", "rejected", "orphaned"]);
+
+/**
+ * Whether a task's change reached a failure state. Such an entry is worded as
+ * the failure even when it is a create: a replacement that died between two
+ * polls is first seen dead.
+ */
+export function reachedFailure({ transitions, type }: HistoryEntry): boolean {
+  return (
+    type === "task" &&
+    (transitions?.some(({ field, to }) => field === "state" && failureStates.has(to)) ?? false)
+  );
+}
+
 /**
  * What decides whether two changes share a row: the same type, name and actor,
  * whatever the action, and both watched or both recovered. A replica restarting
- * in place keeps its name, so its churn folds.
+ * in place keeps its name, so its churn folds; a failure never folds, so its
+ * row says so without being opened.
  */
-export function runSignature({ actor, name, recovered, type }: HistoryEntry): string {
+export function runSignature(entry: HistoryEntry): string {
+  const { actor, id, name, recovered, type } = entry;
+
   return JSON.stringify([
+    reachedFailure(entry) ? id : null,
     type,
     name,
     recovered === true,

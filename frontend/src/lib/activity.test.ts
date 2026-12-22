@@ -94,6 +94,18 @@ describe("activityRows", () => {
     ).toEqual([[3, 2, 1]]);
   });
 
+  it("keeps a failure out of a run, so its row says so", () => {
+    const failed: HistoryEntry = {
+      ...change(2),
+      type: "task",
+      transitions: [{ field: "state", from: "running", to: "failed" }],
+    };
+
+    expect(
+      shape([{ ...change(3), type: "task" }, failed, { ...change(1), type: "task" }], true),
+    ).toEqual([[3], [2], [1]]);
+  });
+
   it("ends a run at another name or actor", () => {
     expect(
       shape(

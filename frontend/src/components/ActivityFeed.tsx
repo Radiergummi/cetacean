@@ -1,5 +1,5 @@
 import type { HistoryEntry } from "../api/types";
-import { activityRows, attribution, runSignature } from "../lib/activity";
+import { activityRows, attribution, reachedFailure, runSignature } from "../lib/activity";
 import { formatDateTime, formatDuration } from "../lib/format";
 import { resourcePath } from "../lib/searchConstants";
 import { changeHeadline, describeGap } from "../lib/timeline";
@@ -136,7 +136,8 @@ function ChangeRun({
         marker={
           <div
             data-action={action}
-            className="absolute top-1/2 -left-3.25 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-status-ok ring-2 ring-background data-[action=remove]:bg-status-danger"
+            data-failed={reachedFailure(first) || undefined}
+            className="absolute top-1/2 -left-3.25 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-status-ok ring-2 ring-background data-failed:bg-status-danger data-[action=remove]:bg-status-danger"
           />
         }
       >

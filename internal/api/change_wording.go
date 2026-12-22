@@ -4,6 +4,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/docker/docker/api/types/swarm"
+
 	"github.com/radiergummi/cetacean/internal/cache"
 )
 
@@ -52,10 +54,10 @@ var availabilityWording = map[string]string{
 }
 
 // changeTitle words an update from the most telling value it moved, without
-// the error. It is empty for an entry worded from its action: any other
-// action, and an update that moved nothing.
+// the error, and so a task first seen after it had failed. It is empty for an
+// entry worded from its action: any other, and an update that moved nothing.
 func changeTitle(e cache.HistoryEntry) string {
-	if e.Action != "update" {
+	if e.Action != "update" && (e.Action != "create" || !taskFailed(e)) {
 		return ""
 	}
 
@@ -93,6 +95,15 @@ func changeTitle(e cache.HistoryEntry) string {
 	}
 
 	return ""
+}
+
+// taskFailed reports whether e is a task entry whose state reached a failure.
+// The task poll can see a replacement only after it died, as a create.
+func taskFailed(e cache.HistoryEntry) bool {
+	return e.Type == cache.EventTask &&
+		slices.ContainsFunc(e.Transitions, func(t cache.Transition) bool {
+			return t.Field == cache.TransitionState && cache.IsFailureState(swarm.TaskState(t.To))
+		})
 }
 
 // changeHeadline is changeTitle followed by Docker's error, where a task failed.

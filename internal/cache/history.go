@@ -573,11 +573,18 @@ func (q HistoryQuery) matchesText(e HistoryEntry) bool {
 }
 
 // movedHas reports whether word is in a value e's transitions left or
-// reached, or in its error: the values, not the wording a client shows.
+// reached, or in its error: the values, not the wording a client shows. An
+// image matches without its digest, whose hex would match any short word.
 func movedHas(e HistoryEntry, word string) bool {
 	return ContainsLower(e.Error, word) ||
 		slices.ContainsFunc(e.Transitions, func(t Transition) bool {
-			return ContainsLower(t.From, word) || ContainsLower(t.To, word)
+			from, to := t.From, t.To
+			if t.Field == TransitionImage {
+				from, _, _ = strings.Cut(from, "@")
+				to, _, _ = strings.Cut(to, "@")
+			}
+
+			return ContainsLower(from, word) || ContainsLower(to, word)
 		})
 }
 

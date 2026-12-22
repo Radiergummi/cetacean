@@ -161,17 +161,6 @@ func TestTransitionsAgainstALiveCluster(t *testing.T) {
 		)
 	})
 
-	t.Run("a_drain", func(t *testing.T) {
-		nodes, err := env.Docker.NodeList(t.Context(), swarm.NodeListOptions{})
-		if err != nil {
-			t.Fatal(err)
-		}
-
-		if len(nodes) < 2 {
-			t.Skip("draining the only node would stop every fixture; needs a second node")
-		}
-	})
-
 	t.Run("a_recovered_scale", func(t *testing.T) {
 		proc.Stop()
 
