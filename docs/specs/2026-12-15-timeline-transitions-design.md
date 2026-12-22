@@ -116,7 +116,8 @@ transition and the field that filters by it share one name (*our call*; the firs
 `updateState`).
 
 `Error` is `Status.Err` when a task enters a state `cache.IsFailureState` accepts, and empty
-otherwise. It is Docker's text, not the container's output. It is named as the task lists'
+otherwise. It is Docker's text, not the container's output, and is cut at 1,000 characters: a
+crash loop repeats it on every failure. It is named as the task lists'
 `error` field is; MCP's timeline entry already uses `message` for the action.
 
 Task states are recorded on every hop, as the entries already are; a task's life reads
