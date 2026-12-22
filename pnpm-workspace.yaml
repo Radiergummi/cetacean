@@ -23,6 +23,7 @@ overrides:
   hono: ">=4.12.34"
   minimatch: ">=11.0.10"
   ip-address: ">=10.7.4"
+  parse5: ">=8.1.1"
   postcss: ">=8.5.23"
   systeminformation: ">=5.33.16"
   undici: ">=8.12.2"
