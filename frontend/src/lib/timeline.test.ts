@@ -1,4 +1,3 @@
-import wordingCases from "../../../internal/api/testdata/change-wording.json";
 import type { HistoryEntry } from "../api/types";
 import { formatDateTime } from "./format";
 import {
@@ -9,6 +8,9 @@ import {
   timelineItems,
   transitionHeadline,
 } from "./timeline";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const entry = (overrides: Partial<HistoryEntry>): HistoryEntry => ({
@@ -126,14 +128,23 @@ describe("describeChange", () => {
   });
 });
 
+// Read at run time, not imported: the image build type-checks `frontend/`
+// alone, where a file outside it does not resolve.
+const wordingCases = JSON.parse(
+  readFileSync(
+    resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      "../../../internal/api/testdata/change-wording.json",
+    ),
+    "utf8",
+  ),
+) as { name: string; entry: Partial<HistoryEntry>; headline: string }[];
+
 describe("transitionHeadline", () => {
   // The feeds word the same entries in Go, from the same file.
-  it.each(wordingCases as { name: string; entry: Partial<HistoryEntry>; headline: string }[])(
-    "$name",
-    ({ entry: worded, headline }) => {
-      expect(transitionHeadline(entry(worded))).toBe(headline);
-    },
-  );
+  it.each(wordingCases)("$name", ({ entry: worded, headline }) => {
+    expect(transitionHeadline(entry(worded))).toBe(headline);
+  });
 });
 
 describe("changeHeadline", () => {
