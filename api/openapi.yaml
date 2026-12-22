@@ -10287,6 +10287,26 @@ components:
 
     # ── History ──────────────────────────────────────────────────────
 
+    HistoryTransition:
+      type: object
+      description: One value a change moved.
+      required: [field, to]
+      properties:
+        field:
+          type: string
+          description: >-
+            Which value moved. A task carries `state`; a node `state` and
+            `availability`; a service `update_state`, `replicas` and `image`.
+            Later versions add fields, so ignore one you don't know.
+          examples: [state, availability, update_state, replicas, image]
+        from:
+          type: string
+          description: >-
+            The value before. Absent on a create, and where the value before
+            was never seen.
+        to:
+          type: string
+          description: The value reached, as Docker spells it.
     HistoryEntry:
       type: object
       properties:
@@ -10347,6 +10367,19 @@ components:
             The resource's name. A task carries the name Swarm gives it
             (`webapp.1`, or `webapp.<node ID>` in a global service), or its ID
             once the task or its service is gone.
+        transitions:
+          type: array
+          description: >-
+            What the change moved, in a fixed order. Absent when it moved none
+            of these, and on entries recorded before transitions were kept.
+          items:
+            $ref: "#/components/schemas/HistoryTransition"
+        error:
+          type: string
+          description: >-
+            Docker's error on a task whose `state` reached `failed`,
+            `rejected` or `orphaned`. It is Docker's text, not the
+            container's output.
         actor:
           $ref: "#/components/schemas/HistoryActor"
         text:
@@ -10376,6 +10409,10 @@ components:
         action: update
         resourceId: r8m2x5nk3p7q
         name: webapp
+        transitions:
+          - field: image
+            from: nginx:1.27
+            to: nginx:1.28
         actor:
           subject: 3f9c2a71-5d0e-4b8a-9c1f-7e2d6a4b8c90
           name: Alice

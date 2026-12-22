@@ -94,6 +94,7 @@ func TestHistoryCSVCarriesTheActor(t *testing.T) {
 		"timestamp", "type", "action", "name", "id",
 		"actor", "provider", "client", "transport", "kind", "until",
 		"text", "tags", "resources", "recovered", "recoveredFrom",
+		"transitions", "error",
 	}
 	if !slices.Equal(records[0], wantHeader) {
 		t.Fatalf("header = %v, want %v", records[0], wantHeader)

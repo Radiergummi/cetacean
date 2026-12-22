@@ -370,9 +370,14 @@ func historyToFeedEntries(
 			href = absURL(r, path)
 		}
 
+		title := fmt.Sprintf("%s %s: %s", verb, e.Type, e.Name)
+		if moved := changeTitle(e); moved != "" {
+			title = fmt.Sprintf("%s: %s %s", moved, e.Type, e.Name)
+		}
+
 		result = append(result, feedEntry{
 			ID:          feedEntryID(cache.KindChange, instance, e.ID),
-			Title:       fmt.Sprintf("%s %s: %s", verb, e.Type, e.Name),
+			Title:       title,
 			ContentHTML: historyEntryHTML(e, href),
 			URL:         href,
 			Updated:     e.Timestamp,
@@ -507,6 +512,10 @@ func historyEntryHTML(e cache.HistoryEntry, href string) string {
 	b.WriteString(" <strong>")
 	b.WriteString(html.EscapeString(e.Name))
 	b.WriteString("</strong>")
+	if headline := changeHeadline(e); headline != "" {
+		b.WriteString(": ")
+		b.WriteString(html.EscapeString(headline))
+	}
 	if e.Actor != nil {
 		b.WriteString(" by ")
 		b.WriteString(html.EscapeString(e.Actor.DisplayName()))
