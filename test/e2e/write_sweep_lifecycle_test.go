@@ -54,8 +54,8 @@ func engineConfig(t *testing.T, env *harness.Env, name string, labels map[string
 	t.Helper()
 
 	created, err := env.Docker.ConfigCreate(context.Background(), swarm.ConfigSpec{
-		Annotations: swarm.Annotations{Name: name, Labels: labels},
-		Data:        []byte("cetacean-e2e-config"),
+		Name: name, Labels: labels,
+		Data: []byte("cetacean-e2e-config"),
 	})
 	if err != nil {
 		t.Fatalf("ConfigCreate %s: %v", name, err)
@@ -75,8 +75,8 @@ func engineSecret(t *testing.T, env *harness.Env, name string, labels map[string
 	t.Helper()
 
 	created, err := env.Docker.SecretCreate(context.Background(), swarm.SecretSpec{
-		Annotations: swarm.Annotations{Name: name, Labels: labels},
-		Data:        []byte("cetacean-e2e-secret"),
+		Name: name, Labels: labels,
+		Data: []byte("cetacean-e2e-secret"),
 	})
 	if err != nil {
 		t.Fatalf("SecretCreate %s: %v", name, err)

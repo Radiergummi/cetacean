@@ -90,9 +90,7 @@ func call(t *testing.T, proc *sut.Process, c conformanceRequest) conformanceResu
 	t.Helper()
 
 	params := map[string]any{}
-	for k, v := range c.Params {
-		params[k] = v
-	}
+	maps.Copy(params, c.Params)
 
 	switch {
 	case c.NoMeta:
@@ -135,9 +133,7 @@ func call(t *testing.T, proc *sut.Process, c conformanceRequest) conformanceResu
 		delete(headers, k)
 	}
 
-	for k, v := range c.Headers {
-		headers[k] = v
-	}
+	maps.Copy(headers, c.Headers)
 
 	req, err := http.NewRequestWithContext(
 		t.Context(), http.MethodPost, proc.BaseURL+"/mcp", bytes.NewReader(payload))
