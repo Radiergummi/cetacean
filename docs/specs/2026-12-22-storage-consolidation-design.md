@@ -221,9 +221,12 @@ A million rows is on the order of a few hundred megabytes. The docs say so besid
 `RestartTracker` stays what it is to its readers: an in-memory count per service and hour, and the
 recent failures that say a service is flapping. It stops being persisted.
 
-- **Rebuilt at startup** from the stored task entries of the last seven days whose `state`
-  transition reached `failed`, `rejected` or `orphaned`, which is what it counts live. The first
-  sync still backfills the failures Swarm retained from the downtime.
+- **The hourly counts are rebuilt at startup** from the stored task entries of the last seven
+  days whose `state` transition reached `failed`, `rejected` or `orphaned`, which is what the
+  tracker counts live.
+- **The recent failures behind "flapping" are not rebuilt.** The first sync fills them from the
+  failures Swarm still retains, as it does today, those from the downtime included. They have one
+  source, so a failure that is both stored and retained is not counted twice.
 - **It needs the timeline transitions design**, whose entries are the first to say a task failed.
 - **A full sync must record the failures it finds.** `ReplaceAll` counts a task it finds newly
   failed but records no entry, and the next poll sees nothing change. A count rebuilt from
