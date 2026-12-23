@@ -339,3 +339,78 @@ func TestTaskTransitions_CutsALongError(t *testing.T) {
 		t.Errorf("a short error = %q, want it untouched", failure)
 	}
 }
+
+// A full sync replaces the task list without events, so a failure it is the
+// first to see would otherwise be counted as a restart and recorded nowhere.
+func TestReplaceAll_RecordsTheFailuresItFinds(t *testing.T) {
+	c := New(nil)
+
+	running := taskIn(swarm.TaskStateRunning, "")
+	running.Version.Index = 1
+	c.ReplaceAll(FullSyncData{HasTasks: true, Tasks: []swarm.Task{running}})
+
+	if entries := c.History().List(HistoryQuery{Limit: 10}); len(entries) != 0 {
+		t.Fatalf("the first sync recorded %d entries, want none", len(entries))
+	}
+
+	failed := taskIn(swarm.TaskStateFailed, "task: non-zero exit (1)")
+	failed.Version.Index = 2
+
+	fresh := taskIn(swarm.TaskStateRejected, "No such image: web:9")
+	fresh.ID = "task2"
+
+	c.ReplaceAll(FullSyncData{HasTasks: true, Tasks: []swarm.Task{failed, fresh}})
+
+	entries := c.History().List(HistoryQuery{Limit: 10, Types: []EventType{EventTask}})
+	if len(entries) != 2 {
+		t.Fatalf(
+			"the sync recorded %d task entries, want the two failures: %+v",
+			len(entries),
+			entries,
+		)
+	}
+
+	byID := map[string]HistoryEntry{}
+	for _, e := range entries {
+		byID[e.ResourceID] = e
+	}
+
+	known := byID["task1"]
+	if known.Action != "update" || known.Error != "task: non-zero exit (1)" ||
+		!slices.Equal(known.Transitions, []Transition{
+			{Field: TransitionState, From: "running", To: "failed"},
+		}) {
+		t.Errorf("the task that failed = %+v, want an update from running to failed", known)
+	}
+
+	unseen := byID["task2"]
+	if unseen.Action != "create" || !unseen.ReachedFailure() ||
+		!slices.Equal(unseen.Transitions, []Transition{{Field: TransitionState, To: "rejected"}}) {
+		t.Errorf("the task first seen rejected = %+v, want a create that reached rejected", unseen)
+	}
+
+	// Seen again by the next sync, neither is recorded twice.
+	c.ReplaceAll(FullSyncData{HasTasks: true, Tasks: []swarm.Task{failed, fresh}})
+
+	if again := c.History().
+		List(HistoryQuery{Limit: 10, Types: []EventType{EventTask}}); len(
+		again,
+	) != 2 {
+		t.Errorf("a second sync recorded %d task entries, want still two", len(again))
+	}
+}
+
+// The first sync meets every failure Swarm still remembers at once; they are
+// counted as old restarts, and recording them would open the History with a
+// burst of failures nobody watched.
+func TestReplaceAll_FirstSyncRecordsNoFailures(t *testing.T) {
+	c := New(nil)
+	c.ReplaceAll(FullSyncData{
+		HasTasks: true,
+		Tasks:    []swarm.Task{taskIn(swarm.TaskStateFailed, "task: non-zero exit (1)")},
+	})
+
+	if entries := c.History().List(HistoryQuery{Limit: 10}); len(entries) != 0 {
+		t.Errorf("the first sync recorded %+v, want nothing", entries)
+	}
+}

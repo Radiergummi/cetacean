@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Breaking:** `summary` leaves history entries and the history CSV export, so the CSV columns after `id` move one to the left. Nothing ever filled it.
 
 ### Fixed
+- A task failure that a periodic or reconnect sync is the first to see is recorded in the History, where it was only counted as a restart
 - The dashboard's Docs link and the guide links in the OpenAPI document open the documentation site instead of GitHub or dashboard routes
 - A stuck write to `audit.output` no longer loses the records behind it: they land late and in order, and an `audit.dropped` record counts any that were lost
 - `server.cors.origins` entries match whatever their case or default port, and origins compare case-insensitively on writes
