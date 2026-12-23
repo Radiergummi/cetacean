@@ -76,8 +76,9 @@ gaps, coverage, replay epoch and multi-instance rules stand.
 - **A. Memory, with the database as a copy.** Today. Reads are free and need no connection, but
   the History is as deep as the ring, which is bounded at 100,000 because a search that matches
   nothing walks all of it under the lock every append waits on.
-- **B. The database (chosen).** Depth costs disk, not memory. The ring, its per-resource index
-  and the restore at startup go; restart counts become a view over the record. Every read then
+- **B. The database (chosen).** Depth costs disk, not memory. The ring shrinks to a list of this
+  process's recent entries, for writing and replay; its listing, its per-resource index and the
+  restore at startup go, and restart counts become a view over the record. Every listing then
   shares one connection with the writer, which is the risk [Delivery](#delivery) measures first.
 - **C. One append-only log, state rebuilt by replay.** The timeline store design rejected JSON
   Lines for the compaction and crash recovery it needs by hand. That still holds.
@@ -134,15 +135,18 @@ ALTER TABLE timeline ADD COLUMN detail TEXT;  -- JSON object; NULL when there is
 
 ### Recording and writing
 
-`notify` appends each entry to a **pending list** in memory and returns. The writer drains it
-once a second into the database, in one transaction with the heartbeat and retention, as it
-follows the ring today. The recorder still owns the ID sequence.
+`notify` appends each entry to a **recent list** in memory and returns. The list keeps the newest
+10,000 entries of this process. The writer copies what it has not yet written into the database
+once a second, in one transaction with the heartbeat and retention, as it follows the ring today.
+The entries still to be written are the **pending** ones; normally that is about a second's
+worth. The recorder still owns the ID sequence.
 
-- **The pending list is capped at 10,000 entries.** It holds about a second of changes unless
-  writes fail. Past the cap the oldest pending entries are dropped, which is today's overrun rule:
-  retention come early, not a hole.
+- **An overrun is recorded as a gap.** If writes fail until unwritten entries fall off the list,
+  the stretch they covered is recorded as a gap once writing resumes. Today the same overrun is
+  retention come early, because the store keeps no more than the ring does. With a month of
+  history before it, it would be a hole that incident queries and restart counts read as quiet.
 - **Nothing is restored at startup.** The sequence continues past the last ID stored by the size
-  of that cap, since a crashed process handed out IDs it never wrote.
+  of the list, since a crashed process handed out IDs it never wrote.
 
 ### Listing
 
@@ -184,9 +188,13 @@ Two lookups read the ring from inside the cache today and must not become databa
 
 ### Replay
 
-`Last-Event-ID` replay reads the entries after the cursor through the same path, up to 10,000.
-A cursor further behind gets `full_sync`, as one the ring has overwritten does today. The epoch
-stays per process.
+`Last-Event-ID` replay reads the recent list, as it reads the ring today, and never the database.
+Its epoch is per process, so nothing older than this process could be replayed anyway. A cursor
+the list no longer reaches gets `full_sync`.
+
+Replay needs more than a listing shows. An annotation that was deleted, or edited off a stream's
+resource, is replayed from the payload its entry carries in memory; the store holds the
+annotations as they are now, not what happened to them. That is why replay stays on the list.
 
 ### When persistence is off
 
@@ -216,6 +224,10 @@ recent failures that say a service is flapping. It stops being persisted.
   transition reached `failed`, `rejected` or `orphaned`, which is what it counts live. The first
   sync still backfills the failures Swarm retained from the downtime.
 - **It needs the timeline transitions design**, whose entries are the first to say a task failed.
+- **A full sync must record the failures it finds.** `ReplaceAll` counts a task it finds newly
+  failed but records no entry, and the next poll sees nothing change. A count rebuilt from
+  entries alone would lose that failure at the next start, so recording it as an entry comes
+  first. It also closes the same hole in the History itself.
 - **It counts what is stored.** With `storage.history_retention` under seven days, or in memory,
   the counts reach back as far as the History does, and the tracker says since when.
 - **`snapshot.json` is written without the counts** from then on.
@@ -255,10 +267,10 @@ Whether it should exist at all is [open](#open).
 
 ## Where it lives
 
-- **`internal/timeline`** keeps `Store`, which gains the paged read, and the writer, which drains
-  the pending list. It opens the database on disk or in memory.
-- **`internal/cache`** loses the ring, its index and `Restore`; `History` becomes the recorder: the
-  sequence, the pending list and the matcher.
+- **`internal/timeline`** keeps `Store`, which gains the paged read, and the writer, which follows
+  the recent list. It opens the database on disk or in memory.
+- **`internal/cache`** loses the ring's listing, its index and `Restore`; `History` becomes the
+  recorder: the sequence, the recent list and the matcher.
 - **`internal/cluster`** reads the timeline through the store, for both transports.
 
 ## Compatibility
@@ -284,9 +296,10 @@ Each step leaves `main` releasable.
    while the writer commits once a second, on a local disk and on NFS. The read path goes ahead if
    the newest page stays under 10 ms at the 99th percentile on a local disk (*our call*). If it
    does not, this design stops after step 1 and says so.
-3. **Reads from the database.** The pending list, the paged read, the in-memory database, the
-   budget, replay, retention by age and the three changed reads.
-4. **Restart counts from the History.** Needs step 3 and the timeline transitions design.
+3. **Reads from the database.** The recent list, the paged read, the in-memory database, the
+   budget, the gap on an overrun, retention by age and the three changed reads.
+4. **Restart counts from the History.** Needs step 3, the timeline transitions design, and
+   entries for the failures a full sync finds.
 
 ### The measurement so far
 
