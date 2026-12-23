@@ -48,9 +48,9 @@ type Event struct {
 	Resource  any       `json:"resource,omitempty"`
 	HistoryID uint64    `json:"-"`
 
-	// Previous is the config, secret or annotation an update replaced, for a
-	// reader that must know what changed: one relabelled out of its version
-	// group, or an annotation that moved off a stream's resource.
+	// Previous is what an update replaced, for a reader that must know what
+	// changed: a config relabelled out of its version group, an annotation
+	// that moved off a stream's resource, a node whose state moved.
 	Previous any `json:"-"`
 
 	// Service and Stack name what a removed resource belonged to, which the
@@ -64,6 +64,11 @@ type Event struct {
 
 	// Recovery is what a gap's recording recovered of it.
 	Recovery Recovery `json:"-"`
+
+	// Transitions and Error are what the change moved and, for a task that
+	// failed, why; notify copies them onto the history entry.
+	Transitions []Transition `json:"-"`
+	Error       string       `json:"-"`
 }
 
 // Recovery is what Docker's event buffer still held of a gap: the changes
@@ -430,12 +435,14 @@ func (c *Cache) notify(e Event) {
 		})
 	default:
 		entry := HistoryEntry{
-			Type:       e.Type,
-			Action:     e.Action,
-			ResourceID: e.ID,
-			Name:       e.Name,
-			Service:    e.Service,
-			Stack:      e.Stack,
+			Type:        e.Type,
+			Action:      e.Action,
+			ResourceID:  e.ID,
+			Name:        e.Name,
+			Service:     e.Service,
+			Stack:       e.Stack,
+			Transitions: e.Transitions,
+			Error:       e.Error,
 		}
 		if e.Type == EventTask {
 			c.recordReplica(&entry, e)
@@ -611,6 +618,8 @@ func (c *Cache) notifyRefChanges(old, new refSet) {
 
 func (c *Cache) SetNode(n swarm.Node) {
 	if event, ok := c.nodes.Set(n.ID, n, EventNode); ok {
+		old, _ := event.Previous.(swarm.Node)
+		event.Transitions = nodeTransitions(old, n)
 		c.notify(event)
 	}
 }
@@ -720,7 +729,10 @@ func (c *Cache) SetService(s swarm.Service) {
 	c.serviceRef.add(s, newRefs)
 	c.mu.Unlock()
 
-	c.notify(Event{Type: EventService, Action: setAction(existed), ID: s.ID, Resource: s})
+	c.notify(Event{
+		Type: EventService, Action: setAction(existed), ID: s.ID, Resource: s,
+		Transitions: serviceTransitions(old, s),
+	})
 	c.notifyRefChanges(oldRefs, newRefs)
 }
 
@@ -806,7 +818,11 @@ func (c *Cache) SetTask(t swarm.Task) {
 	}
 
 	if changed {
-		c.notify(Event{Type: EventTask, Action: setAction(existed), ID: t.ID, Resource: t})
+		transitions, failure := taskTransitions(old, t)
+		c.notify(Event{
+			Type: EventTask, Action: setAction(existed), ID: t.ID, Resource: t,
+			Transitions: transitions, Error: failure,
+		})
 	}
 }
 

@@ -157,8 +157,13 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
     });
   }
 
+  const last = dataset.services.length - 1;
+
+  // When each service's middle change happened, which a failed task precedes.
+  const deployed = (index: number) => 4 * 60 + index * 11;
+
   dataset.services.forEach(({ ID, Spec }, index) => {
-    const offsets = [35 + index * 7, 4 * 60 + index * 11, 30 * 60 + index * 13];
+    const offsets = [35 + index * 7, deployed(index), 30 * 60 + index * 13];
 
     offsets.forEach((offset, position) => {
       entries.push({
@@ -173,9 +178,32 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
               actor: alice,
             }
           : {}),
+        // The last service's deploy failed a task and was rolled back.
+        ...(index === last && position === 1
+          ? {
+              transitions: [
+                { field: "update_state", from: "rollback_started", to: "rollback_completed" },
+              ],
+            }
+          : {}),
       });
     });
   });
+
+  const failing = dataset.tasks.find(({ ServiceID }) => ServiceID === dataset.services[last]?.ID);
+
+  if (failing) {
+    entries.push({
+      kind: "change",
+      timestamp: new Date(now - (deployed(last) + 3) * minute).toISOString(),
+      type: "task",
+      action: "update",
+      resourceId: failing.ID,
+      name: `${dataset.services[last]?.Spec.Name}.${failing.Slot ?? 1}`,
+      transitions: [{ field: "state", from: "running", to: "failed" }],
+      error: "task: non-zero exit (1)",
+    });
+  }
 
   dataset.nodes.forEach(({ ID, Description }, index) => {
     entries.push({
@@ -185,6 +213,10 @@ export function demoHistory(dataset: Dataset, now: number): HistoryEntry[] {
       action: "update",
       resourceId: ID,
       name: Description.Hostname ?? ID,
+      // A worker was drained; the one manager stays as it is.
+      ...(index === 1
+        ? { transitions: [{ field: "availability", from: "active", to: "drain" }] }
+        : {}),
     });
   });
 
@@ -223,6 +255,13 @@ export function filterHistory(
         ids.some((id) => id.startsWith(word)),
     );
   const actorFields = ({ actor }: HistoryEntry) => [actor?.name, actor?.subject];
+  // The values a change moved and its error; an image without its digest.
+  const movedFields = ({ error, transitions }: HistoryEntry) => [
+    error,
+    ...(transitions ?? []).flatMap(({ field, from, to }) =>
+      [from, to].map((value) => (field === "image" ? value?.split("@")[0] : value)),
+    ),
+  ];
   const stackDisplay = (name: string) => {
     const { prefix, name: rest } = splitStackPrefix(name);
 
@@ -292,7 +331,14 @@ export function filterHistory(
       (!type || entry.type === type || member) &&
       (!resourceId || entry.resourceId === resourceId || member) &&
       mentions(
-        [entry.name, stackDisplay(entry.name), entry.type, entry.action, ...actorFields(entry)],
+        [
+          entry.name,
+          stackDisplay(entry.name),
+          entry.type,
+          entry.action,
+          ...actorFields(entry),
+          ...movedFields(entry),
+        ],
         [entry.resourceId],
       ) &&
       start > sinceTime &&

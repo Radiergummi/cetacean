@@ -91,19 +91,20 @@ func TestHistoryCSVCarriesTheActor(t *testing.T) {
 	records := csvRecords(t, getHistory(t, attributedHistory(t), "/history.csv"))
 
 	wantHeader := []string{
-		"timestamp", "type", "action", "name", "id", "summary",
+		"timestamp", "type", "action", "name", "id",
 		"actor", "provider", "client", "transport", "kind", "until",
 		"text", "tags", "resources", "recovered", "recoveredFrom",
+		"transitions", "error",
 	}
 	if !slices.Equal(records[0], wantHeader) {
 		t.Fatalf("header = %v, want %v", records[0], wantHeader)
 	}
 
-	if got := records[1][6:10]; !slices.Equal(got, []string{"alice", "oauth", "claude", "mcp"}) {
+	if got := records[1][5:9]; !slices.Equal(got, []string{"alice", "oauth", "claude", "mcp"}) {
 		t.Errorf("attributed actor columns = %v", got)
 	}
 
-	if got := records[2][6:10]; !slices.Equal(got, []string{"", "", "", ""}) {
+	if got := records[2][5:9]; !slices.Equal(got, []string{"", "", "", ""}) {
 		t.Errorf("external actor columns = %v, want them empty", got)
 	}
 }

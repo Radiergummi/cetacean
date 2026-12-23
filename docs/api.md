@@ -242,7 +242,7 @@ Docker object is what the JSON representation is for.
 | `/configs`, `/secrets` | `name`, `stack`, `id` |
 | `/networks` | `name`, `stack`, `driver`, `used`, `usable`, `id` (the addresses, empty without a figure) |
 | `/volumes` | `name`, `stack`, `driver`, `id` |
-| `/history`, `/annotations` | `timestamp`, `type`, `action`, `name`, `id`, `summary`, `actor`, `provider`, `client`, `transport`, `kind`, `until`, `text`, `tags`, `resources`, `recovered`, `recoveredFrom` |
+| `/history`, `/annotations` | `timestamp`, `type`, `action`, `name`, `id`, `actor`, `provider`, `client`, `transport`, `kind`, `until`, `text`, `tags`, `resources`, `recovered`, `recoveredFrom`, `transitions`, `error` |
 | `/annotations/tags` | `tag`, `count` |
 | `/recommendations` | `severity`, `category`, `scope`, `target`, `resource`, `message`, `current`, `configured`, `suggested` |
 
@@ -402,12 +402,54 @@ was before gaps were recorded. Later versions add kinds, so **ignore a kind you 
 a change. CSV carries a gap as a row, and Atom and JSON Feed as an entry of its own. Every feed
 built from the history carries gaps, the search feed and a type's or a resource's feed included.
 
+### What a change moved
+
+An `update` says only that something changed. A change to a task, a node, or a service also carries `transitions`,
+the values it moved, each with the `field`, the value it came `from`, and the value it went `to`:
+
+| Resource | `field` | Values |
+|---|---|---|
+| Task | `state` | Docker's task states, such as `running`, `complete`, `failed`, `rejected`, and `shutdown` |
+| Node | `state` | `unknown`, `down`, `ready`, `disconnected` |
+| Node | `availability` | `active`, `pause`, `drain` |
+| Service | `update_state` | `updating`, `paused`, `completed`, `rollback_started`, `rollback_paused`, `rollback_completed` |
+| Service | `replicas` | The replica count; absent for global and job modes |
+| Service | `image` | The image reference as written, digest included |
+
+```json
+{
+  "@id": "/history#1051",
+  "@type": "HistoryEntry",
+  "id": 1051,
+  "kind": "change",
+  "timestamp": "2026-10-30T16:04:11Z",
+  "type": "task",
+  "action": "update",
+  "resourceId": "wdqyr99x2amp6lf383k3fwb5g",
+  "name": "webapp.2",
+  "transitions": [{"field": "state", "from": "running", "to": "failed"}],
+  "error": "task: non-zero exit (1)"
+}
+```
+
+A drain and a rollback are `update` entries, and so is a failure Cetacean watched happen. A task it first saw after
+the task had failed is a `create` whose `state` went to `failed`, which is common for a crash loop on a worker node.
+So find a failure by its `state` transition, not by its action. `from` is absent on a `create`, which records the
+value the resource was first seen with. A task records every state it
+passes through that Cetacean saw. `error` is Docker's reason on a task that reached `failed`, `rejected`, or
+`orphaned`; it isn't the container's output, and it's cut at 1,000 characters. Entries recorded before transitions were kept carry none. Later
+versions add fields, so **ignore a `field` you don't know**.
+
+CSV carries these as the `transitions` and `error` columns, a transition written `field: from -> to`. A feed titles
+such an entry by what happened: `Failed: task webapp.2`.
+
 ### Changes recovered from a gap
 
 When it records a gap, before it records anything else, Cetacean reads back what the Docker daemon still holds of
 it: the engine keeps its last 256 events in memory, of every kind. Each service, node, config, secret, network, or
-volume event from the gap becomes a change with `"recovered": true`, at the time it happened, without an `actor` or a
-`summary`. Recovered changes sit just below their gap in the list. The gap gains `recoveredFrom`: from then on,
+volume event from the gap becomes a change with `"recovered": true`, at the time it happened, without an `actor`. A
+recovered change to a node or a service carries the [transitions](#what-a-change-moved) Docker's event names.
+Recovered changes sit just below their gap in the list. The gap gains `recoveredFrom`: from then on,
 changes to every resource but tasks are complete. Swarm records no events for tasks, so their changes during a gap
 stay unknown.
 
@@ -422,8 +464,9 @@ columns.
 carries a `Link` with `rel="next"`, whose `before` names the oldest entry on it. `search` matches across the whole
 log, not only the page you have, and stays on the `next` link along with `type` and `resourceId`. Each of its words
 must appear somewhere an entry shows it: a change's resource name (also written `stack/name`, and a task's as
-`service.slot`), the start of its ID, its type and action, and who made it; an annotation's text, tags, the names of
-the resources it names, and its author.
+`service.slot`), the start of its ID, its type and action, who made it, the values it moved, and its error; an
+annotation's text, tags, the names of the resources it names, and its author. A moved value matches as Docker spells
+it: `drain` finds a drain and `drained` doesn't.
 
 With `type=service`, a service's history includes its tasks' entries. Add `tasks=false` for the service's own
 entries alone, so a crash loop's task churn doesn't fill the pages before you reach the change that started it.

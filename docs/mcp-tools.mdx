@@ -131,7 +131,9 @@ What the cluster is doing now, and what it did recently.
     The change timeline, newest first. `resource` takes a name as readily as an ID, resolved against `types` when
     exactly one is given and otherwise only where no other type claims the name. A service's timeline includes its
     tasks' entries unless `types` leaves out `task`, and a stack's the changes to its services. A change made through
-    Cetacean carries an `actor` naming who made it, as the [history][api.history-actor] does.
+    Cetacean carries an `actor` naming who made it, as the [history][api.history-actor] does. A change's
+    `transitions` say what it moved, such as a task's `state` from `running` to `failed`, and `error` carries
+    Docker's reason for a failure, as [the history's do][api.transitions].
 
     [Annotations][api.annotations] appear as entries of kind `annotation`, with their `text`, `tags`, the
     `resources` they name, and the `id` and `version` the annotation tools take, at the time they describe. One is
@@ -442,7 +444,7 @@ Resources are read-only views returned as `application/json`. Four are static, e
 |------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `cetacean://cluster`         | Node, service, task, and stack counts, node readiness, task counts by state, total and reserved CPU and memory, the largest node's capacity, converged and degraded service counts, manager quorum, last sync time        |
 | `cetacean://recommendations` | Current [recommendation][recommendations] engine findings, each with severity, category, target resource, and rationale                                                                                                   |
-| `cetacean://history`         | The most recent create, update, and delete events across every resource type, newest first, up to 100. A task event is named after its service (`demo_flaky.3`) rather than by task ID; `resourceId` still carries the ID |
+| `cetacean://history`         | The most recent create, update, and delete events across every resource type, newest first, up to 100. A task event is named after its service (`demo_flaky.3`) rather than by task ID; `resourceId` still carries the ID. A change carries its `transitions` and `error`, as `get_events` does |
 | `cetacean://annotations/tags` | The tags on the annotations the caller may read, each with how many carry it, most used first |
 
 Every numeric field in `cetacean://cluster` names its unit: `totalCPUCores`, `reservedCPUCores`,
@@ -635,6 +637,7 @@ including how a deprecation is announced, are under [Compatibility][api.compatib
 [api.annotations]:  api#annotations
 [api.history-actor]:  api#who-made-a-change
 [api.history-search]:  api#history-pagination
+[api.transitions]:     api#what-a-change-moved
 [api.recovered]:  api#changes-recovered-from-a-gap
 [authentication]:  authentication
 [custom-links]:  integrations#custom-links

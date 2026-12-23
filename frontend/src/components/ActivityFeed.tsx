@@ -1,8 +1,8 @@
 import type { HistoryEntry } from "../api/types";
-import { activityRows, attribution, runSignature } from "../lib/activity";
+import { activityRows, attribution, reachedFailure, runSignature } from "../lib/activity";
 import { formatDateTime, formatDuration } from "../lib/format";
 import { resourcePath } from "../lib/searchConstants";
-import { describeGap } from "../lib/timeline";
+import { changeHeadline, describeGap } from "../lib/timeline";
 import NoteCard from "./annotations/NoteCard";
 import { isClusterWide } from "./metrics/chartMarkers";
 import ResourceName from "./ResourceName";
@@ -125,7 +125,8 @@ function ChangeRun({
 }) {
   const [open, setOpen] = useState(false);
   const runId = useId();
-  const [{ action, actor, name, recovered, resourceId, timestamp, type }] = entries;
+  const [first] = entries;
+  const { action, actor, name, recovered, resourceId, timestamp, type } = first;
   const path = resourcePath(type, resourceId, name);
 
   return (
@@ -135,7 +136,8 @@ function ChangeRun({
         marker={
           <div
             data-action={action}
-            className="absolute top-1/2 -left-3.25 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-status-ok ring-2 ring-background data-[action=remove]:bg-status-danger"
+            data-failed={reachedFailure(first) || undefined}
+            className="absolute top-1/2 -left-3.25 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-status-ok ring-2 ring-background data-failed:bg-status-danger data-[action=remove]:bg-status-danger"
           />
         }
       >
@@ -172,7 +174,12 @@ function ChangeRun({
               />
             </button>
           ) : (
-            <span className="text-muted-foreground">{action}d</span>
+            <span
+              className="truncate text-muted-foreground"
+              title={first.error}
+            >
+              {changeWords(first)}
+            </span>
           )}
           {actor && (
             <span
@@ -216,7 +223,7 @@ function ChangeRun({
                 ) : (
                   <TimeAgo date={entry.timestamp} />
                 )}{" "}
-                {entry.action}d
+                {changeWords(entry)}
               </li>
             );
           })}
@@ -224,6 +231,16 @@ function ChangeRun({
       )}
     </>
   );
+}
+
+/**
+ * A change's headline as it reads after a name or a time: "failed: non-zero
+ * exit (1)", "updated".
+ */
+function changeWords(entry: HistoryEntry): string {
+  const headline = changeHeadline(entry);
+
+  return headline.charAt(0).toLowerCase() + headline.slice(1);
 }
 
 /**

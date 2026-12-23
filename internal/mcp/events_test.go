@@ -3,6 +3,7 @@ package mcp
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"strconv"
 	"testing"
 	"time"
@@ -369,5 +370,34 @@ func TestGetEventsReturnsAGap(t *testing.T) {
 
 	if got.Entries[0].Kind != cache.KindChange || got.Entries[0].Until != "" {
 		t.Errorf("change = %+v, want kind change with no until", got.Entries[0])
+	}
+}
+
+// An agent asking what failed reads it off the entry; "update" alone says nothing.
+func TestGetEventsCarriesTransitionsAndTheError(t *testing.T) {
+	c := cache.New(nil)
+	c.SetTask(swarm.Task{
+		ID: "t1", ServiceID: "svc1", Slot: 1,
+		Status: swarm.TaskStatus{State: swarm.TaskStateRunning},
+	})
+	c.SetTask(swarm.Task{
+		ID: "t1", ServiceID: "svc1", Slot: 1,
+		Status: swarm.TaskStatus{State: swarm.TaskStateFailed, Err: "task: non-zero exit (1)"},
+	})
+
+	got := eventsCall(t, newResourceTestServer(t, c), map[string]any{"limit": 1})
+	if len(got.Entries) != 1 {
+		t.Fatalf("entries = %d, want 1", len(got.Entries))
+	}
+
+	entry := got.Entries[0]
+	want := []cache.Transition{{Field: cache.TransitionState, From: "running", To: "failed"}}
+
+	if entry.Message != "update" || !slices.Equal(entry.Transitions, want) {
+		t.Errorf("entry = %q %+v, want an update with %+v", entry.Message, entry.Transitions, want)
+	}
+
+	if entry.Error != "task: non-zero exit (1)" {
+		t.Errorf("error = %q, want Docker's", entry.Error)
 	}
 }

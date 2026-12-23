@@ -137,17 +137,17 @@ func TestHistoryShowsAGapToEveryReader(t *testing.T) {
 func TestHistoryCSVCarriesAGapAsARow(t *testing.T) {
 	records := csvRecords(t, getHistory(t, newTestRouterWithCache(t, gapCache()), "/history.csv"))
 
-	if got := records[0][10:12]; !slices.Equal(got, []string{"kind", "until"}) {
+	if got := records[0][9:11]; !slices.Equal(got, []string{"kind", "until"}) {
 		t.Fatalf("trailing columns = %v, want [kind until]", got)
 	}
 
 	gap := records[2]
-	if gap[0] != "2026-10-30T13:00:00Z" || gap[10] != "gap" || gap[11] != "2026-10-30T16:00:00Z" {
+	if gap[0] != "2026-10-30T13:00:00Z" || gap[9] != "gap" || gap[10] != "2026-10-30T16:00:00Z" {
 		t.Errorf("gap row = %v, want it from 13:00 to 16:00 of kind gap", gap)
 	}
 
-	if change := records[1]; change[10] != "change" || change[11] != "" {
-		t.Errorf("change row ends %v, want change and no until", change[10:])
+	if change := records[1]; change[9] != "change" || change[10] != "" {
+		t.Errorf("change row ends %v, want change and no until", change[9:])
 	}
 }
 

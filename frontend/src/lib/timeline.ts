@@ -1,5 +1,5 @@
-import type { HistoryEntry } from "../api/types";
-import { attribution } from "./activity";
+import type { HistoryEntry, Transition } from "../api/types";
+import { attribution, reachedFailure } from "./activity";
 import { formatDateTime, formatDuration } from "./format";
 
 /**
@@ -74,14 +74,114 @@ export function timelineItems(entries: HistoryEntry[], type: string): TimelineIt
   return items;
 }
 
+/** Which transition words an entry that carries several. */
+const wordingOrder = ["state", "update_state", "availability", "replicas", "image"];
+
+const taskStateWording: Record<string, string> = {
+  failed: "Failed",
+  rejected: "Rejected",
+  orphaned: "Orphaned",
+  running: "Started",
+  complete: "Completed",
+  shutdown: "Shut down",
+};
+
+const nodeStateWording: Record<string, string> = {
+  down: "Went down",
+  ready: "Came up",
+  disconnected: "Disconnected",
+  unknown: "State unknown",
+};
+
+const updateStateWording: Record<string, string> = {
+  updating: "Update started",
+  paused: "Update paused",
+  completed: "Update completed",
+  rollback_started: "Rollback started",
+  rollback_paused: "Rollback paused",
+  rollback_completed: "Rolled back",
+};
+
+const availabilityWording: Record<string, string> = {
+  drain: "Drained",
+  pause: "Paused",
+  active: "Activated",
+};
+
+/**
+ * A value's wording, or the value itself made readable when this version
+ * has none: a later Docker may name a state these tables lack.
+ */
+function worded(wording: Record<string, string>, value: string): string {
+  if (Object.hasOwn(wording, value)) {
+    return wording[value] ?? "";
+  }
+
+  const readable = value.replaceAll("_", " ");
+
+  return readable.charAt(0).toUpperCase() + readable.slice(1);
+}
+
+/** One moved value's wording, without the error. */
+function transitionTitle(type: string, { field, from, to }: Transition): string {
+  switch (field) {
+    case "state":
+      return worded(type === "node" ? nodeStateWording : taskStateWording, to);
+    case "update_state":
+      return worded(updateStateWording, to);
+    case "availability":
+      return worded(availabilityWording, to);
+    case "replicas":
+      return from ? `Scaled from ${from} to ${to}` : `Scaled to ${to}`;
+    default:
+      return "Image changed";
+  }
+}
+
+/**
+ * An update worded from the most telling value it moved, then Docker's error
+ * where a task failed; so is a task first seen failed. Empty for an entry
+ * worded from its action. Held to `internal/api/testdata/change-wording.json`,
+ * as `transitionHeadline` in `internal/api/change_wording.go` is.
+ */
+export function transitionHeadline(entry: HistoryEntry): string {
+  const { action, error, transitions, type } = entry;
+
+  const fromTransitions = action === "update" || (action === "create" && reachedFailure(entry));
+
+  if (!fromTransitions) {
+    return "";
+  }
+
+  const moved = wordingOrder
+    .map((field) => transitions?.find((transition) => transition.field === field))
+    .find((transition) => transition !== undefined);
+
+  if (!moved) {
+    return "";
+  }
+
+  const title = transitionTitle(type, moved);
+
+  return title && error ? `${title}: ${error.replace(/^task: /, "")}` : title;
+}
+
+/**
+ * What a change did: what it moved when it says so, and otherwise its
+ * action, "Updated".
+ */
+export function changeHeadline(entry: HistoryEntry): string {
+  return transitionHeadline(entry) || (pastTense[entry.action] ?? entry.action);
+}
+
 /**
  * What a change did and, when it was made through Cetacean, who made it:
  * "Updated by alice via MCP".
  */
-export function describeChange({ action, actor }: HistoryEntry): string {
-  const verb = pastTense[action] ?? action;
+export function describeChange(entry: HistoryEntry): string {
+  const headline = changeHeadline(entry);
 
-  return actor ? `${verb} ${attribution(actor)}` : verb;
+  return entry.actor ? `${headline} ${attribution(entry.actor)}` : headline;
 }
 
 /**

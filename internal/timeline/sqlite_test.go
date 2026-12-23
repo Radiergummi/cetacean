@@ -204,8 +204,8 @@ func TestSQLite_MigratesOnce(t *testing.T) {
 		versions = append(versions, v)
 	}
 
-	if !slices.Equal(versions, []int64{1, 2, 3, 4, 5}) {
-		t.Fatalf("schema_migrations = %v, want [1 2 3 4 5]", versions)
+	if !slices.Equal(versions, []int64{1, 2, 3, 4, 5, 6}) {
+		t.Fatalf("schema_migrations = %v, want [1 2 3 4 5 6]", versions)
 	}
 }
 
@@ -290,4 +290,98 @@ func openSQLite(t *testing.T, path string) *timeline.SQLite {
 	}
 
 	return store
+}
+
+func TestSQLite_NoDetailIsNull(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "cetacean.db")
+	store := openSQLite(t, path)
+
+	err := store.Commit(context.Background(), timeline.Batch{
+		Entries: []cache.HistoryEntry{{
+			ID: 1, Kind: cache.KindChange, Timestamp: time.Now(), Type: cache.EventService,
+		}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if err := store.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	raw := timeline.OpenRaw(t, path)
+	defer raw.Close() //nolint:errcheck // test cleanup
+
+	var null bool
+	if err := raw.QueryRow(`SELECT detail IS NULL FROM timeline WHERE id = 1`).
+		Scan(&null); err != nil {
+		t.Fatal(err)
+	}
+
+	if !null {
+		t.Error("an entry with no transitions and no error stored a detail")
+	}
+}
+
+// One odd row must not cost the whole history: Restore failing makes the
+// process run without the store.
+func TestSQLite_UnreadableDetailIsDropped(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "cetacean.db")
+	store := openSQLite(t, path)
+
+	moved := []cache.Transition{{Field: cache.TransitionState, From: "running", To: "failed"}}
+	entries := []cache.HistoryEntry{
+		{
+			ID:          1,
+			Kind:        cache.KindChange,
+			Timestamp:   time.Now(),
+			Type:        cache.EventTask,
+			Transitions: moved,
+			Error:       "task: boom",
+		},
+		{
+			ID:          2,
+			Kind:        cache.KindChange,
+			Timestamp:   time.Now(),
+			Type:        cache.EventTask,
+			Transitions: moved,
+		},
+	}
+
+	if err := store.Commit(context.Background(), timeline.Batch{Entries: entries}); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := store.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	raw := timeline.OpenRaw(t, path)
+	if _, err := raw.Exec(`UPDATE timeline SET detail = '{not json' WHERE id = 1`); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := raw.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	store = openSQLite(t, path)
+	defer store.Close() //nolint:errcheck // test cleanup
+
+	got, _, err := store.Restore(context.Background(), 10)
+	if err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+
+	if len(got) != 2 {
+		t.Fatalf("Restore = %d entries, want 2", len(got))
+	}
+
+	if len(got[0].Transitions) != 0 || got[0].Error != "" {
+		t.Errorf("entry 1 kept an unreadable detail: %+v", got[0])
+	}
+
+	if !slices.Equal(got[1].Transitions, moved) {
+		t.Errorf("entry 2: Transitions = %+v, want %+v", got[1].Transitions, moved)
+	}
 }

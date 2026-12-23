@@ -109,6 +109,7 @@ func recoverFrom(
 			Name:       name,
 			Recovered:  true,
 		}
+		entry.Transitions = recoveredTransitions(typ, msg.Actor.Attributes)
 		if typ == cache.EventService {
 			entry.Stack = serviceStacks[msg.Actor.ID]
 		}
@@ -117,6 +118,35 @@ func recoverFrom(
 	}
 
 	return recovery
+}
+
+// recoveredAttributes are the values Docker's swarm events carry as
+// "<name>.old" and "<name>.new", per type, in the order an entry lists them.
+var recoveredAttributes = map[cache.EventType][]struct{ attribute, field string }{
+	cache.EventNode: {
+		{"state", cache.TransitionState},
+		{"availability", cache.TransitionAvailability},
+	},
+	cache.EventService: {
+		{"updatestate", cache.TransitionUpdateState},
+		{"replicas", cache.TransitionReplicas},
+		{"image", cache.TransitionImage},
+	},
+}
+
+// recoveredTransitions reads what a buffered event says it moved. The value
+// before is Docker's, and empty where the event names only the new one.
+func recoveredTransitions(typ cache.EventType, attributes map[string]string) []cache.Transition {
+	var transitions []cache.Transition
+
+	for _, known := range recoveredAttributes[typ] {
+		transitions = cache.AppendTransition(
+			transitions, known.field,
+			attributes[known.attribute+".old"], attributes[known.attribute+".new"],
+		)
+	}
+
+	return transitions
 }
 
 func eventTime(msg events.Message) time.Time {

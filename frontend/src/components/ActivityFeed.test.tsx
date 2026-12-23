@@ -66,6 +66,30 @@ describe("ActivityFeed", () => {
     expect(screen.getByText("service")).toBeInTheDocument();
   });
 
+  it("says what an update moved, not only that something did", () => {
+    render(
+      <MemoryRouter>
+        <ActivityFeed
+          entries={[
+            {
+              id: 3,
+              kind: "change",
+              timestamp: "2026-11-01T14:00:00Z",
+              type: "task",
+              action: "update",
+              resourceId: "task1",
+              name: "web.1",
+              transitions: [{ field: "state", from: "running", to: "failed" }],
+              error: "task: non-zero exit (1)",
+            },
+          ]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("failed: non-zero exit (1)")).toBeInTheDocument();
+  });
+
   it("names who made a change through Cetacean", () => {
     const entries: HistoryEntry[] = [
       {
@@ -363,6 +387,20 @@ describe("ActivityFeed runs", () => {
 
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  });
+
+  it("shows a failure among a task's folded changes without expanding", () => {
+    const failed: HistoryEntry = {
+      ...update(2),
+      transitions: [{ field: "state", from: "running", to: "failed" }],
+      error: "task: non-zero exit (1)",
+    };
+
+    const { container } = renderFeed([update(4), update(3), failed, update(1)]);
+
+    expect(screen.getByText("failed: non-zero exit (1)")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "2 changes" })).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-failed]")).toHaveLength(1);
   });
 
   it("keeps an open run open as changes join it and fall off its end", () => {

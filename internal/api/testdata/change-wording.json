@@ -1,0 +1,410 @@
+[
+  {
+    "name": "a task fails with Docker's error",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "failed"}
+      ],
+      "error": "task: non-zero exit (1)"
+    },
+    "headline": "Failed: non-zero exit (1)"
+  },
+  {
+    "name": "a task fails without an error",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "failed"}
+      ]
+    },
+    "headline": "Failed"
+  },
+  {
+    "name": "a task is rejected, with an error that has no prefix",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "pending", "to": "rejected"}
+      ],
+      "error": "No such image: web:9"
+    },
+    "headline": "Rejected: No such image: web:9"
+  },
+  {
+    "name": "a task is orphaned",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "orphaned"}
+      ]
+    },
+    "headline": "Orphaned"
+  },
+  {
+    "name": "a task starts running",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "starting", "to": "running"}
+      ]
+    },
+    "headline": "Started"
+  },
+  {
+    "name": "a task completes",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "complete"}
+      ]
+    },
+    "headline": "Completed"
+  },
+  {
+    "name": "a task is shut down",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "shutdown"}
+      ]
+    },
+    "headline": "Shut down"
+  },
+  {
+    "name": "a task reaches any other state",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "accepted", "to": "preparing"}
+      ]
+    },
+    "headline": "Preparing"
+  },
+  {
+    "name": "a node goes down",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "ready", "to": "down"}
+      ]
+    },
+    "headline": "Went down"
+  },
+  {
+    "name": "a node comes up",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "down", "to": "ready"}
+      ]
+    },
+    "headline": "Came up"
+  },
+  {
+    "name": "a node disconnects",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "ready", "to": "disconnected"}
+      ]
+    },
+    "headline": "Disconnected"
+  },
+  {
+    "name": "a node's state becomes unknown",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "ready", "to": "unknown"}
+      ]
+    },
+    "headline": "State unknown"
+  },
+  {
+    "name": "a node is drained",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "availability", "from": "active", "to": "drain"}
+      ]
+    },
+    "headline": "Drained"
+  },
+  {
+    "name": "a node is paused",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "availability", "from": "active", "to": "pause"}
+      ]
+    },
+    "headline": "Paused"
+  },
+  {
+    "name": "a node is activated",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "availability", "from": "drain", "to": "active"}
+      ]
+    },
+    "headline": "Activated"
+  },
+  {
+    "name": "a node goes down and is drained at once",
+    "entry": {
+      "type": "node",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "ready", "to": "down"},
+        {"field": "availability", "from": "active", "to": "drain"}
+      ]
+    },
+    "headline": "Went down"
+  },
+  {
+    "name": "a service update starts",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "to": "updating"}
+      ]
+    },
+    "headline": "Update started"
+  },
+  {
+    "name": "a service update pauses",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "paused"}
+      ]
+    },
+    "headline": "Update paused"
+  },
+  {
+    "name": "a service update completes",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "completed"}
+      ]
+    },
+    "headline": "Update completed"
+  },
+  {
+    "name": "a rollback starts",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "rollback_started"}
+      ]
+    },
+    "headline": "Rollback started"
+  },
+  {
+    "name": "a rollback pauses",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "rollback_started", "to": "rollback_paused"}
+      ]
+    },
+    "headline": "Rollback paused"
+  },
+  {
+    "name": "a rollback completes",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "rollback_started", "to": "rollback_completed"}
+      ]
+    },
+    "headline": "Rolled back"
+  },
+  {
+    "name": "a service is scaled",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "replicas", "from": "3", "to": "5"}
+      ]
+    },
+    "headline": "Scaled from 3 to 5"
+  },
+  {
+    "name": "a scale with no count before",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "replicas", "to": "5"}
+      ]
+    },
+    "headline": "Scaled to 5"
+  },
+  {
+    "name": "a service's image changes",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "image", "from": "nginx:1.27", "to": "nginx:1.28"}
+      ]
+    },
+    "headline": "Image changed"
+  },
+  {
+    "name": "a service moves all three of its fields",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "to": "updating"},
+        {"field": "replicas", "from": "3", "to": "5"},
+        {"field": "image", "from": "a", "to": "b"}
+      ]
+    },
+    "headline": "Update started"
+  },
+  {
+    "name": "a value this version does not know",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "something_new"}
+      ]
+    },
+    "headline": "Something new"
+  },
+  {
+    "name": "a value named like something every JavaScript object has",
+    "entry": {
+      "type": "service",
+      "action": "update",
+      "transitions": [
+        {"field": "update_state", "from": "updating", "to": "constructor"}
+      ]
+    },
+    "headline": "Constructor"
+  },
+  {
+    "name": "an unknown value that starts with a letter outside ASCII",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": "übergabe"}
+      ]
+    },
+    "headline": "Übergabe"
+  },
+  {
+    "name": "a transition with nothing to reach words nothing, error or not",
+    "entry": {
+      "type": "task",
+      "action": "update",
+      "transitions": [
+        {"field": "state", "from": "running", "to": ""}
+      ],
+      "error": "task: non-zero exit (1)"
+    },
+    "headline": ""
+  },
+  {
+    "name": "an update that moved nothing is worded from its action",
+    "entry": {
+      "type": "service",
+      "action": "update"
+    },
+    "headline": ""
+  },
+  {
+    "name": "a create is worded from its action, whatever it moved",
+    "entry": {
+      "type": "task",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "new"}
+      ]
+    },
+    "headline": ""
+  },
+  {
+    "name": "a task first seen already failed is worded as the failure",
+    "entry": {
+      "type": "task",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "failed"}
+      ],
+      "error": "task: non-zero exit (1)"
+    },
+    "headline": "Failed: non-zero exit (1)"
+  },
+  {
+    "name": "a task first seen already rejected, without an error",
+    "entry": {
+      "type": "task",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "rejected"}
+      ]
+    },
+    "headline": "Rejected"
+  },
+  {
+    "name": "a task first seen already orphaned",
+    "entry": {
+      "type": "task",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "orphaned"}
+      ]
+    },
+    "headline": "Orphaned"
+  },
+  {
+    "name": "a node first seen down is still worded from its action",
+    "entry": {
+      "type": "node",
+      "action": "create",
+      "transitions": [
+        {"field": "state", "to": "down"}
+      ]
+    },
+    "headline": ""
+  },
+  {
+    "name": "a remove is worded from its action",
+    "entry": {
+      "type": "service",
+      "action": "remove"
+    },
+    "headline": ""
+  }
+]

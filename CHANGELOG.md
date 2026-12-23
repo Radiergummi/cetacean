@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The image carries `org.opencontainers.image.documentation`
 - `/.well-known/api-catalog` names the documentation site as a `service-doc` for the web API and the MCP server
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
+- The History, the feeds, the CSV export and MCP `get_events` say what a change did: a task failing and why, a node going down or being drained, a rollback, a scale, an image change
 
 ### Changed
 - Snapshots and timeline databases now live in `swarm-<id>/` under the data directory. **Upgrades start with fresh history.** Cetacean keeps old files but can't verify which Swarm they belong to.
@@ -26,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The exec terminal refuses a WebSocket upgrade sending `Sec-Fetch-Site: none`, or any cross-site `Sec-Fetch-Site` with no `Origin`
 - A `PATCH` with an unsupported `Content-Type` answers `415` even when its precondition fails, and `404` first when the resource it names is gone
 - `PATCH /plugins/{name}/settings` advertises `Accept-Patch: application/json`, the type it takes
+
+### Removed
+- **Breaking:** `summary` leaves history entries and the history CSV export, so the CSV columns after `id` move one to the left. Nothing ever filled it.
 
 ### Fixed
 - The dashboard's Docs link and the guide links in the OpenAPI document open the documentation site instead of GitHub or dashboard routes

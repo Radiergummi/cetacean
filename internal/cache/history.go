@@ -35,14 +35,20 @@ type HistoryEntry struct {
 	RecoveredFrom time.Time `json:"recoveredFrom,omitzero"`
 
 	// Recovered marks a change read back from Docker's event buffer after a
-	// gap rather than watched: it has no actor and no summary.
+	// gap rather than watched: it has no actor.
 	Recovered bool `json:"recovered,omitempty"`
 
 	Type       EventType `json:"type"`
 	Action     string    `json:"action"`
 	ResourceID string    `json:"resourceId"`
 	Name       string    `json:"name"`
-	Summary    string    `json:"summary,omitempty"`
+
+	// Transitions are what this change moved, in the order of the field
+	// constants; empty on an entry recorded before they were kept.
+	Transitions []Transition `json:"transitions,omitempty"`
+
+	// Error is Docker's error on a task that reached a failure state.
+	Error string `json:"error,omitempty"`
 
 	// Actor is who made the change through Cetacean; nil for one made elsewhere.
 	Actor *Actor `json:"actor,omitempty"`
@@ -87,8 +93,9 @@ type HistoryQuery struct {
 	TitleContains string
 
 	// Search narrows to the entries that mention each of its words, ignoring
-	// case, anywhere a row shows: a change's name, ID prefix, type, action and
-	// actor, or an annotation's text, tags, resources and author. A gap passes.
+	// case, anywhere a row shows: a change's name, ID prefix, type, action,
+	// actor, moved values and error, or an annotation's text, tags, resources
+	// and author. A gap passes.
 	Search string
 	Limit  int
 
@@ -561,7 +568,23 @@ func (q HistoryQuery) matchesText(e HistoryEntry) bool {
 		!slices.ContainsFunc(q.words, func(word string) bool {
 			return !nameHas(name, word) && !hasPrefixLower(e.ResourceID, word) &&
 				!ContainsLower(string(e.Type), word) && !ContainsLower(e.Action, word) &&
-				!actorHas(e.Actor, word)
+				!actorHas(e.Actor, word) && !movedHas(e.Transitions, e.Error, word)
+		})
+}
+
+// movedHas reports whether word is in a value the transitions left or
+// reached, or in the error: the values, not the wording a client shows. An
+// image matches without its digest, whose hex would match any short word.
+func movedHas(transitions []Transition, failure, word string) bool {
+	return ContainsLower(failure, word) ||
+		slices.ContainsFunc(transitions, func(t Transition) bool {
+			from, to := t.From, t.To
+			if t.Field == TransitionImage {
+				from, _, _ = strings.Cut(from, "@")
+				to, _, _ = strings.Cut(to, "@")
+			}
+
+			return ContainsLower(from, word) || ContainsLower(to, word)
 		})
 }
 
