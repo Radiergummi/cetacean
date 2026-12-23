@@ -1689,7 +1689,10 @@ func (c *Cache) ReplaceAll(data FullSyncData) {
 	// here but not in the previous snapshot. One the first sync finds that the
 	// cache never held is retained history, not a failure the tracker saw, so
 	// it only feeds the flapping window.
-	var newFailures, backfilled []swarm.Task
+	var (
+		newFailures []foundFailure
+		backfilled  []swarm.Task
+	)
 	if data.HasTasks {
 		for id, listed := range tasks {
 			held, ok := c.tasks[id]
@@ -1713,7 +1716,7 @@ func (c *Cache) ReplaceAll(data FullSyncData) {
 			case !existed && !c.tasksSynced:
 				backfilled = append(backfilled, t)
 			default:
-				newFailures = append(newFailures, t)
+				newFailures = append(newFailures, foundFailure{old: old, existed: existed, task: t})
 			}
 		}
 		c.tasksSynced = true
@@ -1741,8 +1744,16 @@ func (c *Cache) ReplaceAll(data FullSyncData) {
 	c.lastSync = time.Now()
 	c.mu.Unlock()
 
-	for _, t := range newFailures {
-		c.restarts.Record(t.ServiceID, t.Status.Timestamp)
+	// In the order they failed, whatever order the map gave them.
+	slices.SortFunc(newFailures, func(a, b foundFailure) int {
+		return cmp.Or(
+			a.task.Status.Timestamp.Compare(b.task.Status.Timestamp),
+			cmp.Compare(a.task.ID, b.task.ID),
+		)
+	})
+
+	for _, found := range newFailures {
+		c.restarts.Record(found.task.ServiceID, found.task.Status.Timestamp)
 	}
 
 	for _, t := range backfilled {
@@ -1755,7 +1766,24 @@ func (c *Cache) ReplaceAll(data FullSyncData) {
 		c.recordResourceCount(typ)
 	}
 
+	// A sync replaces the lists without an event per resource, so the History
+	// would never hear of a failure it is the first to see.
+	for _, found := range newFailures {
+		transitions, failure := taskTransitions(found.old, found.task)
+		c.notify(Event{
+			Type: EventTask, Action: setAction(found.existed), ID: found.task.ID,
+			Resource: found.task, Transitions: transitions, Error: failure,
+		})
+	}
+
 	c.notify(Event{Type: EventSync, Action: "full_sync", ID: ""})
+}
+
+// foundFailure is a task a full sync is the first to see failed, with what
+// the cache held of it before.
+type foundFailure struct {
+	old, task swarm.Task
+	existed   bool
 }
 
 // recordResourceCount publishes how many resources of one type the cache

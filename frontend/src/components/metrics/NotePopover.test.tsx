@@ -194,7 +194,11 @@ describe("NotePopover", () => {
 
     await user.click(await screen.findByRole("button", { name: "Annotation actions" }));
     await user.click(await screen.findByRole("menuitem", { name: "Edit" }));
-    await screen.findByLabelText("Text");
+    // The menu hands focus back to its button as it closes, and the dialog
+    // takes it a moment later. Escape pressed in between goes to the button
+    // and closes nothing, which failed this test under a loaded suite.
+    const text = await screen.findByLabelText("Text");
+    await waitFor(() => expect(text).toHaveFocus());
     await user.keyboard("{Escape}");
 
     await waitFor(() => expect(screen.queryByLabelText("Text")).not.toBeInTheDocument());

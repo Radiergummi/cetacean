@@ -3,6 +3,7 @@ package cache
 import (
 	"slices"
 	"strconv"
+	"time"
 	"unicode/utf8"
 
 	"github.com/docker/docker/api/types/swarm"
@@ -14,6 +15,11 @@ type Transition struct {
 	Field string `json:"field"`
 	From  string `json:"from,omitempty"`
 	To    string `json:"to"`
+
+	// At is when Docker says the value was reached, where it says: a task's
+	// state. The entry's own time is when Cetacean saw the change, which a
+	// poll or a full sync puts later.
+	At time.Time `json:"at,omitzero"`
 }
 
 // The fields a transition can name, in the order an entry lists them.
@@ -50,7 +56,12 @@ func taskTransitions(old, now swarm.Task) (transitions []Transition, failure str
 	transitions = AppendTransition(
 		nil, TransitionState, string(old.Status.State), string(now.Status.State),
 	)
-	if len(transitions) > 0 && IsFailureState(now.Status.State) {
+	if len(transitions) == 0 {
+		return nil, ""
+	}
+
+	transitions[0].At = now.Status.Timestamp
+	if IsFailureState(now.Status.State) {
 		failure = cutError(now.Status.Err)
 	}
 
