@@ -229,6 +229,11 @@ recent failures that say a service is flapping. It stops being persisted.
   failed but records no entry, and the next poll sees nothing change. A count rebuilt from
   entries alone would lose that failure at the next start, so recording it as an entry comes
   first. It also closes the same hole in the History itself.
+- **It counts by Docker's time.** The tracker files a failure under `Status.Timestamp`, and an
+  entry's own time is when Cetacean saw it. Rebuilt from entry times, failures a poll or a sync
+  found together would land in a newer bucket and could read as flapping. The rebuild therefore
+  uses the `at` the task's `state` transition carries, and the entry's time only where an entry
+  has none.
 - **It counts what is stored.** With `storage.history_retention` under seven days, or in memory,
   the counts reach back as far as the History does, and the tracker says since when.
 - **`snapshot.json` is written without the counts** from then on.

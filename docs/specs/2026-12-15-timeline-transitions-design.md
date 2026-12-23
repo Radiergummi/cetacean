@@ -95,12 +95,20 @@ type Transition struct {
 	Field string `json:"field"`
 	From  string `json:"from,omitempty"`
 	To    string `json:"to"`
+
+	// At is when Docker says the value was reached, where it says.
+	At time.Time `json:"at,omitzero"`
 }
 ```
 
 A transition is recorded only when the value differs. On a create, `From` is empty and the
 transition records the state the resource was first seen in. A value that disappears records no
 transition: a service switched from replicated to global mode has no `replicas` to move to.
+
+An entry's own time is when Cetacean saw the change. A task's `state` transition also carries
+`at`, Docker's `Status.Timestamp`, because the two can be minutes apart: the task poll and a full
+sync find a failure after it happened, and several at once. Nodes and services report no such
+time, so their transitions have none.
 
 | Type | `field` | Read from | Values |
 |---|---|---|---|
