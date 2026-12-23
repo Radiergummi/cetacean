@@ -189,7 +189,7 @@ func TestHistoryToEntries(t *testing.T) {
 	req := httptest.NewRequest("GET", "/history", nil)
 	ts := time.Date(2026, 4, 1, 12, 0, 0, 0, time.UTC)
 
-	t.Run("converts entries with Summary", func(t *testing.T) {
+	t.Run("converts an entry", func(t *testing.T) {
 		entries := []cache.HistoryEntry{{
 			ID:         42,
 			Timestamp:  ts,
@@ -197,7 +197,6 @@ func TestHistoryToEntries(t *testing.T) {
 			Action:     "update",
 			ResourceID: "svc-abc",
 			Name:       "web",
-			Summary:    "scaled from 3 to 5 replicas",
 		}}
 
 		result := historyToFeedEntries(req, "i", entries)
@@ -207,10 +206,6 @@ func TestHistoryToEntries(t *testing.T) {
 		}
 
 		e := result[0]
-
-		if !strings.Contains(e.ContentHTML, "scaled from 3 to 5 replicas") {
-			t.Errorf("content = %q, want it to contain the summary", e.ContentHTML)
-		}
 
 		if !strings.Contains(e.ContentHTML, "View in Cetacean") {
 			t.Error("content should contain a link to Cetacean")
@@ -225,7 +220,7 @@ func TestHistoryToEntries(t *testing.T) {
 		}
 	})
 
-	t.Run("falls back to Action Name when Summary is empty", func(t *testing.T) {
+	t.Run("words an action it has no verb for", func(t *testing.T) {
 		// An action with no mapped verb is title-cased rather than dropped, so
 		// a vocabulary the feed hasn't been taught still reads as a sentence.
 		entries := []cache.HistoryEntry{{
@@ -281,7 +276,6 @@ func TestHistoryToEntries(t *testing.T) {
 			Action:     "remove",
 			ResourceID: "net-123",
 			Name:       "overlay-net",
-			Summary:    "removed network",
 		}}
 
 		result := historyToFeedEntries(req, "i", entries)

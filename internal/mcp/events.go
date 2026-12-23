@@ -125,6 +125,8 @@ func (s *Server) toolGetEvents(
 			Name:          e.Name,
 			ResourceID:    e.ResourceID,
 			Message:       e.Action,
+			Transitions:   e.Transitions,
+			Error:         e.Error,
 			Actor:         e.Actor,
 			Text:          e.Text,
 			Tags:          e.Tags,

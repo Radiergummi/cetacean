@@ -40,7 +40,6 @@ func Run(t *testing.T, newStore Factory) {
 				Action:     "update",
 				ResourceID: "svc1",
 				Name:       "web",
-				Summary:    "image changed",
 				Service:    "web",
 				Stack:      "shop",
 				Actor: &cache.Actor{
@@ -49,6 +48,11 @@ func Run(t *testing.T, newStore Factory) {
 					Provider:  "oidc",
 					Client:    "claude",
 					Transport: cache.TransportMCP,
+				},
+				Transitions: []cache.Transition{
+					{Field: cache.TransitionUpdateState, From: "updating", To: "completed"},
+					{Field: cache.TransitionReplicas, From: "3", To: "5"},
+					{Field: cache.TransitionImage, From: "nginx:1.27", To: "nginx:1.28@sha256:abc"},
 				},
 			},
 			{
@@ -62,6 +66,10 @@ func Run(t *testing.T, newStore Factory) {
 				Slot:        2,
 				NodeID:      "node1",
 				ServiceName: "web",
+				Transitions: []cache.Transition{
+					{Field: cache.TransitionState, From: "running", To: "failed"},
+				},
+				Error: "task: non-zero exit (1)",
 			},
 			{
 				ID:         9,

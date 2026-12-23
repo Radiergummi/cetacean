@@ -24,12 +24,12 @@ import (
 )
 
 // This file drives `?query=`, the AIP-160 filter every list endpoint accepts,
-// against a real cluster on port 19031. queryCases and the served field list
+// against a real cluster on port 19032. queryCases and the served field list
 // are held together both ways: every field of every list must be driven, and a
 // case may drive nothing the list does not have.
 
 const (
-	queryPort = 19031
+	queryPort = 19032
 
 	queryPublishedPort = 18080
 	queryTargetPort    = 8080

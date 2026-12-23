@@ -105,9 +105,10 @@ func csvColumnsFor(resourceType string) []csvColumn {
 func csvTableForHistory(entries []cache.HistoryEntry) csvTable {
 	table := csvTable{
 		header: []string{
-			"timestamp", "type", "action", "name", "id", "summary",
+			"timestamp", "type", "action", "name", "id",
 			"actor", "provider", "client", "transport", "kind", "until",
 			"text", "tags", "resources", "recovered", "recoveredFrom",
+			"transitions", "error",
 		},
 		records: make([][]string, 0, len(entries)),
 	}
@@ -145,7 +146,6 @@ func csvTableForHistory(entries []cache.HistoryEntry) csvTable {
 			entry.Action,
 			entry.Name,
 			id,
-			entry.Summary,
 			actor.DisplayName(),
 			actor.Provider,
 			actor.Client,
@@ -157,6 +157,8 @@ func csvTableForHistory(entries []cache.HistoryEntry) csvTable {
 			resources,
 			recovered,
 			recoveredFrom,
+			csvTransitions(entry.Transitions),
+			entry.Error,
 		})
 	}
 
@@ -237,4 +239,21 @@ func csvTableForRows(resourceType string, rows []cluster.Row) csvTable {
 	}
 
 	return table
+}
+
+// csvTransitions renders what a change moved as "field: from -> to", or
+// "field: to" where nothing came before, joined with "; ".
+func csvTransitions(transitions []cache.Transition) string {
+	cells := make([]string, 0, len(transitions))
+
+	for _, t := range transitions {
+		if t.From == "" {
+			cells = append(cells, t.Field+": "+t.To)
+			continue
+		}
+
+		cells = append(cells, t.Field+": "+t.From+" -> "+t.To)
+	}
+
+	return strings.Join(cells, "; ")
 }

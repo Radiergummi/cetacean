@@ -48,6 +48,12 @@ type TimelineEntry struct {
 	// log line's text.
 	Message string `json:"message,omitempty"`
 
+	// Transitions are what a change moved, each from one value to another:
+	// a task's or node's state, a node's availability, a service's update
+	// state, replica count and image. Error is Docker's, on a task that failed.
+	Transitions []cache.Transition `json:"transitions,omitempty"`
+	Error       string             `json:"error,omitempty"`
+
 	// Actor is who made a change through Cetacean; absent for a change made
 	// elsewhere, and for a log line.
 	Actor *cache.Actor `json:"actor,omitempty"`

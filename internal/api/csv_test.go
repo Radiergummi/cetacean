@@ -461,9 +461,10 @@ func TestHistoryCSV(t *testing.T) {
 	records := csvRecords(t, rec.Body.String())
 
 	wantHeader := []string{
-		"timestamp", "type", "action", "name", "id", "summary",
+		"timestamp", "type", "action", "name", "id",
 		"actor", "provider", "client", "transport", "kind", "until",
 		"text", "tags", "resources", "recovered", "recoveredFrom",
+		"transitions", "error",
 	}
 	if !slices.Equal(records[0], wantHeader) {
 		t.Errorf("header = %v, want %v", records[0], wantHeader)

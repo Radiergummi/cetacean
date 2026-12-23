@@ -346,6 +346,17 @@ export interface CollectionResponse<T> {
 }
 
 /**
+ * One value a change moved: a task's or node's `state`, a node's
+ * `availability`, a service's `update_state`, `replicas` or `image`. Later
+ * servers add fields; skip one you don't know.
+ */
+export interface Transition {
+  field: string;
+  from?: string | undefined;
+  to: string;
+}
+
+/**
  * What draining a node would do: each service with a task on it is `movable`
  * (with an edge to every node that could take it), `stranded` (`detail` says
  * why), or `global`. Candidate nodes appear as `node` vertices.
@@ -390,7 +401,12 @@ export interface HistoryEntry {
   action: string;
   resourceId: string;
   name: string;
-  summary?: string | undefined;
+
+  /** What the change moved; absent when it moved none of the known values. */
+  transitions?: Transition[] | undefined;
+
+  /** Docker's error on a task that reached a failure state. */
+  error?: string | undefined;
   actor?: HistoryActor | undefined;
 
   /** An annotation's fields; absent on other kinds. */

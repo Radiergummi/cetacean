@@ -6,7 +6,9 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -161,6 +163,15 @@ func TestMultiNode(t *testing.T) {
 
 		// A drained worker carries neither, and the manager only the second.
 		awaitDesiredTasks(t, proc, global, 1)
+
+		// The history says the node was drained, not only that it was updated.
+		awaitMoved(t, proc, url.Values{"type": {"node"}, "resourceId": {worker.NodeID}},
+			"the worker's availability moving from active to drain",
+			func(e movedEntry) bool {
+				return slices.Contains(
+					e.Transitions, movedTransition{"availability", "active", "drain"},
+				)
+			})
 	})
 }
 
