@@ -8429,38 +8429,6 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|entities@6.0.1",
-      "type": "library",
-      "author": "Felix Boehm",
-      "name": "entities",
-      "version": "6.0.1",
-      "description": "Encode & decode XML and HTML entities with ease & speed",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-2-Clause"
-          }
-        }
-      ],
-      "purl": "pkg:npm/entities@6.0.1",
-      "externalReferences": [
-        {
-          "url": "git://github.com/fb55/entities.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "68df7b357585e805814da85f54e22b07f352864ce2e47ec5f6bd6cf660f77038f82a8e5fdaa86156860c89b5c5ec694bbde6ff0f68a859acbc97123ded57a7de"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
       "bom-ref": "frontend@0.0.0|entities@7.0.1",
       "type": "library",
       "author": "Felix Boehm",
@@ -9217,11 +9185,11 @@
       ]
     },
     {
-      "bom-ref": "frontend@0.0.0|hast-util-raw@9.1.0",
+      "bom-ref": "frontend@0.0.0|hast-util-raw@9.2.2",
       "type": "library",
       "author": "Titus Wormer",
       "name": "hast-util-raw",
-      "version": "9.1.0",
+      "version": "9.2.2",
       "description": "hast utility to reparse a tree",
       "licenses": [
         {
@@ -9230,7 +9198,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/hast-util-raw@9.1.0",
+      "purl": "pkg:npm/hast-util-raw@9.2.2",
       "externalReferences": [
         {
           "url": "syntax-tree/hast-util-raw",
@@ -9241,11 +9209,11 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://registry.npmjs.org/hast-util-raw/-/hast-util-raw-9.1.0.tgz",
+          "url": "https://registry.npmjs.org/hast-util-raw/-/hast-util-raw-9.2.2.tgz",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "63cfd20401e4646a0d929ceaa9f0a57628dcb942a1effb2edf5904069ebb705634f56cb4993460b6c2d8b22231309c65bb47fa000e525136c347c2b4af19db53"
+              "content": "2404f797c1effc7c6b2a8ffa232479933ff91d882b047813ecd353a851104bece7803f2a569acdef8e9bbd6c3609d7c802b3d006a2730b132e2795bbb8235dfe"
             }
           ],
           "type": "distribution"
@@ -11790,42 +11758,6 @@
             {
               "alg": "SHA-512",
               "content": "1f077b76adbcceefc4afdf7e6e95a9d7a086c05ae1c9a9498745b724e07b5e93ef816a3732a322da4b1618abb3cc0f73b79d26276a4853047996901d67d00235"
-            }
-          ],
-          "type": "distribution"
-        }
-      ]
-    },
-    {
-      "bom-ref": "frontend@0.0.0|parse5@7.3.0",
-      "type": "library",
-      "author": "Ivan Nikulin",
-      "name": "parse5",
-      "version": "7.3.0",
-      "description": "HTML parser and serializer.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/parse5@7.3.0",
-      "externalReferences": [
-        {
-          "url": "https://parse5.js.org",
-          "type": "website"
-        },
-        {
-          "url": "git://github.com/inikulin/parse5.git",
-          "type": "vcs"
-        },
-        {
-          "url": "https://registry.npmjs.org/parse5/-/parse5-7.3.0.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "2089ef53b7da6e5df8aa68bd818f17395c61632332b87db150da5bdaaf3f63eef9e762a57a3911beabc3d7d9cca145bfb901866ea36903a4ee7eee452f905983"
             }
           ],
           "type": "distribution"

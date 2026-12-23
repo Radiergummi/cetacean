@@ -2,7 +2,7 @@
   "name": "cetacean",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.4.2",
+  "packageManager": "pnpm@12.10.1",
   "engines": {
     "node": "^24",
     "pnpm": "^12"
