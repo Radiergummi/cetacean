@@ -160,8 +160,9 @@ Annotations stay in memory and are merged in by ID, as `Cache.Timeline` does now
   and time window. Every row SQL returns is checked again in Go, so the two cannot disagree.
 - **Pages, never a held connection.** A walk reads a few hundred rows, releases the connection,
   evaluates them, and continues below the last ID it saw. CSV and the feeds stream this way.
-- **A budget per request** (*our call*). A walk visits at most 100,000 stored rows, today's largest
-  ring. A request that reaches the budget answers with what it found and a `next` link that
+- **A budget per request** (*our call*). A walk visits at most 20,000 stored rows, which the
+  measurement below puts at 25 ms of the connection on a local disk and under 100 ms in a Linux
+  container. A request that reaches the budget answers with what it found and a `next` link that
   resumes below the last row visited, so paging on continues the search and nothing is refused.
 - **Indexes** on `(resource_id, id)` and `(service_id, id)` arrive with this change, as the
   timeline store design said they would.
@@ -172,8 +173,8 @@ Three reads change what a caller sees (*our calls*):
   read; over a month of history that is a full scan. Past the budget it says the count is a
   lower bound.
 - **A CSV download with no `limit` is no longer "everything".** It returns what one budget
-  reaches, which is as much as the largest ring holds today, with a `next` link like any other
-  listing. `since` and `until` choose another stretch.
+  reaches, with a `next` link like any other listing, where today it is everything the ring holds.
+  `since` and `until` choose another stretch.
 - **`trackingSince` is the oldest entry stored**, read from the database.
 
 ### On the recording path
@@ -303,25 +304,28 @@ Each step leaves `main` releasable.
 
 ### The measurement so far
 
-Run on 22 December 2026 on a local disk (macOS, APFS, SSD), with a benchmark that is not yet in
-the repository and belongs to step 2's branch: a million rows of the shape a real History has,
-261 MB, the indexes above, the store's own connection and pragmas, and the writer committing five
-entries and a heartbeat every second.
+Run with a benchmark that is not yet in the repository and belongs to step 2's branch: a million
+rows of the shape a real History has, 261 MB, the indexes above, the store's own connection and
+pragmas, and the writer committing five entries and a heartbeat every second. Once on a local disk
+on macOS (APFS, SSD) on 22 December 2026, and once in a Linux container on the same machine a day
+later, where a commit waits for a real flush.
 
-| Read | One reader, 99th percentile | Eight readers at once, 99th percentile |
-|---|---|---|
-| The newest page of 50 | 0.2 ms | 2.9 ms |
-| One service's timeline with its tasks, 50 | 0.3 ms | 4.4 ms |
-| A filter that matches nothing, to the 100,000-row budget | 128 ms | 1.2 s |
+| Read, 99th percentile | macOS, one reader | macOS, eight at once | Linux, one reader | Linux, eight at once |
+|---|---|---|---|---|
+| The newest page of 50 | 0.2 ms | 2.9 ms | 2.2 ms | 7.8 ms |
+| One service's timeline with its tasks, 50 | 0.3 ms | 4.4 ms | 1.7 ms | 11.5 ms |
+| A filter that matches nothing, over 100,000 rows | 128 ms | 1.2 s | 454 ms | 4.2 s |
 
-The writer's commit took 1 ms at the median and 14 ms at worst. The gate passes on a local disk
-with room to spare. Three things it does not show:
+The writer's commit took 1 ms at the median and 14 ms at worst on macOS, and 8 ms and 149 ms on
+Linux. The gate passes on both, with less room on Linux. What the runs show and do not show:
 
-- **NFS** was not measured, and neither was Linux, where a commit waits for a real flush and
-  macOS's does not.
-- **A walk to the budget holds the connection for about an eighth of a second in all**, a page at
-  a time. Eight at once queue behind each other and take a second each. Other reads slip in
-  between pages, but the budget may be better at a fifth of this.
+- **A read waits behind a commit.** The slowest newest-page read on Linux took 149 ms, which is
+  the slowest commit. That is the price of one connection, paid about once a second.
+- **A walk over 100,000 rows is too much to allow.** It holds the connection for up to half a
+  second, a page at a time, and eight at once take four seconds each. The budget is therefore
+  20,000 rows, a fifth of what was measured.
+- **NFS was not measured.** The Linux run was on a container's own filesystem in Docker Desktop's
+  virtual machine, not on bare metal.
 - **The rows are synthetic** and the matcher was one string comparison; the ACL and the filter
   language's predicate come on top, in Go, outside the connection.
 
@@ -338,7 +342,7 @@ settled here.
 ## Calls to check
 
 - The History is kept for 30 days and at most a million entries by default.
-- A walk stops after 100,000 rows and hands back a link to continue.
+- A walk stops after 20,000 rows and hands back a link to continue.
 - `get_events` gives `total` as a lower bound past that budget.
 - An unpaginated CSV download returns one budget's worth, not everything.
 - A rollback deletes all but the newest 10,000 entries.
@@ -350,8 +354,8 @@ settled here.
 
 ## Open
 
-1. **Whether one connection carries the reads on NFS and on Linux.** On a local macOS disk it
-   does; see [The measurement so far](#the-measurement-so-far). The same run on the other two
+1. **Whether one connection carries the reads on NFS.** On a local macOS disk and in a Linux
+   container it does; see [The measurement so far](#the-measurement-so-far). The same run on NFS
    closes step 2.
 2. **Whether `snapshot.json` should go.** It exists to serve something while the first sync runs.
    If that sync takes about a second on a large cluster, the file and `storage.snapshot` can be
