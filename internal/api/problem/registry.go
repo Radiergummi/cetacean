@@ -227,15 +227,19 @@ var registry = map[string]Def{
 	},
 
 	// ── FLT: filter expressions ───────────────────────────────────────
-	"FLT001": {Code: "FLT001", Title: "Filter Expression Too Long", Status: http.StatusBadRequest,
-		Description: "The filter expression exceeds the maximum allowed length.",
-		Suggestion:  "Shorten the filter expression."},
+	"FLT001": {
+		Code:        "FLT001",
+		Title:       "Filter Expression Too Long",
+		Status:      http.StatusBadRequest,
+		Description: "The query or filter expression exceeds the maximum allowed length, or the query holds too many conditions or nests its parentheses too deeply.",
+		Suggestion:  "Shorten the query or the filter expression, or split it over several requests.",
+	},
 	"FLT002": {
 		Code:        "FLT002",
 		Title:       "Invalid Filter Expression",
 		Status:      http.StatusBadRequest,
-		Description: "The filter expression could not be compiled, names a field the resource does not have, or compares values of different types.",
-		Suggestion:  "Check the expression syntax and the filter fields documented for this resource type. Filters use the expr-lang expression language.",
+		Description: "The query or filter expression could not be read, names a field the resource does not have, or gives a field an operator or a value of the wrong type.",
+		Suggestion:  "Check the syntax and the fields documented for this resource type. A query uses the AIP-160 filter language, and its refusal names the characters at fault; a filter uses the expr-lang expression language.",
 	},
 	"FLT003": {Code: "FLT003", Title: "Filter Evaluation Error", Status: http.StatusBadRequest,
 		Description: "The filter expression compiled but failed during evaluation.",
@@ -244,8 +248,8 @@ var registry = map[string]Def{
 		Code:        "FLT004",
 		Title:       "Filter Too Expensive",
 		Status:      http.StatusBadRequest,
-		Description: "The filter expression was too expensive to evaluate over the list.",
-		Suggestion:  "Compare fields of the resource instead of building large collections in the expression.",
+		Description: "The query or filter expression was too expensive to evaluate over the list.",
+		Suggestion:  "Use fewer conditions, or compare fields of the resource instead of building large collections in the expression.",
 	},
 
 	// ── SEA: search ───────────────────────────────────────────────────
@@ -868,18 +872,22 @@ var registry = map[string]Def{
 // Write writes an RFC 9457 problem details response for a well-known error
 // code; an unknown one is a 500 carrying the detail.
 func Write(w http.ResponseWriter, r *http.Request, code string, detail string) {
+	WriteDetail(w, r, code, Detail{Detail: detail})
+}
+
+// WriteDetail is Write for a problem that says more than its detail; the type,
+// title and status are the code's.
+func WriteDetail(w http.ResponseWriter, r *http.Request, code string, p Detail) {
 	def, ok := registry[code]
 	if !ok {
-		WriteStatus(w, r, http.StatusInternalServerError, detail)
+		WriteStatus(w, r, http.StatusInternalServerError, p.Detail)
 		return
 	}
 
-	WriteTyped(w, r, Detail{
-		Type:   reqctx.AbsPath(r.Context(), "/api/errors/"+code),
-		Title:  def.Title,
-		Status: def.Status,
-		Detail: detail,
-	})
+	p.Type = reqctx.AbsPath(r.Context(), "/api/errors/"+code)
+	p.Title = def.Title
+	p.Status = def.Status
+	WriteTyped(w, r, p)
 }
 
 func sortedCodes() []string {

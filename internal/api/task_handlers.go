@@ -48,6 +48,7 @@ func (h *Handlers) HandleListTasks(w http.ResponseWriter, r *http.Request) {
 		list:         h.cache.ListTasks,
 		aclName:      func(t swarm.Task) string { return t.ID },
 		filterEnv:    filter.Tasks,
+		fields:       cluster.TaskFields(h.cache, h.readChecker(r)),
 		sortKeys: map[string]func(swarm.Task) string{
 			"state":   func(t swarm.Task) string { return taskStateSortKey(t.Status.State) },
 			"service": func(t swarm.Task) string { return t.ServiceID },

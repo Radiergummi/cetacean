@@ -62,6 +62,11 @@ func (h *Handlers) feedListHandler(
 			return
 		}
 
+		if input, err := listQuery(r); input != "" || err != nil {
+			problem.Write(w, r, "API016", "feeds do not take query yet")
+			return
+		}
+
 		entries, beforeID, limit, ok := h.queryHistoryFeed(
 			w,
 			r,
@@ -643,7 +648,7 @@ var searchFeedParams = []string{"q"}
 
 // listCSVParams names what a list endpoint reads. The CSV comes off the list
 // its JSON handler prepared, so the alternate link has to carry them.
-var listCSVParams = []string{"search", "filter", "sort", "dir", "limit", "offset"}
+var listCSVParams = []string{"query", "search", "filter", "sort", "dir", "limit", "offset"}
 
 // historyFeedParams names what /history's feeds read beyond the pagination
 // pair.

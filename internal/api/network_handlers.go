@@ -54,6 +54,7 @@ func (h *Handlers) HandleListNetworks(w http.ResponseWriter, r *http.Request) {
 		aclName:      func(n network.Summary) string { return n.Name },
 		searchName:   func(n network.Summary) string { return n.Name },
 		filterEnv:    filter.Networks,
+		fields:       cluster.NetworkFields(),
 		sortKeys: map[string]func(network.Summary) string{
 			"name":   func(n network.Summary) string { return n.Name },
 			"driver": func(n network.Summary) string { return n.Driver },

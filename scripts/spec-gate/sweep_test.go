@@ -109,6 +109,8 @@ func TestCitationREMatchesAnUnnumberedSpecification(t *testing.T) {
 		"OAuth 2.1 authorization server": "OAUTH21",
 		"per OAuth 2.1 Section 2.3.1":    "OAUTH21",
 		"RFC 7636":                       "RFC7636",
+		"the filter syntax of AIP-160":   "AIP160",
+		"AIP 160 says":                   "AIP160",
 	}
 
 	for input, want := range cases {

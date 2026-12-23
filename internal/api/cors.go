@@ -38,6 +38,7 @@ var exposedHeaders = strings.Join([]string{
 	"Accept-Ranges",
 	"Content-Range",
 	"Content-Disposition",
+	"Deprecation",
 	"Location",
 	"Preference-Applied",
 	"Retry-After",

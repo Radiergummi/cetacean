@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `?query=` filters every resource list, as JSON and CSV, by field and by text, such as `stack:webshop -state:running`; a refused query says which characters are wrong
+- `GET /api/filters` lists the fields `?query=` takes on each resource list, with their types and values
 - The dashboard, `/-/health`, and Prometheus report which Docker lists were last verified. History shows when the current observation interval began.
 - `compose.observer.yaml` runs a local read-only dashboard with `tecnativa/docker-socket-proxy`.
 - The MCP `get_logs` tool takes `wait`, blocking until a matching line is logged, so an agent can wait for a job or deploy in one call
@@ -19,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 - The History, the feeds, the CSV export and MCP `get_events` say what a change did: a task failing and why, a node going down or being drained, a rollback, a scale, an image change
 - A task's `state` change in the History carries `at`, when Docker says it happened, which is earlier than the entry for a failure found late
+
+### Deprecated
+- `?filter=` on resource lists: use `?query=`, which takes the same fields
+- `?search=` on resource lists: use `?query=` with the same words
 
 ### Changed
 - Snapshots and timeline databases now live in `swarm-<id>/` under the data directory. **Upgrades start with fresh history.** Cetacean keeps old files but can't verify which Swarm they belong to.

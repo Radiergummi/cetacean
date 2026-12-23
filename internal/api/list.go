@@ -10,10 +10,11 @@ import (
 	"github.com/radiergummi/cetacean/internal/auth"
 	"github.com/radiergummi/cetacean/internal/cluster"
 	"github.com/radiergummi/cetacean/internal/filter"
+	"github.com/radiergummi/cetacean/internal/query"
 )
 
 // listSpec describes a resource list endpoint. The generic helpers handleList
-// and prepareList use it to drive the standard filter → search → expr-filter →
+// and prepareList use it to drive the standard filter → search → query → expr-filter →
 // sort → paginate → respond pipeline.
 type listSpec[T any] struct {
 	resourceType string                                        // for setAllowList / Allow header
@@ -21,6 +22,7 @@ type listSpec[T any] struct {
 	list         func() []T                                    // cache list method
 	aclName      func(T) string                                // maps item → its ACL name; resourceType supplies the type
 	searchName   func(T) string                                // nil = no search support
+	fields       query.Set[T]                                  // cluster.NodeFields(), …; what ?query= may name
 	filterEnv    filter.Env[T]                                 // filter.Nodes, filter.Tasks, …
 	sortKeys     map[string]func(T) string                     // sort field accessors
 	extraSorts   []string                                      // sort keys the handler applies itself
@@ -32,9 +34,13 @@ type listSpec[T any] struct {
 	csv          func(http.ResponseWriter, *http.Request, []T) // writes a CSV whose columns a Row can't carry
 }
 
+// deprecatedListParams still narrow a list as they always did; query replaces
+// both.
+var deprecatedListParams = []string{"filter", "search"}
+
 // listNotModified answers a matching conditional request with 304, and reports
 // whether it did. The 304 carries the ETag, the validators' Vary and Allow, but
-// not Link or Content-Range: those need the totals the 304 exists to skip, and
+// not a page's Link or Content-Range: those need the totals the 304 exists to skip, and
 // RFC 9110 §15.4.5 asks for neither.
 func listNotModified[T any](
 	h *Handlers,
@@ -56,6 +62,7 @@ func listNotModified[T any](
 
 	h.setAllowList(w, r, spec.resourceType)
 	writeLinkTemplate(w, r, spec.linkTemplate)
+	markDeprecated(w, r, deprecatedListParams...)
 	w.Header().Set("Accept-Ranges", "items")
 	writeNotModified(w, tagged)
 
@@ -165,9 +172,9 @@ func writeListPage[T, U any](
 	)
 }
 
-// prepareList runs steps 1–7 of the list pipeline (allow header, cache fetch,
-// ACL filter, optional prepare, search, expr filter, pagination parse, sort)
-// and returns the sorted items plus pagination params. Returns false if an
+// prepareList runs steps 1–8 of the list pipeline (allow header, cache fetch,
+// ACL filter, optional prepare, search, query, expr filter, pagination parse,
+// sort) and returns the sorted items plus pagination params. Returns false if an
 // error response was already written.
 func prepareList[T any](
 	h *Handlers,
@@ -177,6 +184,7 @@ func prepareList[T any](
 	sel cluster.VersionSelection,
 ) ([]T, cluster.VersionView, PageParams, bool) {
 	h.setAllowList(w, r, spec.resourceType)
+	markDeprecated(w, r, deprecatedListParams...)
 	items := spec.list()
 
 	if spec.prepare != nil {
@@ -206,7 +214,17 @@ func prepareList[T any](
 		items = searchFilter(items, r.URL.Query().Get("search"), spec.searchName)
 	}
 
+	input, err := listQuery(r)
+	if err != nil {
+		writeQueryError(w, r, err)
+		return nil, versions, PageParams{}, false
+	}
+
 	var ok bool
+	if items, ok = queryFilter(items, input, spec.fields, w, r); !ok {
+		return nil, versions, PageParams{}, false
+	}
+
 	if items, ok = exprFilter(items, r.URL.Query().Get("filter"), spec.filterEnv, w, r); !ok {
 		return nil, versions, PageParams{}, false
 	}

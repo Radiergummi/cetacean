@@ -204,7 +204,7 @@ formats don't serve: a person pasting the cluster into a spreadsheet.
 
 ```bash
 curl -o services.csv http://localhost:9000/services.csv
-curl -H 'Accept: text/csv' 'http://localhost:9000/tasks?filter=state == "failed"'
+curl -H 'Accept: text/csv' 'http://localhost:9000/tasks?query=state:failed'
 ```
 
 Responses carry `Content-Type: text/csv; charset=utf-8; header=present` and an
@@ -248,7 +248,7 @@ Docker object is what the JSON representation is for.
 
 ### Pagination differs
 
-`search`, `filter`, `sort` and [authorization][authorization] filtering apply exactly as they do to the JSON. Paging
+`query`, `search`, `filter`, `sort` and [authorization][authorization] filtering apply exactly as they do to the JSON. Paging
 does not: a CSV request that names no page renders **every** row, where the JSON would return the first 50. An export
 truncated at a default carries nothing inside the file to say it was truncated, and the `Link` header that says so for
 JSON isn't something a downloaded file keeps.
@@ -328,6 +328,143 @@ as `status`; the other platforms are unaffected.
 `sbom` and `dockerfile` take a `platform` parameter, such as `linux/arm64`, needed when there is more than one
 platform to choose from. Their errors are [`ATT001`](api/errors#ATT001) to [`ATT008`](api/errors#ATT008).
 
+## Filtering
+
+Every resource list takes `query`, written in the filter syntax of Google's APIs,
+[AIP-160](https://google.aip.dev/160). The JSON and the [CSV](#spreadsheets) read it the same way.
+
+```text
+stack:webshop -state:running                      tasks in webshop that aren't running
+(state:failed OR state:rejected) exit_code>0      failed or rejected, with a non-zero exit
+image:"nginx:1.25" web                            the image holds "nginx:1.25", the name holds "web"
+```
+
+```http tab
+GET /tasks?query=stack:webshop+-state:running HTTP/1.1
+
+GET /nodes?query=role:manager+state:ready HTTP/1.1
+
+GET /stacks?query=services%3E5 HTTP/1.1
+```
+
+```bash tab
+curl -G http://localhost:9000/tasks --data-urlencode 'query=stack:webshop -state:running'
+curl -G http://localhost:9000/nodes --data-urlencode 'query=role:manager state:ready'
+curl -G http://localhost:9000/stacks --data-urlencode 'query=services>5'
+```
+
+A query sees only what your [grants][authorization] let you read. A list's [feeds](#feeds) don't take `query` yet and
+refuse it with `400` ([`API016`](api/errors#API016)).
+
+### Writing a query
+
+- **Conditions** are a field, an operator and a value: `state:failed`, `exit_code > 0`. Spaces around the operator
+  are optional.
+- **Bare words** search the text that names a resource. Every one must match, and a quoted string is one phrase.
+- **AND, OR and NOT** are upper case; in lower case they're words. Conditions next to each other must all
+  hold, as with `AND`, and `-` in front of one negates it like `NOT`.
+- **OR binds tighter than AND**: `a b OR c` means `a AND (b OR c)`. Parentheses make either reading plain.
+- **Quotes**, single or double, go around a value holding a space, a colon, or any of `. ( ) , = < > !`. A dotted
+  value such as `1.25` needs none. A backslash inside quotes makes the next character literal.
+- **Case is ignored** in every comparison of text, including a field's fixed values.
+
+### Operators
+
+What an operator means depends on the field's type:
+
+| Type | `:` | `=` and `!=` | `<` `<=` `>` `>=` |
+|---|---|---|---|
+| text | contains; an unquoted `*` at either end is a wildcard, and `*` alone means not empty | equal; `*` at either end is a wildcard | refused |
+| keyword, one of a fixed set | equal | equal | refused |
+| number | equal | equal | compared |
+| time | refused | equal | compared |
+| boolean, `true` or `false` | equal | equal | refused |
+| list | has this member; `*` means not empty | refused | refused |
+| map | has this key; `*` means not empty | refused; compare one entry instead | refused |
+| reference | the name matches as text does, or the ID is equal; `*` alone means not empty | the name or ID is equal | refused |
+
+A number is a whole number. A time is a date such as `2026-11-01`, read as midnight UTC, or a quoted
+[RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) timestamp.
+
+`label` is a map, and everything after its first dot is the key, so a Docker label needs no quotes:
+
+| Query | Matches |
+|---|---|
+| `label:traefik.enable` | the label is set |
+| `label.traefik.enable:*` | the same |
+| `label.traefik.enable = true` | its value is `true` |
+| `label.traefik.http.routers.web.rule:example` | its value contains `example` |
+| `label.tier != front` | the label is set to something else |
+| `-label.tier = front` | the label is set to something else, or not set |
+
+### Fields
+
+| List | Fields |
+|---|---|
+| Nodes | `id`, `name`, `state`, `role`, `availability`, `label` |
+| Services | `id`, `name`, `image`, `mode`, `stack`, `state`, `label` |
+| Tasks | `id`, `name`, `state`, `desired_state`, `image`, `exit_code`, `error`, `service`, `node`, `slot`, `stack`, `label`, `active` |
+| Stacks | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` |
+| Configs, secrets | `id`, `name`, `stack`, `label`, `created`, `updated` |
+| Networks | `id`, `name`, `driver`, `scope`, `stack`, `label` |
+| Volumes | `name`, `driver`, `scope`, `stack`, `label` |
+| Ports | `published`, `target`, `protocol`, `mode`, `service`, `stack`, `nodes` |
+
+- `state` on a service is the state the dashboard shows: `running`, `flapping`, `pending`, `failed`, `updating` or
+  `completed`.
+- `service` and `node` are references, so `service:web` and the full ID both work. A service or node you can't
+  read matches by ID only.
+- `name` on a task is `<service>.<slot>`, and `label` its container labels.
+- `exit_code` is `0` until the task ends, so `exit_code>0` selects the tasks that exited with an error.
+- `active` is false for a task that is meant to be shut down and has ended.
+- A stack's fields other than `name` are counts, as is `nodes` on a port.
+
+`GET /api/filters` serves the same list for programs: each resource list with its fields, their types and
+descriptions, and the values a keyword takes. It needs no authentication.
+
+A bare word matches the name on every list: the hostname for a node, `<service>.<slot>` for a task, and the service
+publishing it for a port.
+
+### Refused queries
+
+A query that can't be read is refused with `400`, never answered with an empty list:
+
+| Code | When |
+|---|---|
+| [`FLT001`](api/errors#FLT001) | It holds more than 1,000 characters, 50 conditions, or 10 levels of parentheses |
+| [`FLT002`](api/errors#FLT002) | It doesn't parse, names a field the list doesn't have, uses an operator or a value the field's type doesn't take, calls a function, or `query` is given twice or isn't percent-encoded |
+| [`FLT004`](api/errors#FLT004) | It takes too long to evaluate over the whole list |
+
+The problem says where: `parameter` names the parameter, and `offset` and `length` the characters at fault, counted
+in Unicode code points from 0.
+
+```json
+{
+  "type": "/api/errors/FLT002",
+  "title": "Invalid Filter Expression",
+  "status": 400,
+  "detail": "no field \"staet\" here; did you mean \"state\"?",
+  "parameter": "query",
+  "offset": 0,
+  "length": 5
+}
+```
+
+### Differences from AIP-160
+
+The [grammar](https://google.aip.dev/assets/misc/ebnf-filtering.txt) is AIP-160's, unchanged. Where the standard
+leaves a choice, or Cetacean makes a different one:
+
+- Text can't be ordered with `<` or `>`.
+- Keyword values match in any case.
+- Numbers have no fraction or exponent, and no field is a duration.
+- No function is defined.
+- `:*` means present on text, lists, maps, and references only; other fields always have a value.
+- `:` takes wildcards too: `name:web*` starts with `web`, as `name = web*` does. In quotes, `name:"web*"` looks for the
+  asterisk, while `=` reads a wildcard there as well. A bare word takes none.
+- A key an item doesn't have isn't an error, and no comparison with it matches, not even `!=`.
+- One condition takes one value: write `state:failed OR state:rejected`, not `state:(failed OR rejected)`.
+
 ## Pagination
 
 List endpoints page by query parameter or by HTTP `Range` header.
@@ -340,8 +477,9 @@ List endpoints page by query parameter or by HTTP `Range` header.
 | `offset`  | int    | 0       | Starting position                                             |
 | `sort`    | string | none    | Sort field, varies by resource                                |
 | `dir`     | string | `asc`   | Sort direction: `asc` or `desc`                               |
-| `search`  | string | none    | Case-insensitive substring match on name                      |
-| `filter`  | string | none    | [expr-lang](https://expr-lang.org/) expression, max 512 chars |
+| `query`   | string | none    | A [filter](#filtering), max 1,000 characters                  |
+| `search`  | string | none    | [Deprecated](#deprecated-parameters); use `query`             |
+| `filter`  | string | none    | [Deprecated](#deprecated-parameters); use `query`             |
 
 A `limit` or `offset` that isn't a whole number in range, a `dir` other than `asc` or `desc`, or a `sort` the
 list doesn't offer is refused with `400` ([`API016`](api/errors#API016)). The same goes for a malformed
@@ -353,13 +491,13 @@ GET /services?limit=10&offset=20 HTTP/1.1
 
 GET /nodes?sort=hostname&dir=desc HTTP/1.1
 
-GET /configs?search=nginx HTTP/1.1
+GET /configs?query=nginx HTTP/1.1
 ```
 
 ```bash tab
 curl "http://localhost:9000/services?limit=10&offset=20"
 curl "http://localhost:9000/nodes?sort=hostname&dir=desc"
-curl "http://localhost:9000/configs?search=nginx"
+curl "http://localhost:9000/configs?query=nginx"
 ```
 
 ### Range header pagination
@@ -551,47 +689,6 @@ Swarm settings and plugin changes have no history entries, so they carry no acto
 | Secrets  | `name`, `created`, `updated`                 |
 | Networks | `name`, `driver`, `scope`, `addresses`       |
 | Volumes  | `name`, `driver`, `scope`                    |
-
-### Filter fields by resource
-
-Filter expressions use [expr-lang](https://expr-lang.org/) syntax and must evaluate to a boolean. Operators: `==`,
-`!=`, `<`, `>`, `<=`, `>=`, `contains`, `startsWith`, `endsWith`, `in`, `not in`, `&&`, `||`, `!`.
-
-| Resource | Fields                                                                                                                              |
-|----------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Nodes    | `id`, `name` (hostname), `state` (`ready`/`down`/`unknown`), `role` (`manager`/`worker`), `availability` (`active`/`pause`/`drain`) |
-| Services | `id`, `name`, `image`, `mode` (`replicated`/`global`/`replicated-job`/`global-job`), `stack`                                        |
-| Tasks    | `id`, `state`, `desired_state`, `image`, `exit_code` (int), `error`, `service` (ID), `node` (ID), `slot` (int)                      |
-| Stacks   | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` (all counts)                                                        |
-| Configs  | `id`, `name`                                                                                                                        |
-| Secrets  | `id`, `name`                                                                                                                        |
-| Networks | `id`, `name`, `driver`, `scope` (`swarm`/`local`)                                                                                   |
-| Volumes  | `name`, `driver`, `scope`                                                                                                           |
-| Ports    | `published` (int), `target` (int), `protocol`, `mode` (`ingress`/`host`), `service` (name), `stack`, `nodes` (count, 0 for ingress) |
-
-Task `state` takes the Docker task states: `new`, `allocated`, `pending`, `assigned`, `accepted`, `preparing`,
-`ready`, `starting`, `running`, `complete`, `shutdown`, `failed`, `rejected`, `remove`, `orphaned`. `exit_code` is
-a number, `0` until the task reaches a terminal state, so `exit_code > 0` selects the tasks that exited with an error.
-A task that exited cleanly needs its state as well: `state == "complete" && exit_code == 0`.
-
-An expression that names a field the resource doesn't have, such as the typo `staet == "failed"`, or compares
-values of different types, such as `exit_code != "0"`, is refused with `400 FLT002`. An expression that takes too
-long to evaluate over the whole list, builds a string longer than 1 MiB, or runs a costly pattern over a long string
-is refused with `400 FLT004`.
-
-```http tab
-GET /nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22 HTTP/1.1
-
-GET /tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22 HTTP/1.1
-
-GET /stacks?filter=services+>+5 HTTP/1.1
-```
-
-```bash tab
-curl "http://localhost:9000/nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22"
-curl "http://localhost:9000/tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22"
-curl "http://localhost:9000/stacks?filter=services+>+5"
-```
 
 ## Annotations
 
@@ -1142,7 +1239,7 @@ A caller is the signed-in identity, or the client address under the `none` auth 
 | [Container exec](#container-exec) | `/exec`, `/exec/{sid}`, `/tasks/{id}/exec` |
 | Metrics | `/metrics`, `/metrics/status`, `/metrics/labels`, `/metrics/labels/{name}` |
 | Documentation | `/api`, `/api/openapi.yaml`, `/api/asyncapi`, `/api/asyncapi.yaml`, `/api/context.jsonld`, `/api/errors`, `/api/errors/{code}` |
-| Discovery | `/.well-known/api-catalog`, `/opensearch.xml` |
+| Discovery | `/.well-known/api-catalog`, `/opensearch.xml`, `/api/filters` |
 | Identity | `/auth/whoami`, plus `/auth/login` and `/auth/callback` in OIDC mode |
 | Meta | `/-/health`, `/-/ready`, `/-/metrics`, `/-/licenses`, `/-/licenses/texts/{id}`, `/-/notices`, `/-/sbom.cdx`, `/-/docker-latest-version` |
 
@@ -1175,7 +1272,7 @@ whenever there is nothing to report, including when [`server.image_check`](confi
 `GET /configs` and `GET /secrets` list, by default, the newest version of each group of
 [versions](dashboard#versions) and every older one a service's current spec still uses; `?versions=all` lists
 every version, and `?versionsOf={id}` only those grouped with that ID, newest first unless `sort` orders them
-otherwise. A `search` or `filter` matches every version, and a CSV export holds every version with `version of`,
+otherwise. A `query`, `search` or `filter` matches every version, and a CSV export holds every version with `version of`,
 `newest` and `used by` columns, both unless `?versions=newest` says otherwise; a config or secret with no other
 version is its own newest. Any other `versions` value answers `400`
 ([`API016`](api/errors#API016)). The total, the pagination links and the ETag follow what is listed.
@@ -1415,6 +1512,61 @@ The web API's own authorization metadata needs [`oauth.api_tokens`][oauth.api_to
 
 URIs are absolute—set [`server.public_url`][server.public_url] behind a reverse proxy.
 
+## Deprecated parameters
+
+These query parameters still work as they always did, for at least two more minor releases. A response to a request
+that used one carries a `Deprecation` header and a `Link` with `rel="deprecation"` pointing here.
+
+| Parameter | On | Use instead |
+|---|---|---|
+| `search` | Resource lists | The same words in [`query`](#filtering): `?search=web` becomes `?query=web`; quote the text if it holds a space or punctuation |
+| `filter` | Resource lists | The same fields in [`query`](#filtering): `?filter=state == "failed" && exit_code > 0` becomes `?query=state:failed exit_code>0` |
+
+Given together with `query`, each narrows the list further.
+
+In `query`, `service` and `node` on tasks match a name as well as an ID, where `filter` compares the ID.
+
+### Filter fields by resource
+
+Filter expressions use [expr-lang](https://expr-lang.org/) syntax and must evaluate to a boolean. Operators: `==`,
+`!=`, `<`, `>`, `<=`, `>=`, `contains`, `startsWith`, `endsWith`, `in`, `not in`, `&&`, `||`, `!`.
+
+| Resource | Fields                                                                                                                              |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Nodes    | `id`, `name` (hostname), `state` (`ready`/`down`/`unknown`), `role` (`manager`/`worker`), `availability` (`active`/`pause`/`drain`) |
+| Services | `id`, `name`, `image`, `mode` (`replicated`/`global`/`replicated-job`/`global-job`), `stack`                                        |
+| Tasks    | `id`, `state`, `desired_state`, `image`, `exit_code` (int), `error`, `service` (ID), `node` (ID), `slot` (int)                      |
+| Stacks   | `name`, `services`, `configs`, `secrets`, `networks`, `volumes` (all counts)                                                        |
+| Configs  | `id`, `name`                                                                                                                        |
+| Secrets  | `id`, `name`                                                                                                                        |
+| Networks | `id`, `name`, `driver`, `scope` (`swarm`/`local`)                                                                                   |
+| Volumes  | `name`, `driver`, `scope`                                                                                                           |
+| Ports    | `published` (int), `target` (int), `protocol`, `mode` (`ingress`/`host`), `service` (name), `stack`, `nodes` (count, 0 for ingress) |
+
+Task `state` takes the Docker task states: `new`, `allocated`, `pending`, `assigned`, `accepted`, `preparing`,
+`ready`, `starting`, `running`, `complete`, `shutdown`, `failed`, `rejected`, `remove`, `orphaned`. `exit_code` is
+a number, `0` until the task reaches a terminal state, so `exit_code > 0` selects the tasks that exited with an error.
+A task that exited cleanly needs its state as well: `state == "complete" && exit_code == 0`.
+
+An expression that names a field the resource doesn't have, such as the typo `staet == "failed"`, or compares
+values of different types, such as `exit_code != "0"`, is refused with `400 FLT002`. An expression that takes too
+long to evaluate over the whole list, builds a string longer than 1 MiB, or runs a costly pattern over a long string
+is refused with `400 FLT004`.
+
+```http tab
+GET /nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22 HTTP/1.1
+
+GET /tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22 HTTP/1.1
+
+GET /stacks?filter=services+>+5 HTTP/1.1
+```
+
+```bash tab
+curl "http://localhost:9000/nodes?filter=role+%3D%3D+%22manager%22+%26%26+state+%3D%3D+%22ready%22"
+curl "http://localhost:9000/tasks?filter=state+%3D%3D+%22failed%22+%7C%7C+error+!%3D+%22%22"
+curl "http://localhost:9000/stacks?filter=services+>+5"
+```
+
 ## Compatibility
 
 Cetacean follows [semantic versioning](https://semver.org/) from 1.0 onward. A change is breaking when a client that
@@ -1430,7 +1582,7 @@ the changelog marks each one **Breaking**.
   `/api/context.jsonld` defines.
 - **Errors:** every problem code and the status it answers with, as the [error reference](api/errors) lists them.
 - **Pagination, filtering and sorting:** the query parameters, `Link` relations, `Range: items=` and
-  `Content-Range`, the `?filter=` grammar and its fields, and the `?sort=` fields.
+  `Content-Range`, the `?query=` grammar and its fields, and the `?sort=` fields.
 - **Feeds and spreadsheets:** which endpoints serve them, and CSV column names and order.
 - **Event streams:** event names, payload shapes, `Last-Event-ID` replay and the `sync` and `full_sync` events, as
   `/api/asyncapi` describes them.
@@ -1469,6 +1621,8 @@ it.
   header ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)) once the removal date is known, and
   `Link: <…>; rel="deprecation"` pointing at the changelog entry. The OpenAPI spec marks them `deprecated: true`.
   Once removed, a route answers `410 Gone` with code `API012`.
+- **Query parameters** still work, and a response to a request that used one carries the same `Deprecation` header and
+  a link to [Deprecated parameters](#deprecated-parameters).
 - **MCP tools** say so in the first sentence of their description and in
   `_meta["io.cetacean/deprecated"]`, which names the release and the replacement:
   `{"since": "1.3.0", "replacement": "find"}`. A deprecated argument is still accepted, and documented as such.

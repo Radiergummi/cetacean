@@ -22,6 +22,7 @@ func (h *Handlers) HandleListNodes(w http.ResponseWriter, r *http.Request) {
 		aclName:      cluster.NodeACLName,
 		searchName:   func(n swarm.Node) string { return n.Description.Hostname },
 		filterEnv:    filter.Nodes,
+		fields:       cluster.NodeFields(),
 		sortKeys: map[string]func(swarm.Node) string{
 			"hostname":     func(n swarm.Node) string { return n.Description.Hostname },
 			"role":         func(n swarm.Node) string { return string(n.Spec.Role) },

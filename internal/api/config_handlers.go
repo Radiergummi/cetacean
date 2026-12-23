@@ -40,6 +40,7 @@ func (h *Handlers) HandleListConfigs(w http.ResponseWriter, r *http.Request) {
 		aclName:      configName,
 		searchName:   configName,
 		filterEnv:    filter.Configs,
+		fields:       cluster.ConfigFields(),
 		sortKeys: map[string]func(swarm.Config) string{
 			"name":    func(c swarm.Config) string { return c.Spec.Name },
 			"created": func(c swarm.Config) string { return c.CreatedAt.String() },

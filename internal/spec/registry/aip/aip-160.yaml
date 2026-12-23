@@ -1,0 +1,306 @@
+source: AIP-160
+title: Filtering
+revision: "2025-10-03"
+reviewed: 2026-12-22
+url:
+  - https://google.aip.dev/160
+  - https://google.aip.dev/assets/misc/ebnf-filtering.txt
+
+inventory:
+  from: >-
+    The "Guidance" section in full, one entry to a sentence or list item that
+    says must, should or may, plus the five items saying which value each type
+    of field expects, which "Validation" makes binding.
+  count: 37
+
+requirements:
+  - id: literals-may-consider-certain-fields
+    level: MAY
+    text: >-
+      However, a service may choose to only consider certain fields; if so, it
+      must document which fields it considers.
+    url: https://google.aip.dev/160#literals
+    mutants:
+      - file: internal/query/compile.go
+        replace: "return truthOf(s.freeText(item, word))"
+        with: "return truthOf(s.freeText(item, word) || word != \"\")"
+
+  - id: and-and-or
+    level: SHOULD
+    text: >-
+      Filtering implementations should provide the binary operators: AND —
+      true if a and b are true; OR — true if any of a, b, c are true.
+    url: https://google.aip.dev/160#logical-operators
+    mutants:
+      - file: internal/query/compile.go
+        replace: "start, stop, pick = isFalse, isTrue, maxTruth"
+        with: "start, stop, pick = isTrue, isFalse, minTruth"
+
+  - id: parentheses-are-not-required
+    level: SHOULD
+    text: >-
+      API documentation and examples should encourage the use of explicit
+      parentheses to avoid confusion, but should not require explicit
+      parentheses.
+    url: https://google.aip.dev/160#logical-operators
+
+  - id: unary-negation
+    level: SHOULD
+    text: >-
+      Filtering implementations should provide the unary operators NOT and -.
+    url: https://google.aip.dev/160#negation-operators
+    mutants:
+      - file: internal/query/compile.go
+        replace: "return isTrue - operand(item)"
+        with: "return operand(item)"
+
+  - id: both-negations
+    level: MUST
+    text: >-
+      These are used interchangeably, and a service that supports negation
+      must support both formats.
+    url: https://google.aip.dev/160#negation-operators
+    mutants:
+      - file: internal/query/parser.go
+        replace: "case start.kind == tokText && start.text[0] == '-':"
+        with: "case start.kind == tokText && start.text[0] == '~':"
+
+  - id: comparison-operators
+    level: SHOULD
+    text: >-
+      Filtering implementations should provide the binary comparison operators
+      =, !=, <, >, <=, and >= for string, numeric, timestamp, and duration
+      fields (but should not provide them for booleans or enums).
+    url: https://google.aip.dev/160#comparison-operators
+    deferred: >-
+      Numbers and times take all six. Text takes = and != only: ordering names
+      is refused rather than answered in an order nobody asked for, which the
+      design lists under its calls to check. Booleans and keywords take = and
+      != too, as the page's own example a = true does.
+
+  - id: enums-are-case-sensitive
+    level: MUST
+    text: >-
+      Enums expect the enum's string representation (case-sensitive).
+    url: https://google.aip.dev/160#comparison-operators
+    deferred: >-
+      Every comparison of text ignores case, keywords included, so that a
+      search box has one rule. A value outside the set is still refused.
+
+  - id: booleans-are-true-and-false
+    level: MUST
+    text: >-
+      Booleans expect true and false literal values.
+    url: https://google.aip.dev/160#comparison-operators
+    mutants:
+      - file: internal/query/compile.go
+        replace: "if arg != \"true\" && arg != \"false\" {"
+        with: "if arg == \"\" {"
+
+  - id: numbers-may-be-floats
+    level: MUST
+    text: >-
+      Numbers expect the standard integer or float representations. For
+      floats, exponents are supported (e.g. 2.997e9).
+    url: https://google.aip.dev/160#comparison-operators
+    deferred: >-
+      Every number field is a whole number — a port, a count, an exit code —
+      so a value with a fraction or an exponent is refused as one the field
+      cannot hold.
+
+  - id: durations
+    level: MUST
+    text: >-
+      Durations expect a numeric representation followed by an s suffix (for
+      seconds). Examples: 20s, 1.2s.
+    url: https://google.aip.dev/160#comparison-operators
+    deferred: >-
+      No field is a duration, so a duration is refused wherever it is given.
+
+  - id: timestamps
+    level: MUST
+    text: >-
+      Timestamps expect an RFC-3339 formatted string (e.g.
+      2012-04-21T11:30:00-04:00). UTC offsets are supported.
+    url: https://google.aip.dev/160#comparison-operators
+
+  - id: wildcards
+    level: SHOULD
+    text: >-
+      Additionally, when comparing strings for equality, services should
+      support wildcards using the * character; for example, a = "*.foo" is
+      true if a ends with ".foo".
+    url: https://google.aip.dev/160#comparison-operators
+    mutants:
+      - file: internal/query/compile.go
+        replace: "return strings.HasSuffix(s, rest)"
+        with: "return strings.Contains(s, rest)"
+      - file: internal/query/compile.go
+        replace: "return strings.HasPrefix(s, rest)"
+        with: "return strings.Contains(s, rest)"
+
+  - id: field-names-on-the-left
+    level: MUST
+    text: >-
+      Unlike in most programming languages, field names must appear on the
+      left-hand side of a comparison operator; the right-hand side only
+      accepts literals and logical operators.
+    url: https://google.aip.dev/160#comparison-operators
+
+  - id: traversal
+    level: SHOULD
+    text: >-
+      Filtering implementations should provide the . operator, which indicates
+      traversal through a message, map, or struct.
+    url: https://google.aip.dev/160#traversal-operator
+    deferred: >-
+      A dot reaches the keys of a map. Every other field is flat, so there is
+      no message to traverse and a path into one names no field.
+
+  - id: undefined-fields-are-refused
+    level: SHOULD
+    text: >-
+      If a user attempts to traverse to a field that is not defined on the
+      message, the service should return an error with INVALID_ARGUMENT.
+    url: https://google.aip.dev/160#traversal-operator
+    mutants:
+      - file: internal/query/compile.go
+        replace: "if !ok || len(n.Member) > 1 && field.Kind != Map {"
+        with: "if !ok {"
+
+  - id: undefined-map-keys
+    level: MAY
+    text: >-
+      A service may permit traversal to undefined keys on maps and structs,
+      and should document how it behaves in this situation.
+    url: https://google.aip.dev/160#traversal-operator
+
+  - id: unset-traversal-is-skipped
+    level: SHOULD
+    text: >-
+      When evaluating an expression involving a traversal, if any
+      non-primitive field in the chain is not set on the entry being
+      evaluated, the entry should be skipped i.e. not match the filter
+      expression. This applies even when the comparison is a !=, which would
+      imply matching on empty values.
+    url: https://google.aip.dev/160#traversal-operator
+    mutants:
+      - file: internal/query/compile.go
+        replace: "return hasKey(v.entries, key) && !test(v)"
+        with: "return (key != \"\" || hasKey(v.entries, key)) && !test(v)"
+
+  - id: no-traversal-through-a-list
+    level: MUST
+    text: >-
+      The . operator must not be used to traverse through a repeated field or
+      list, except for specific use with the : operator.
+    url: https://google.aip.dev/160#traversal-operator
+
+  - id: has-operator
+    level: MUST
+    text: >-
+      Filtering implementations must provide the : operator, which means
+      "has". It is usable with collections (repeated fields or maps) as well
+      as messages, and behaves slightly differently in each case.
+    url: https://google.aip.dev/160#has-operator
+    mutants:
+      - file: internal/query/compile.go
+        replace: "return func(v Value) bool { return len(v.items) > 0 }, nil"
+        with: "return func(v Value) bool { return true }, nil"
+      - file: internal/query/compile.go
+        replace: "return func(v Value) bool { return len(v.entries) > 0 }"
+        with: "return func(v Value) bool { return true }"
+
+  - id: functions
+    level: MAY
+    text: >-
+      An API may define a function using the call(arg...) syntax, and must
+      document any specific functions it supports.
+    url: https://google.aip.dev/160#functions
+    deferred: >-
+      No function is declared. The syntax is parsed, so a call is refused as
+      an unknown function rather than as a syntax error.
+
+  - id: limitations
+    level: MAY
+    text: >-
+      A service may specify further structure or limitations for filter
+      queries, above what is defined here.
+    url: https://google.aip.dev/160#limitations
+    mutants:
+      - file: internal/query/parser.go
+        replace: "if len(runes) > MaxLength {"
+        with: "if len(runes) > 2*MaxLength {"
+      - file: internal/query/parser.go
+        replace: "if p.conditions > MaxConditions {"
+        with: "if p.conditions > 2*MaxConditions {"
+      - file: internal/query/parser.go
+        replace: "if p.depth > MaxDepth {"
+        with: "if p.depth > 2*MaxDepth {"
+
+  - id: invalid-filters-are-refused
+    level: SHOULD
+    text: >-
+      If a non-compliant or schematically invalid filter string is specified,
+      the API should error with INVALID_ARGUMENT.
+    url: https://google.aip.dev/160#validation
+
+  - id: fields-must-exist
+    level: MUST
+    text: >-
+      Fields referenced in the filter must exist on the filtered schema
+    url: https://google.aip.dev/160#validation
+
+  - id: values-must-align-to-the-type
+    level: MUST
+    text: >-
+      Field values provided in the filter must align to the type of the field
+    url: https://google.aip.dev/160#validation
+
+  - id: bounded-values-must-be-in-the-set
+    level: MUST
+    text: >-
+      Field values for bounded data types e.g. enum provided in the filter
+      must be a valid value in the set
+    url: https://google.aip.dev/160#validation
+    mutants:
+      - file: internal/query/compile.go
+        replace: "if !containsText(f.Values, arg) {"
+        with: "if arg == \"\" {"
+
+  - id: standardized-values-must-conform
+    level: MUST
+    text: >-
+      Field values for standardized types e.g. Timestamp must conform to the
+      documented standard (see Comparison Operators for a list of such types)
+    url: https://google.aip.dev/160#validation
+
+dismissed:
+  filtering-is-optional: >-
+    A MAY about offering filtering at all.
+  follow-the-common-specification: >-
+    A SHOULD pointing at the rest of the page, which the requirements above
+    cover one by one.
+  one-filtering-field: >-
+    A SHOULD about a protobuf request message. The parameter is query, because
+    filter already carries the expression language this one replaces.
+  literals-match-anywhere: >-
+    A SHOULD the next sentence qualifies: a bare word is matched against the
+    name, which literals-may-consider-certain-fields covers.
+  new-fields-judiciously: >-
+    Advice about adding fields over time, not a behaviour.
+  traversal-uses-resource-field-names: >-
+    Binds the names of a protobuf message's fields. A field here is one GET
+    /api/filters lists, and any other name is refused.
+  implicit-fields-are-functions: >-
+    About fields a schema does not list. A derived field such as active is
+    listed by GET /api/filters like every other, so none is implicit.
+  a-subset-of-fields-may-traverse: >-
+    A MAY permitting what the traversal requirement above already records.
+  camel-case-conversion: >-
+    A MAY. Field names have one spelling, and a near miss names it.
+  limitations-are-documented: >-
+    Binds the documentation. docs/api.md states the limits.
+  relaxed-validation-is-documented: >-
+    Binds the documentation. docs/api.md states that case is ignored and that
+    a time may be a bare date.

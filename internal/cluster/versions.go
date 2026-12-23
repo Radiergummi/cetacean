@@ -160,15 +160,15 @@ type VersionSelection struct {
 }
 
 // Narrowing is how a request narrows a config or secret listing. A free-text
-// search, a filter expression or a label filter can find an older version by
-// name, so it lists every version it matches; a stack, state, node or image
+// search, a query, a filter expression or a label filter can find an older
+// version by name, so it lists every version it matches; a stack, state, node or image
 // narrowing does not.
 type Narrowing struct {
-	Search, Filter, Label string
+	Search, Query, Filter, Label string
 }
 
 func (n Narrowing) findsOlderVersions() bool {
-	return n.Search != "" || n.Filter != "" || n.Label != ""
+	return n.Search != "" || n.Query != "" || n.Filter != "" || n.Label != ""
 }
 
 // ErrUnknownVersions is a versions value that is neither "newest" nor "all".

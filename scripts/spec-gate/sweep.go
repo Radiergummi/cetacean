@@ -15,7 +15,7 @@ import (
 // case. OAuth 2.1 has no number yet: it is an Internet-Draft, named by title.
 // Any other Internet-Draft is named by its draft name.
 var citationRE = regexp.MustCompile(
-	`(?i)\b(RFC[ -]?[0-9]{3,4}|SEP[ -]?[0-9]{3,4}|OAuth[ -]?2\.1|draft-ietf(?:-[a-z0-9]+)+)\b`,
+	`(?i)\b(RFC[ -]?[0-9]{3,4}|AIP[ -]?[0-9]{2,4}|SEP[ -]?[0-9]{3,4}|OAuth[ -]?2\.1|draft-ietf(?:-[a-z0-9]+)+)\b`,
 )
 
 // mechanismPrefixes are this mechanism's own files: the registry states each

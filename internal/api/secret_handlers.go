@@ -41,6 +41,7 @@ func (h *Handlers) HandleListSecrets(w http.ResponseWriter, r *http.Request) {
 		aclName:      secretName,
 		searchName:   secretName,
 		filterEnv:    filter.Secrets,
+		fields:       cluster.SecretFields(),
 		prepare:      cluster.RedactSecrets,
 		sortKeys: map[string]func(swarm.Secret) string{
 			"name":    func(s swarm.Secret) string { return s.Spec.Name },

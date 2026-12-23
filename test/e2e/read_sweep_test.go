@@ -1157,6 +1157,7 @@ var excusedReadRoutes = map[string]string{
 	"GET /api/context.jsonld":      "auth-exempt (/api*): serves the same response to every persona, no ACL involved",
 	"GET /api/errors":              "auth-exempt (/api*): serves the same response to every persona, no ACL involved",
 	"GET /api/errors/{code}":       "auth-exempt (/api*): serves the same response to every persona, no ACL involved",
+	"GET /api/filters":             "auth-exempt (/api*): serves the same response to every persona, no ACL involved",
 	"GET /api/scalar.js":           "auth-exempt (/api*): serves the same response to every persona, no ACL involved",
 	"GET /auth/whoami": "auth-exempt (/auth/*): echoes whatever identity the provider resolved for the " +
 		"caller rather than making an authorization decision; not part of the boundary this lane checks",

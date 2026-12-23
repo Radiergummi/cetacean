@@ -192,7 +192,7 @@ func TestCORSCoversTheAPIsOwnHeaders(t *testing.T) {
 	exposed := strings.Split(strings.ToLower(w.Header().Get("Access-Control-Expose-Headers")), ", ")
 	for _, header := range []string{
 		"accept-patch", "accept-ranges", "content-range", "content-disposition", "link-template",
-		"preference-applied", "revoked-grants", "www-authenticate",
+		"deprecation", "preference-applied", "revoked-grants", "www-authenticate",
 	} {
 		if !slices.Contains(exposed, header) {
 			t.Errorf("%q is not exposed (got %q)", header, exposed)

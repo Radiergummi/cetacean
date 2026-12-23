@@ -162,6 +162,7 @@ var excusedUncovered = map[string]string{
 	"GET /api/context.jsonld":             sweepGap,
 	"GET /api/errors":                     sweepGap,
 	"GET /api/errors/{code}":              sweepGap,
+	"GET /api/filters":                    sweepGap,
 	"GET /api/openapi.yaml":               sweepGap,
 	"GET /api/scalar.js":                  sweepGap,
 	"GET /auth/whoami":                    sweepGap,

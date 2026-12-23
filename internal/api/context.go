@@ -39,7 +39,10 @@ const jsonLDContextDoc = `{
     "steps": {"@container": "@list"},
     "transitions": {"@container": "@list"},
     "actor": "urn:cetacean:actor",
-    "transport": "urn:cetacean:transport"
+    "transport": "urn:cetacean:transport",
+    "parameter": "urn:cetacean:parameter",
+    "offset": "urn:cetacean:offset",
+    "length": "urn:cetacean:length"
   }
 }`
 
