@@ -10307,6 +10307,13 @@ components:
         to:
           type: string
           description: The value reached, as Docker spells it.
+        at:
+          type: string
+          format: date-time
+          description: >-
+            When Docker says the value was reached. Only a task's `state`
+            carries it. The entry's `timestamp` is when Cetacean saw the
+            change, which is later for a failure found by a poll or a sync.
     HistoryEntry:
       type: object
       properties:

@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 	"unicode/utf8"
 
 	"github.com/docker/docker/api/types/swarm"
@@ -412,5 +413,52 @@ func TestReplaceAll_FirstSyncRecordsNoFailures(t *testing.T) {
 
 	if entries := c.History().List(HistoryQuery{Limit: 10}); len(entries) != 0 {
 		t.Errorf("the first sync recorded %+v, want nothing", entries)
+	}
+}
+
+// An entry is stamped when Cetacean saw the change. Docker's own time for a
+// task's state rides on the transition, since a poll or a sync sees a
+// failure later than it happened.
+func TestTaskTransitions_CarryDockersTime(t *testing.T) {
+	failedAt := time.Date(2026, 12, 22, 9, 30, 0, 0, time.UTC)
+
+	failed := taskIn(swarm.TaskStateFailed, "task: non-zero exit (1)")
+	failed.Status.Timestamp = failedAt
+
+	transitions, _ := taskTransitions(taskIn(swarm.TaskStateRunning, ""), failed)
+	if len(transitions) != 1 || !transitions[0].At.Equal(failedAt) {
+		t.Fatalf("transitions = %+v, want the state change at %v", transitions, failedAt)
+	}
+
+	untimed, _ := taskTransitions(
+		taskIn(swarm.TaskStateRunning, ""), taskIn(swarm.TaskStateFailed, ""),
+	)
+	if len(untimed) != 1 || !untimed[0].At.IsZero() {
+		t.Errorf("transitions = %+v, want no time where Docker gave none", untimed)
+	}
+}
+
+func TestReplaceAll_AFoundFailureKeepsWhenItHappened(t *testing.T) {
+	c := New(nil)
+
+	running := taskIn(swarm.TaskStateRunning, "")
+	running.Version.Index = 1
+	c.ReplaceAll(FullSyncData{HasTasks: true, Tasks: []swarm.Task{running}})
+
+	failedAt := time.Now().Add(-10 * time.Minute).UTC().Truncate(time.Second)
+
+	failed := taskIn(swarm.TaskStateFailed, "task: non-zero exit (1)")
+	failed.Version.Index = 2
+	failed.Status.Timestamp = failedAt
+
+	c.ReplaceAll(FullSyncData{HasTasks: true, Tasks: []swarm.Task{failed}})
+
+	entry := newestEntry(t, c)
+	if len(entry.Transitions) != 1 || !entry.Transitions[0].At.Equal(failedAt) {
+		t.Fatalf("entry = %+v, want its state change at %v", entry, failedAt)
+	}
+
+	if !entry.Timestamp.After(failedAt) {
+		t.Errorf("entry stamped %v, want when the sync saw it, after %v", entry.Timestamp, failedAt)
 	}
 }

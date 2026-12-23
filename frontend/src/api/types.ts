@@ -354,6 +354,9 @@ export interface Transition {
   field: string;
   from?: string | undefined;
   to: string;
+
+  /** When Docker says the value was reached; only a task's state has it. */
+  at?: string | undefined;
 }
 
 /**
