@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `/.well-known/api-catalog` names the documentation site as a `service-doc` for the web API and the MCP server
 - With `audit.enabled`, exec audit logs record `exec.open` for each session created, `exec.end` for sessions whose shell never started, and `exec.denied` for refused `DELETE /exec/{sid}` requests
 - The History, the feeds, the CSV export and MCP `get_events` say what a change did: a task failing and why, a node going down or being drained, a rollback, a scale, an image change
+- A task's `state` change in the History carries `at`, when Docker says it happened, which is earlier than the entry for a failure found late
 
 ### Changed
 - Snapshots and timeline databases now live in `swarm-<id>/` under the data directory. **Upgrades start with fresh history.** Cetacean keeps old files but can't verify which Swarm they belong to.
@@ -32,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Breaking:** `summary` leaves history entries and the history CSV export, so the CSV columns after `id` move one to the left. Nothing ever filled it.
 
 ### Fixed
+- A task failure that a periodic or reconnect sync is the first to see is recorded in the History, where it was only counted as a restart
 - The dashboard's Docs link and the guide links in the OpenAPI document open the documentation site instead of GitHub or dashboard routes
 - A stuck write to `audit.output` no longer loses the records behind it: they land late and in order, and an `audit.dropped` record counts any that were lost
 - `server.cors.origins` entries match whatever their case or default port, and origins compare case-insensitively on writes

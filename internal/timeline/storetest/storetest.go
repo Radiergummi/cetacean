@@ -67,7 +67,12 @@ func Run(t *testing.T, newStore Factory) {
 				NodeID:      "node1",
 				ServiceName: "web",
 				Transitions: []cache.Transition{
-					{Field: cache.TransitionState, From: "running", To: "failed"},
+					{
+						Field: cache.TransitionState,
+						From:  "running",
+						To:    "failed",
+						At:    at.Add(-time.Minute),
+					},
 				},
 				Error: "task: non-zero exit (1)",
 			},
