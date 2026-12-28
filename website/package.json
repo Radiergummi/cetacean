@@ -23,19 +23,19 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/geist": "^5.3.1",
-    "@lucide/astro": "^1.94.0",
-    "@scalar/api-reference": "^1.88.2",
+    "@lucide/astro": "^1.96.0",
+    "@scalar/api-reference": "^1.89.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/fontkit": "^2.0.9",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "fontkit": "^3.1.1",
-    "marked": "^18.4.2",
+    "marked": "^18.4.4",
     "pagefind": "^1.6.0",
     "pele": "^1.13.0",
     "sirv": "^3.0.2",
@@ -52,7 +52,7 @@
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
     "vfile": "^6.0.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
