@@ -8,7 +8,7 @@ ignore node_modules
 require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/CycloneDX/cyclonedx-go v0.12.0
-	github.com/coder/websocket v1.8.16
+	github.com/coder/websocket v1.8.17
 	github.com/compose-spec/compose-go/v2 v2.18.0
 	github.com/containerd/errdefs v1.0.0
 	github.com/coreos/go-oidc/v3 v3.22.0
@@ -34,7 +34,7 @@ require (
 	golang.org/x/sync v0.25.0
 	golang.org/x/tools v0.54.0
 	gopkg.in/yaml.v3 v3.0.1
-	tailscale.com v1.106.7
+	tailscale.com v1.106.8
 )
 
 require (
